@@ -1,0 +1,26 @@
+[build]
+  publish = "."
+
+# Proxy opcional para llamadas a SofaScore cuando está alojado en Netlify
+[[redirects]]
+  from = "/api/sofascore/*"
+  to = "https://api.sofascore.com/api/v1/:splat"
+  status = 200
+  force = true
+
+# Cabeceras óptimas para PWA instalable en Chrome/móviles y seguridad
+[[headers]]
+  for = "/pwa.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"

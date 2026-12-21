@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "La Liga Quiz & DT Manager Chile 2026 - SofaScore Live",
+  "short_name": "Fútbol CL 2026",
+  "version": "4.0.0",
+  "description": "Quiz animado, Modo DT (Football Manager con planteles oficiales 2026 cerrados), escudos de los 32 clubes y estadísticas SofaScore.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "La Liga Quiz & Modo DT Chile 2026"
+  },
+  "host_permissions": [
+    "https://api.sofascore.com/*",
+    "https://www.sofascore.com/*",
+    "https://api.sofascore.app/*",
+    "https://img.sofascore.com/*",
+    "https://site.api.espn.com/*",
+    "https://site.web.api.espn.com/*",
+    "https://a.espncdn.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon-128.png",
+    "48": "icons/icon-128.png",
+    "128": "icons/icon-128.png"
+  }
+}
