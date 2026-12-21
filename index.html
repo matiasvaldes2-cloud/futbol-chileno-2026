@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070b14">
-  <title>La Liga Quiz Chile 2026 · SofaScore &amp; ESPN En Vivo</title>
+  <title>Fútbol Chileno 2026 · Quiz, Modo DT 2D &amp; Modo Jugador</title>
   <link rel="manifest" href="pwa.webmanifest">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
   <link rel="stylesheet" href="styles.css">
@@ -22,13 +22,13 @@
   <div id="varOverlay" class="var-overlay hidden" aria-hidden="true">
     <div class="var-box">
       <div class="var-scanline"></div>
-      <span class="var-tag">● LIVE VAR CHECK</span>
+      <span class="var-tag">● VAR CHECK</span>
       <h2>REVISANDO JUGADA...</h2>
       <p>Anulando 2 opciones fuera de juego</p>
     </div>
   </div>
 
-  <!-- Modal Ficha Detallada SofaScore de Jugador -->
+  <!-- Modal Ficha Detallada de Jugador -->
   <div id="playerModal" class="player-modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="player-modal-card">
       <button id="closePlayerModalBtn" class="modal-close-btn" title="Cerrar ficha">✕</button>
@@ -36,14 +36,14 @@
     </div>
   </div>
 
-  <!-- Cinta de Noticias en Vivo Temporada 2026 -->
+  <!-- Cinta de Titulares Temporada 2026 -->
   <div class="news-ticker">
-    <span class="ticker-badge" id="tickerStatusBadge">🟢 SOFASCORE 2026</span>
+    <span class="ticker-badge">🇨🇱 TEMPORADA 2026</span>
     <div class="ticker-track">
       <div class="ticker-content" id="tickerContent">
-        <span>🏆 <strong>PRIMERA DIVISIÓN (#11653):</strong> Colo-Colo campeón (65 PTS) · Mejor Rating SofaScore: Arturo Vidal (7.48) y Fernando Zampedri (7.41, 30 goles) · Vallas invictas: Gabriel Castellón (12)</span>
-        <span>🇨🇱 <strong>COPA CHILE (#1221):</strong> U. de Chile campeón (7° título) 3-2 en penales ante Colo-Colo (1-1: Arce 23', Vidal 90+11') en Rancagua · Goleador: Maximiliano Romero (9)</span>
-        <span>⬆️ <strong>PRIMERA B (#1240):</strong> Cobreloa campeón (57 PTS, Gotti 21 goles) · San Luis de DT Humberto 'Chupete' Suazo gana la Liguilla (2-1 a Antofagasta con penal atajado por Peranic)</span>
+        <span>🏆 <strong>PRIMERA DIVISIÓN 2026:</strong> Colo-Colo campeón (65 PTS) · Mejor valoración: Arturo Vidal (7.48) y Fernando Zampedri (7.41, 30 goles) · Vallas invictas: Gabriel Castellón (12)</span>
+        <span>🇨🇱 <strong>COPA CHILE 2026:</strong> U. de Chile campeón (7° título) 3-2 en penales ante Colo-Colo (1-1: Arce 23', Vidal 90+11') en Rancagua · Goleador: Maximiliano Romero (9)</span>
+        <span>⬆️ <strong>PRIMERA B 2026:</strong> Cobreloa campeón (57 PTS, Gotti 21 goles) · San Luis de DT Humberto 'Chupete' Suazo gana la Liguilla (2-1 a Antofagasta con penal atajado por Peranic)</span>
         <span>⚡ <strong>SUPERCOPA Y COPA DE LA LIGA 2026:</strong> Coquimbo Unido conquista ambos trofeos · Trasandino vuelve a Primera B tras 35 años</span>
       </div>
     </div>
@@ -54,17 +54,12 @@
     <div class="brand" id="brandHome" role="button" tabindex="0">
       <img src="icons/icon.svg" alt="Escudo Fútbol Chileno" class="brand-logo">
       <div>
-        <div class="brand-eyebrow">CHROME APP v3.0 · SOFASCORE + ESPN LIVE</div>
-        <h1 class="brand-title">LA LIGA QUIZ <span>CHILE 2026</span></h1>
+        <div class="brand-eyebrow">EDICIÓN OFICIAL v5.0 · 32 PLANTELES DE CIERRE</div>
+        <h1 class="brand-title">FÚTBOL CHILENO <span>2026</span></h1>
       </div>
     </div>
 
     <div class="hud-stats">
-      <button id="liveSyncTopBtn" class="live-sync-pill" title="Sincronizar SofaScore (Primera, Copa Chile, Primera B) y ESPN en tiempo real">
-        <span class="live-dot" id="liveDotIndicator"></span>
-        <span id="liveSyncLabel">Sincronizar SofaScore</span>
-      </button>
-
       <div class="rank-pill" title="Tu rango de hincha y experiencia acumulada">
         <span class="rank-icon">⭐</span>
         <div>
@@ -79,7 +74,7 @@
         <strong id="bestScoreBadge">0</strong>
       </div>
 
-      <button id="installPwaBtn" class="icon-btn install-btn hidden" title="Instalar como App en Chrome">
+      <button id="installPwaBtn" class="icon-btn install-btn hidden" title="Instalar como App">
         📲 Instalar App
       </button>
 
@@ -95,10 +90,13 @@
       <span class="tab-emoji">🏟️</span> Torneo Quiz
     </button>
     <button class="nav-tab" data-view="manager">
-      <span class="tab-emoji">👔</span> Modo DT (Manager)
+      <span class="tab-emoji">👔</span> Modo DT 2D
+    </button>
+    <button class="nav-tab" data-view="career">
+      <span class="tab-emoji">👟</span> Modo Jugador (20 Años)
     </button>
     <button class="nav-tab" data-view="sofascore">
-      <span class="tab-emoji">🟢</span> SofaScore (3 Ligas)
+      <span class="tab-emoji">📊</span> Estadísticas (3 Ligas)
     </button>
     <button class="nav-tab" data-view="duel">
       <span class="tab-emoji">⚡</span> ¿Quién Tiene Más?
@@ -106,11 +104,8 @@
     <button class="nav-tab" data-view="penalties">
       <span class="tab-emoji">🥅</span> Penales
     </button>
-    <button class="nav-tab" data-view="live">
-      <span class="tab-emoji">🔴</span> Marcadores &amp; Noticias
-    </button>
     <button class="nav-tab" data-view="stats">
-      <span class="tab-emoji">📚</span> Récords Históricos
+      <span class="tab-emoji">📚</span> Récords &amp; Honor
     </button>
     <button class="nav-tab" data-view="trophies">
       <span class="tab-emoji">🏆</span> Trofeos <span class="trophy-count" id="trophyCountPill">0/8</span>
@@ -125,39 +120,39 @@
       <div id="quizLobby" class="lobby-container">
         <div class="hero-banner">
           <div class="hero-copy">
-            <span class="live-chip" id="totalQuestionsBadge">⚽ +137 JUGADAS VERIFICADAS + SOFASCORE LIVE</span>
-            <h2>¿Cuánto sabes realmente del Fútbol Chileno?</h2>
-            <p>Sincronizado con las estadísticas de <strong>SofaScore</strong> para <strong>Primera División</strong>, <strong>Copa Chile</strong> y <strong>Primera B 2026</strong>: ratings de jugadores, posesión, vallas invictas, goleadores, La Roja y 93 años de historia.</p>
+            <span class="live-chip" id="totalQuestionsBadge">⚽ +137 JUGADAS · MODO DT 2D · CARRERA DE 20 AÑOS</span>
+            <h2>La Suite Completa del Fútbol Chileno</h2>
+            <p>Juega el <strong>Quiz con VAR</strong>, dirige cualquier club viendo moverse las <strong>22 fichitas en cancha 2D</strong> en el <strong>Modo DT</strong>, o vive una <strong>Carrera de Jugador de 20 años</strong> entre entrenamientos, discos, polémicas, traiciones, Copa Libertadores y La Roja.</p>
 
             <div class="match-length-selector">
-              <span class="length-lbl">Duración del partido:</span>
+              <span class="length-lbl">Duración del Quiz:</span>
               <button class="len-pill active" data-qcount="10">⚡ Rápido (10)</button>
               <button class="len-pill" data-qcount="15">🏟️ Oficial (15)</button>
               <button class="len-pill" data-qcount="25">🔥 Maratón (25)</button>
             </div>
 
             <div class="hero-quick-actions">
-              <button class="cta-primary" data-start-quiz="all">🔥 Jugar Supercopa Mixta</button>
-              <button class="cta-secondary" id="goToManagerHeroBtn">👔 Dirigir un Club (Modo DT)</button>
-              <button class="cta-secondary" data-start-quiz="2026">🟢 Especial SofaScore 2026</button>
+              <button class="cta-primary" data-start-quiz="all">🔥 Jugar Supercopa Quiz</button>
+              <button class="cta-secondary" id="goToManagerHeroBtn">👔 Modo DT (Fichitas 2D)</button>
+              <button class="cta-secondary" id="goToCareerHeroBtn">👟 Modo Jugador (20 Años)</button>
             </div>
           </div>
 
           <div class="hero-card">
             <div class="hero-card-header">
-              <span id="heroStandingsTitle">🇨🇱 TOP 5 LIGA DE PRIMERA 2026</span>
-              <span class="chip-small" id="heroSyncChip">SofaScore #88493</span>
+              <span>🇨🇱 TOP 5 LIGA DE PRIMERA 2026</span>
+              <span class="chip-small">30 Fechas Oficiales</span>
             </div>
             <div class="mini-standings" id="heroMiniStandings"></div>
-            <button class="link-btn" id="goToFullTableBtn">Explorar jugadores y equipos en Central SofaScore →</button>
+            <button class="link-btn" id="goToFullTableBtn">Ver estadísticas detalladas de Primera, Copa Chile y Primera B →</button>
           </div>
         </div>
 
-        <h3 class="section-heading">Elige tu Categoría / Dificultad</h3>
+        <h3 class="section-heading">Elige tu Categoría del Quiz</h3>
         <div class="mode-grid">
           <article class="mode-card accent-crimson" data-start-quiz="2026">
-            <div class="mode-icon">🟢</div>
-            <div class="mode-tag">SOFASCORE 2026 · 3 TORNEOS</div>
+            <div class="mode-icon">📅</div>
+            <div class="mode-tag">TEMPORADA 2026 · 3 TORNEOS</div>
             <h4>Primera, Copa Chile &amp; Primera B</h4>
             <p>Ratings de Vidal (7.48) y Zampedri (7.41), Castellón (12 vallas invictas), Gotti (21 goles), San Luis de Chupete Suazo y Copa Chile.</p>
             <span class="play-arrow">Salir a la cancha →</span>
@@ -279,42 +274,41 @@
       </div>
     </section>
 
-    <!-- ==================== VISTA MODO DT (FOOTBALL MANAGER CHILE 2026) ==================== -->
+    <!-- ==================== VISTA 2: MODO DT 2D (FOOTBALL MANAGER) ==================== -->
     <section id="view-manager" class="view">
       <div id="fmRootContainer"></div>
     </section>
 
-    <!-- ==================== VISTA 2: CENTRAL SOFASCORE (3 TORNEOS) ==================== -->
+    <!-- ==================== VISTA 3: MODO CARRERA JUGADOR (20 AÑOS) ==================== -->
+    <section id="view-career" class="view">
+      <div id="playerCareerRoot"></div>
+    </section>
+
+    <!-- ==================== VISTA 4: CENTRAL ESTADÍSTICA (3 TORNEOS 2026) ==================== -->
     <section id="view-sofascore" class="view">
       <div class="sofa-header-card">
         <div class="sofa-header-top">
           <div>
-            <span class="live-chip sofa-chip">🟢 SOFASCORE ANALYTICS · TEMPORADA CHILE 2026</span>
+            <span class="live-chip sofa-chip">📊 ESTADÍSTICAS DETALLADAS · TEMPORADA CHILE 2026</span>
             <h2 id="sofaTournamentTitle">Primera División · Liga de Primera 2026</h2>
             <p id="sofaTournamentSummary" class="sofa-summary"></p>
           </div>
-          <div class="sofa-actions">
-            <a id="sofaExternalLink" href="https://www.sofascore.com/football/tournament/chile/primera-division/11653#id:88493,tab:standings" target="_blank" rel="noopener noreferrer" class="back-pill sofa-link-pill">
-              🔗 Abrir Torneo en SofaScore.com ↗
-            </a>
-            <button id="sofaSyncBtn" class="cta-primary">🔄 Sincronizar API SofaScore</button>
-          </div>
         </div>
 
-        <!-- Selector de los 3 Torneos SofaScore -->
+        <!-- Selector de los 3 Torneos -->
         <div class="sofa-league-tabs">
           <button class="sofa-league-btn active" data-sofa-league="primera">
-            🏆 Primera División <small>#11653 · ID 88493</small>
+            🏆 Primera División <small>16 Clubes · 30 Fechas</small>
           </button>
           <button class="sofa-league-btn" data-sofa-league="copachile">
-            🇨🇱 Copa Chile <small>#1221 · ID 89063</small>
+            🇨🇱 Copa Chile <small>32 Clubes · Grupos y Fase Final</small>
           </button>
           <button class="sofa-league-btn" data-sofa-league="primerab">
-            ⬆️ Primera B <small>#1240 · ID 89007</small>
+            ⬆️ Primera B <small>16 Clubes · Ascenso y Liguilla</small>
           </button>
         </div>
 
-        <!-- Selector de Vista Interna: Tabla/Grupos | Jugadores al Detalle | Equipos al Detalle -->
+        <!-- Selector de Vista Interna -->
         <div class="sofa-mode-tabs">
           <button class="sub-pill active" data-sofa-pane="sofa-pane-players">👤 Estadísticas de Jugadores (Rating, xG, Pases, Defensa)</button>
           <button class="sub-pill" data-sofa-pane="sofa-pane-teams">🛡️ Estadísticas de Equipos (Posesión, Tiros, Córners, Vallas)</button>
@@ -336,7 +330,7 @@
             <input type="search" id="sofaPlayerSearch" class="search-input" placeholder="🔍 Filtrar jugador o club (ej. Vidal, Zampedri, Limache, Cobreloa)...">
           </div>
         </div>
-        <p class="muted" style="margin-bottom:10px;">💡 Haz clic en cualquier columna para ordenar las estadísticas o haz clic sobre un jugador para abrir su <strong>Ficha Táctica SofaScore</strong>.</p>
+        <p class="muted" style="margin-bottom:10px;">💡 Haz clic en cualquier columna para ordenar o haz clic sobre un jugador para abrir su <strong>Ficha Táctica Individual</strong>.</p>
 
         <div class="table-responsive">
           <table class="standings-table sofa-players-table" id="sofaPlayersTable">
@@ -441,13 +435,13 @@
       </div>
     </section>
 
-    <!-- ==================== VISTA 3: ¿QUIÉN TIENE MÁS? ==================== -->
+    <!-- ==================== VISTA 5: ¿QUIÉN TIENE MÁS? ==================== -->
     <section id="view-duel" class="view">
       <div class="mode-header-bar">
         <div>
-          <span class="live-chip">⚡ 9 MAZOS: RATINGS SOFASCORE, PRIMERA, PRIMERA B, COPA CHILE Y LEYENDAS</span>
+          <span class="live-chip">⚡ 9 MAZOS: RATINGS 2026, PRIMERA, PRIMERA B, COPA CHILE Y LEYENDAS</span>
           <h2>¿Quién Tiene Más?</h2>
-          <p>Compara Ratings SofaScore 2026, posesión, puntos de Primera y Primera B, goleadores por club y el Club de los 100.</p>
+          <p>Compara valoraciones 2026, posesión, puntos de Primera y Primera B, goleadores por club y el Club de los 100.</p>
         </div>
         <div class="duel-scores">
           <div class="pill-stat">🔥 Racha actual: <strong id="duelCurrentStreak">0</strong></div>
@@ -457,21 +451,21 @@
 
       <div class="duel-arena" id="duelArena">
         <div class="duel-card left-card" id="duelLeftCard">
-          <span class="duel-tag" id="duelLeftTag">SOFASCORE 2026</span>
+          <span class="duel-tag" id="duelLeftTag">TEMPORADA 2026</span>
           <div class="duel-avatar" id="duelLeftAvatar">CC</div>
           <h3 id="duelLeftTitle">Arturo Vidal</h3>
-          <p class="duel-sub" id="duelLeftSub">Rating SofaScore Liga 2026</p>
+          <p class="duel-sub" id="duelLeftSub">Rating Promedio Liga 2026</p>
           <div class="duel-number" id="duelLeftValue">7.48</div>
-          <span class="duel-unit" id="duelLeftUnit">RATING SOFASCORE</span>
+          <span class="duel-unit" id="duelLeftUnit">RATING</span>
         </div>
 
         <div class="vs-medallion" id="vsMedallion">VS</div>
 
         <div class="duel-card right-card" id="duelRightCard">
-          <span class="duel-tag" id="duelRightTag">SOFASCORE 2026</span>
+          <span class="duel-tag" id="duelRightTag">TEMPORADA 2026</span>
           <div class="duel-avatar" id="duelRightAvatar">UC</div>
           <h3 id="duelRightTitle">Fernando Zampedri</h3>
-          <p class="duel-sub" id="duelRightSub">Rating SofaScore Liga 2026</p>
+          <p class="duel-sub" id="duelRightSub">Rating Promedio Liga 2026</p>
 
           <div id="duelMysteryActions" class="duel-actions">
             <button class="duel-btn btn-higher" id="btnHigher">🔼 TIENE MÁS (O IGUAL)</button>
@@ -480,7 +474,7 @@
 
           <div id="duelRevealBox" class="duel-reveal hidden">
             <div class="duel-number" id="duelRightValue">7.41</div>
-            <span class="duel-unit" id="duelRightUnit">RATING SOFASCORE</span>
+            <span class="duel-unit" id="duelRightUnit">RATING</span>
           </div>
         </div>
       </div>
@@ -492,7 +486,7 @@
       </div>
     </section>
 
-    <!-- ==================== VISTA 4: TANDA DE PENALES ==================== -->
+    <!-- ==================== VISTA 6: TANDA DE PENALES ==================== -->
     <section id="view-penalties" class="view">
       <div class="mode-header-bar">
         <div>
@@ -545,41 +539,21 @@
       </div>
     </section>
 
-    <!-- ==================== VISTA 5: MARCADORES & NOTICIAS EN VIVO ==================== -->
-    <section id="view-live" class="view">
-      <div class="mode-header-bar">
-        <div>
-          <span class="live-chip">🔴 CONEXIÓN EN TIEMPO REAL · SOFASCORE + ESPN CHILE</span>
-          <h2>Marcadores en Vivo, Noticias &amp; Cuadro de Honor 2026</h2>
-          <p id="livePanelStatusText">Sincronizando marcadores, escudos oficiales, métricas SofaScore y noticias del fútbol chileno...</p>
-        </div>
-        <button id="refreshLivePanelBtn" class="cta-primary">🔄 Actualizar Todo en Vivo</button>
-      </div>
-
-      <h3 class="section-heading">🏆 Cuadro de Honor Oficial · Fútbol Chileno 2026</h3>
-      <div id="honors2026Grid" class="honors-grid"></div>
-
-      <div class="live-section-header">
-        <h3 class="section-heading">⚽ Cartelera y Marcadores Sincronizados</h3>
-        <span class="chip-small" id="liveMatchesCountChip">Liga de Primera / Copa Chile</span>
-      </div>
-      <div id="liveMatchesGrid" class="live-matches-grid"></div>
-
-      <div class="live-section-header">
-        <h3 class="section-heading">📰 Últimas Noticias en Vivo del Fútbol Chileno</h3>
-      </div>
-      <div id="liveNewsGrid" class="live-news-grid"></div>
-    </section>
-
-    <!-- ==================== VISTA 6: RÉCORDS HISTÓRICOS & CLUB DE LOS 100 ==================== -->
+    <!-- ==================== VISTA 7: RÉCORDS HISTÓRICOS & CUADRO DE HONOR 2026 ==================== -->
     <section id="view-stats" class="view">
       <div class="stats-subnav">
-        <button class="sub-pill active" data-subtab="tab-leaders">🥇 Líderes 2026 &amp; Por Club</button>
+        <button class="sub-pill active" data-subtab="tab-honors26">🏆 Cuadro de Honor 2026</button>
+        <button class="sub-pill" data-subtab="tab-leaders">🥇 Líderes 2026 &amp; Por Club</button>
         <button class="sub-pill" data-subtab="tab-historic">💯 Club de los 100 (Histórico)</button>
         <button class="sub-pill" data-subtab="tab-trivia-vault">📚 Enciclopedia (+135 Hitos)</button>
       </div>
 
-      <div id="tab-leaders" class="subtab-pane active">
+      <div id="tab-honors26" class="subtab-pane active">
+        <h3 class="section-heading">🏆 Campeones y Movimientos Oficiales · Temporada 2026</h3>
+        <div id="honors2026Grid" class="honors-grid"></div>
+      </div>
+
+      <div id="tab-leaders" class="subtab-pane hidden">
         <div class="leaders-grid">
           <div class="leader-card">
             <h4>⚽ Goleadores Liga 2026</h4>
@@ -649,13 +623,13 @@
             <h3>Enciclopedia Histórica y Curiosidades (+135 Cápsulas)</h3>
             <p class="muted">Busca cualquier hito, club, jugador, Mundial 1962, Rapa Nui, Sídney 2000 o temporada 2026.</p>
           </div>
-          <input type="search" id="vaultSearchInput" class="search-input" placeholder="🔍 Buscar hito (ej. SofaScore, Gotti, Peranic, Zamorano, Cobreloa)...">
+          <input type="search" id="vaultSearchInput" class="search-input" placeholder="🔍 Buscar hito (ej. Gotti, Peranic, Zamorano, Cobreloa)...">
         </div>
         <div id="vaultCardsGrid" class="vault-grid"></div>
       </div>
     </section>
 
-    <!-- ==================== VISTA 7: VITRINA DE TROFEOS ==================== -->
+    <!-- ==================== VISTA 8: VITRINA DE TROFEOS ==================== -->
     <section id="view-trophies" class="view">
       <div class="mode-header-bar">
         <div>
@@ -685,7 +659,7 @@
   <script src="logos.js"></script>
   <script src="fm_data.js"></script>
   <script src="fm_engine.js"></script>
-  <script src="live.js"></script>
+  <script src="career_engine.js"></script>
   <script src="audio.js"></script>
   <script src="app.js"></script>
 </body>

@@ -1,49 +1,47 @@
 // ============================================================================
-// SISTEMA DE ESCUDOS OFICIALES + HERÁLDICA SVG PARA LOS 32 CLUBES DE CHILE
-// Garantiza escudos nítidos al 100% (online con PNG oficial ESPN/SofaScore
-// y fallback instantáneo SVG personalizado sin conexión, compatible con CSP MV3).
+// ESCUDOS HERÁLDICOS SVG 100% LOCALES PARA LOS 32 CLUBES PROFESIONALES DE CHILE
+// Cero llamadas a servidores externos (sin ESPN ni SofaScore API).
+// También provee los colores oficiales de camiseta para las fichitas 2D.
 // ============================================================================
 
 (() => {
-  // Catálogo de los 32 clubes profesionales (16 Primera División + 16 Primera B)
-  // espnId verificados para CDN oficial: https://a.espncdn.com/i/teamlogos/soccer/500/{id}.png
   const CLUB_CREST_CATALOG = [
     // --- LIGA DE PRIMERA 2026 (16) ---
-    { keys: ["colocolo"], code: "CC", espnId: 2688, pattern: "halves", c1: "#ffffff", c2: "#111827", c3: "#facc15", star: true, text: "#0f172a" },
-    { keys: ["universidaddechile", "udechile"], code: "U", espnId: 4139, pattern: "emblem", c1: "#1d4ed8", c2: "#dc2626", c3: "#ffffff", star: true, text: "#ffffff" },
-    { keys: ["universidadcatolica", "ucatolica"], code: "UC", espnId: 885, pattern: "band", c1: "#ffffff", c2: "#1d4ed8", c3: "#dc2626", star: false, text: "#ffffff" },
-    { keys: ["everton", "evertoncd", "evertondevinadelmar"], code: "EVE", espnId: 4129, pattern: "sash", c1: "#1e3a8a", c2: "#facc15", c3: "#facc15", star: true, text: "#ffffff" },
-    { keys: ["coquimbounido", "coquimbo"], code: "COQ", espnId: 8186, pattern: "stripes", c1: "#facc15", c2: "#111827", c3: "#ffffff", star: true, text: "#facc15" },
-    { keys: ["deporteslimache", "limache"], code: "LIM", espnId: 19195, pattern: "halves", c1: "#ef4444", c2: "#111827", c3: "#facc15", star: false, text: "#ffffff" },
-    { keys: ["deporteslaserena", "laserena"], code: "SER", espnId: 4137, pattern: "solid", c1: "#881337", c2: "#f8fafc", c3: "#fde047", star: false, text: "#ffffff" },
-    { keys: ["nublense"], code: "ÑUB", espnId: 7427, pattern: "solid", c1: "#dc2626", c2: "#111827", c3: "#ffffff", star: false, text: "#ffffff" },
-    { keys: ["deportesconcepcion", "concepcion"], code: "CON", espnId: 8110, pattern: "solid", c1: "#7e22ce", c2: "#ffffff", c3: "#facc15", star: false, text: "#ffffff" },
-    { keys: ["palestino", "cdpalestino"], code: "PAL", espnId: 4422, pattern: "tricolor", c1: "#16a34a", c2: "#dc2626", c3: "#111827", star: false, text: "#ffffff" },
-    { keys: ["huachipato", "huachipatofc"], code: "HUA", espnId: 4134, pattern: "halves", c1: "#1d4ed8", c2: "#0f172a", c3: "#38bdf8", star: true, text: "#ffffff" },
-    { keys: ["ohiggins", "ohigginsfc"], code: "OHI", espnId: 6072, pattern: "solid", c1: "#0ea5e9", c2: "#16a34a", c3: "#facc15", star: true, text: "#ffffff" },
-    { keys: ["audaxitaliano", "audax"], code: "AUD", espnId: 4138, pattern: "tricolor", c1: "#15803d", c2: "#ffffff", c3: "#dc2626", star: false, text: "#ffffff" },
-    { keys: ["cobresal", "cdcobresal"], code: "CSL", espnId: 4133, pattern: "sash", c1: "#ffffff", c2: "#ea580c", c3: "#16a34a", star: true, text: "#0f172a" },
-    { keys: ["unionlacalera", "ulacalera", "lacalera"], code: "ULC", espnId: 10144, pattern: "solid", c1: "#dc2626", c2: "#ffffff", c3: "#111827", star: false, text: "#ffffff" },
-    { keys: ["universidaddeconcepcion", "univconcepcion", "udec"], code: "UDC", espnId: 5362, pattern: "halves", c1: "#facc15", c2: "#1e3a8a", c3: "#ffffff", star: false, text: "#ffffff" },
+    { keys: ["colocolo"], code: "CC", pattern: "halves", c1: "#ffffff", c2: "#111827", c3: "#facc15", star: true, text: "#0f172a" },
+    { keys: ["universidaddechile", "udechile"], code: "U", pattern: "emblem", c1: "#1d4ed8", c2: "#dc2626", c3: "#ffffff", star: true, text: "#ffffff" },
+    { keys: ["universidadcatolica", "ucatolica"], code: "UC", pattern: "band", c1: "#ffffff", c2: "#1d4ed8", c3: "#dc2626", star: false, text: "#ffffff" },
+    { keys: ["everton", "evertoncd", "evertondevinadelmar"], code: "EVE", pattern: "sash", c1: "#1e3a8a", c2: "#facc15", c3: "#facc15", star: true, text: "#ffffff" },
+    { keys: ["coquimbounido", "coquimbo"], code: "COQ", pattern: "stripes", c1: "#facc15", c2: "#111827", c3: "#ffffff", star: true, text: "#facc15" },
+    { keys: ["deporteslimache", "limache"], code: "LIM", pattern: "halves", c1: "#ef4444", c2: "#111827", c3: "#facc15", star: false, text: "#ffffff" },
+    { keys: ["deporteslaserena", "laserena"], code: "SER", pattern: "solid", c1: "#881337", c2: "#f8fafc", c3: "#fde047", star: false, text: "#ffffff" },
+    { keys: ["nublense"], code: "ÑUB", pattern: "solid", c1: "#dc2626", c2: "#111827", c3: "#ffffff", star: false, text: "#ffffff" },
+    { keys: ["deportesconcepcion", "concepcion"], code: "CON", pattern: "solid", c1: "#7e22ce", c2: "#ffffff", c3: "#facc15", star: false, text: "#ffffff" },
+    { keys: ["palestino", "cdpalestino"], code: "PAL", pattern: "tricolor", c1: "#16a34a", c2: "#dc2626", c3: "#111827", star: false, text: "#ffffff" },
+    { keys: ["huachipato", "huachipatofc"], code: "HUA", pattern: "halves", c1: "#1d4ed8", c2: "#0f172a", c3: "#38bdf8", star: true, text: "#ffffff" },
+    { keys: ["ohiggins", "ohigginsfc"], code: "OHI", pattern: "solid", c1: "#0ea5e9", c2: "#16a34a", c3: "#facc15", star: true, text: "#ffffff" },
+    { keys: ["audaxitaliano", "audax"], code: "AUD", pattern: "tricolor", c1: "#15803d", c2: "#ffffff", c3: "#dc2626", star: false, text: "#ffffff" },
+    { keys: ["cobresal", "cdcobresal"], code: "CSL", pattern: "sash", c1: "#ffffff", c2: "#ea580c", c3: "#16a34a", star: true, text: "#0f172a" },
+    { keys: ["unionlacalera", "ulacalera", "lacalera"], code: "ULC", pattern: "solid", c1: "#dc2626", c2: "#ffffff", c3: "#111827", star: false, text: "#ffffff" },
+    { keys: ["universidaddeconcepcion", "univconcepcion", "udec"], code: "UDC", pattern: "halves", c1: "#facc15", c2: "#1e3a8a", c3: "#ffffff", star: false, text: "#ffffff" },
 
     // --- PRIMERA B 2026 (16) ---
-    { keys: ["cobreloa"], code: "COB", espnId: 4132, pattern: "solid", c1: "#ea580c", c2: "#111827", c3: "#facc15", star: true, text: "#ffffff" },
-    { keys: ["sanluisdequillota", "sanluis"], code: "SLQ", espnId: 10145, pattern: "sash", c1: "#facc15", c2: "#111827", c3: "#111827", star: false, text: "#0f172a" },
-    { keys: ["deportesantofagasta", "antofagasta"], code: "ANT", espnId: 8185, pattern: "halves", c1: "#0284c7", c2: "#ffffff", c3: "#1e3a8a", star: false, text: "#0f172a" },
-    { keys: ["santiagowanderers", "wanderers"], code: "SW", espnId: 4136, pattern: "solid", c1: "#15803d", c2: "#ffffff", c3: "#fde047", star: true, text: "#ffffff" },
-    { keys: ["magallanes"], code: "MAG", espnId: 17605, pattern: "stripes", c1: "#0ea5e9", c2: "#ffffff", c3: "#0f172a", star: true, text: "#0f172a" },
-    { keys: ["sanmarcosdearica", "sanmarcos"], code: "SMA", espnId: 14259, pattern: "solid", c1: "#0284c7", c2: "#1e3a8a", c3: "#ffffff", star: false, text: "#ffffff" },
-    { keys: ["deportesrecoleta", "recoleta"], code: "REC", espnId: null, pattern: "stripes", c1: "#1d4ed8", c2: "#ffffff", c3: "#38bdf8", star: false, text: "#ffffff" },
-    { keys: ["deportescopiapo", "copiapo"], code: "COP", espnId: 17606, pattern: "stripes", c1: "#dc2626", c2: "#ffffff", c3: "#15803d", star: false, text: "#ffffff" },
-    { keys: ["unionespanola"], code: "UE", espnId: 4140, pattern: "solid", c1: "#dc2626", c2: "#facc15", c3: "#facc15", star: true, text: "#facc15" },
-    { keys: ["deportesiquique", "iquique"], code: "IQQ", espnId: 8187, pattern: "solid", c1: "#38bdf8", c2: "#0c4a6e", c3: "#ffffff", star: false, text: "#0f172a" },
-    { keys: ["deportespuertoMontt", "deportespuertomontt", "puertomontt"], code: "DPM", espnId: null, pattern: "halves", c1: "#ffffff", c2: "#15803d", c3: "#0284c7", star: false, text: "#0f172a" },
-    { keys: ["deportestemuco", "temuco"], code: "TEM", espnId: 14764, pattern: "band", c1: "#ffffff", c2: "#15803d", c3: "#15803d", star: false, text: "#ffffff" },
-    { keys: ["curicounido", "curico"], code: "CUR", espnId: 10143, pattern: "sash", c1: "#ffffff", c2: "#dc2626", c3: "#111827", star: false, text: "#0f172a" },
-    { keys: ["deportessantacruz", "santacruz"], code: "DSC", espnId: null, pattern: "band", c1: "#ffffff", c2: "#1e3a8a", c3: "#1e3a8a", star: false, text: "#ffffff" },
-    { keys: ["unionsanfelipe", "sanfelipe"], code: "USF", espnId: 8188, pattern: "halves", c1: "#dc2626", c2: "#ffffff", c3: "#dc2626", star: true, text: "#0f172a" },
-    { keys: ["rangersdetalca", "rangers"], code: "RAN", espnId: 4135, pattern: "stripes", c1: "#dc2626", c2: "#111827", c3: "#ffffff", star: false, text: "#ffffff" },
-    { keys: ["trasandinodelosandes", "trasandino"], code: "TRA", espnId: null, pattern: "solid", c1: "#16a34a", c2: "#ffffff", c3: "#facc15", star: false, text: "#ffffff" }
+    { keys: ["cobreloa"], code: "COB", pattern: "solid", c1: "#ea580c", c2: "#111827", c3: "#facc15", star: true, text: "#ffffff" },
+    { keys: ["sanluisdequillota", "sanluis"], code: "SLQ", pattern: "sash", c1: "#facc15", c2: "#111827", c3: "#111827", star: false, text: "#0f172a" },
+    { keys: ["deportesantofagasta", "antofagasta"], code: "ANT", pattern: "halves", c1: "#0284c7", c2: "#ffffff", c3: "#1e3a8a", star: false, text: "#0f172a" },
+    { keys: ["santiagowanderers", "wanderers"], code: "SW", pattern: "solid", c1: "#15803d", c2: "#ffffff", c3: "#fde047", star: true, text: "#ffffff" },
+    { keys: ["magallanes"], code: "MAG", pattern: "stripes", c1: "#0ea5e9", c2: "#ffffff", c3: "#0f172a", star: true, text: "#0f172a" },
+    { keys: ["sanmarcosdearica", "sanmarcos"], code: "SMA", pattern: "solid", c1: "#0284c7", c2: "#1e3a8a", c3: "#ffffff", star: false, text: "#ffffff" },
+    { keys: ["deportesrecoleta", "recoleta"], code: "REC", pattern: "stripes", c1: "#1d4ed8", c2: "#ffffff", c3: "#38bdf8", star: false, text: "#ffffff" },
+    { keys: ["deportescopiapo", "copiapo"], code: "COP", pattern: "stripes", c1: "#dc2626", c2: "#ffffff", c3: "#15803d", star: false, text: "#ffffff" },
+    { keys: ["unionespanola"], code: "UE", pattern: "solid", c1: "#dc2626", c2: "#facc15", c3: "#facc15", star: true, text: "#facc15" },
+    { keys: ["deportesiquique", "iquique"], code: "IQQ", pattern: "solid", c1: "#38bdf8", c2: "#0c4a6e", c3: "#ffffff", star: false, text: "#0f172a" },
+    { keys: ["deportespuertomontt", "puertomontt"], code: "DPM", pattern: "halves", c1: "#ffffff", c2: "#15803d", c3: "#0284c7", star: false, text: "#0f172a" },
+    { keys: ["deportestemuco", "temuco"], code: "TEM", pattern: "band", c1: "#ffffff", c2: "#15803d", c3: "#15803d", star: false, text: "#ffffff" },
+    { keys: ["curicounido", "curico"], code: "CUR", pattern: "sash", c1: "#ffffff", c2: "#dc2626", c3: "#111827", star: false, text: "#0f172a" },
+    { keys: ["deportessantacruz", "santacruz"], code: "DSC", pattern: "band", c1: "#ffffff", c2: "#1e3a8a", c3: "#1e3a8a", star: false, text: "#ffffff" },
+    { keys: ["unionsanfelipe", "sanfelipe"], code: "USF", pattern: "halves", c1: "#dc2626", c2: "#ffffff", c3: "#dc2626", star: true, text: "#0f172a" },
+    { keys: ["rangersdetalca", "rangers"], code: "RAN", pattern: "stripes", c1: "#dc2626", c2: "#111827", c3: "#ffffff", star: false, text: "#ffffff" },
+    { keys: ["trasandinodelosandes", "trasandino"], code: "TRA", pattern: "solid", c1: "#16a34a", c2: "#ffffff", c3: "#facc15", star: false, text: "#ffffff" }
   ];
 
   function norm(str) {
@@ -90,7 +88,7 @@
     const badgePill =
       pattern === 'band' || pattern === 'emblem'
         ? ''
-        : `<rect x="20" y="39" width="60" height="24" rx="7" fill="rgba(15,23,42,0.78)" stroke="${c3}" stroke-width="1.5"/>`;
+        : `<rect x="20" y="39" width="60" height="24" rx="7" fill="rgba(15,23,42,0.82)" stroke="${c3}" stroke-width="1.5"/>`;
 
     const textColor = pattern === 'band' || pattern === 'emblem' ? text : '#ffffff';
     const starSvg = star
@@ -105,7 +103,7 @@
       </defs>
       <g clip-path="url(#sh)">
         ${bodyFill}
-        <path d="M11 6 L89 6 L50 56 Z" fill="rgba(255,255,255,0.09)"/>
+        <path d="M11 6 L89 6 L50 56 Z" fill="rgba(255,255,255,0.12)"/>
       </g>
       <path d="M50 6 L89 19 L89 56 C89 81 71 97 50 106 C29 97 11 81 11 56 L11 19 Z" fill="none" stroke="${c3}" stroke-width="4.5"/>
       ${starSvg}
@@ -116,10 +114,8 @@
     return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
   }
 
-  // Pre-compilar SVG de cada club
   CLUB_CREST_CATALOG.forEach((c) => {
     c.svgUri = buildSvgDataUri(c);
-    c.cdnUrl = c.espnId ? `https://a.espncdn.com/i/teamlogos/soccer/500/${c.espnId}.png` : null;
   });
 
   function findClubEntry(teamName) {
@@ -150,48 +146,39 @@
     });
   }
 
-  // Devuelve { primary, fallback } para cualquier club
-  window.getClubCrestUrls = function (teamName, existingLogo = '') {
+  window.getClubKitColors = function (teamName) {
     const entry = findClubEntry(teamName);
-    const fallback = entry ? entry.svgUri : genericFallbackSvg(teamName);
-    const primary = existingLogo || entry?.cdnUrl || fallback;
-    return { primary, fallback };
+    if (!entry) return { primary: '#2563eb', secondary: '#ffffff', text: '#ffffff' };
+    const isLight = entry.c1 === '#ffffff' || entry.c1 === '#f8fafc' || entry.c1 === '#facc15' || entry.c1 === '#38bdf8';
+    return {
+      primary: entry.c1,
+      secondary: entry.c2,
+      border: entry.c3,
+      text: isLight ? '#0f172a' : '#ffffff'
+    };
   };
 
-  // Devuelve HTML <img> listo con fallback automático CSP-safe
-  window.renderClubCrestHTML = function (teamName, existingLogo = '', className = 'club-crest-img') {
-    const { primary, fallback } = window.getClubCrestUrls(teamName, existingLogo);
+  window.getClubCrestUrls = function (teamName) {
+    const entry = findClubEntry(teamName);
+    const uri = entry ? entry.svgUri : genericFallbackSvg(teamName);
+    return { primary: uri, fallback: uri };
+  };
+
+  window.renderClubCrestHTML = function (teamName, _unused = '', className = 'club-crest-img') {
+    const { primary } = window.getClubCrestUrls(teamName);
     const safeName = String(teamName || '').replace(/"/g, '&quot;');
-    return `<img src="${primary}" data-fallback="${fallback}" alt="${safeName}" class="${className}" loading="lazy">`;
+    return `<img src="${primary}" alt="${safeName}" class="${className}">`;
   };
 
-  // Listener global CSP-compatible (sin atributos inline onerror) para cambiar a SVG si falla un PNG externo
-  window.addEventListener(
-    'error',
-    (e) => {
-      const target = e.target;
-      if (target && target.tagName === 'IMG' && target.dataset && target.dataset.fallback) {
-        if (target.src !== target.dataset.fallback) {
-          target.src = target.dataset.fallback;
-        }
-      }
-    },
-    true
-  );
-
-  // Hidrata automáticamente todas las tablas de window.CHILE_DATA con sus escudos
   window.hydrateAllClubLogos = function () {
     const D = window.CHILE_DATA;
     if (!D) return;
-
     const enrichList = (arr) => {
       (arr || []).forEach((row) => {
-        const { primary, fallback } = window.getClubCrestUrls(row.team, row.logo);
+        const { primary } = window.getClubCrestUrls(row.team);
         row.logo = primary;
-        row.logoFallback = fallback;
       });
     };
-
     enrichList(D.standings2026);
     if (D.sofascore) {
       enrichList(D.sofascore.primera?.standings);

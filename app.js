@@ -1,11 +1,11 @@
 // ============================================================================
-// MOTOR INTERACTIVO v3.0: LA LIGA QUIZ CHILE 2026 (SOFASCORE 3 TORNEOS + ESPN)
+// MOTOR INTERACTIVO v5.0 (100% AUTÓNOMO · SIN APIS EXTERNAS)
+// Torneo Quiz · Modo DT 2D · Modo Jugador 20 Años · Estadísticas 3 Ligas
 // ============================================================================
 
 (() => {
   const DATA = window.CHILE_DATA;
   const AUDIO = window.stadiumAudio;
-  const LIVE = window.liveSync;
 
   // ---------- 1. MOTOR DE PARTÍCULAS Y CONFETI EN CANVAS ----------
   class StadiumFX {
@@ -120,13 +120,13 @@
 
   const TROPHIES = [
     { id: "debut", icon: "👟", title: "Debut en Primera", desc: "Completa tu primer partido en el modo Torneo Quiz." },
-    { id: "experto_2026", icon: "🟢", title: "Analista SofaScore 2026", desc: "Logra 80% o más de precisión en el Especial SofaScore 2026." },
+    { id: "experto_2026", icon: "📅", title: "Analista Temporada 2026", desc: "Logra 80% o más de precisión en el Especial Temporada 2026." },
     { id: "buljubasich", icon: "🧤", title: "Récord de Buljubasich", desc: "Termina un Torneo Quiz completo con 100% de aciertos (arco invicto)." },
     { id: "riveros_streak", icon: "🔥", title: "Racha de la Liebre Riveros", desc: "Consigue una racha de 6 o más respuestas seguidas en el Quiz." },
     { id: "var_master", icon: "🖥️", title: "Juez del VAR", desc: "Utiliza la Revisión VAR y convierte el gol en esa misma jugada." },
     { id: "duel_king", icon: "⚡", title: "Invicto como Palestino 78", desc: "Alcanza una racha de 6 aciertos seguidos en ¿Quién Tiene Más?." },
     { id: "penalty_hero", icon: "🥅", title: "Héroe como Castellón y Peranic", desc: "Anota 4 o 5 goles en una Tanda de Penales." },
-    { id: "historian", icon: "📊", title: "Scout Oficial SofaScore", desc: "Explora las métricas detalladas de jugadores y clubes en Central SofaScore." }
+    { id: "historian", icon: "📊", title: "Scout Oficial del Fútbol Chileno", desc: "Explora las métricas detalladas de jugadores y clubes en Estadísticas." }
   ];
 
   const state = {
@@ -159,22 +159,18 @@
     state.xp += 150;
     saveState();
     renderTrophies();
-    showToast(trophy.icon, trophy.title, '¡TROFEO DESBLOQUEADO!', true);
+    showToast(trophy.icon, trophy.title);
   }
 
   let toastTimer = null;
-  function showToast(icon, title, eyebrow = '¡TROFEO DESBLOQUEADO!', celebrate = false) {
+  function showToast(icon, title, eyebrow = '¡TROFEO DESBLOQUEADO!') {
     const el = document.getElementById('achievementToast');
     document.getElementById('toastIcon').textContent = icon;
     document.getElementById('toastEyebrow').textContent = eyebrow;
     document.getElementById('toastTitle').textContent = title;
     el.classList.remove('hidden');
-    if (celebrate) {
-      AUDIO.champion();
-      FX.burstGoal(window.innerWidth - 140, window.innerHeight - 80, 40);
-    } else {
-      AUDIO.varScan();
-    }
+    AUDIO.champion();
+    FX.burstGoal(window.innerWidth - 140, window.innerHeight - 80, 40);
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.add('hidden'), 3800);
   }
@@ -194,7 +190,7 @@
     document.getElementById('duelBestStreak').textContent = String(state.duelBest);
     document.getElementById('trophyCountPill').textContent = `${state.trophies.length}/${TROPHIES.length}`;
     document.getElementById('totalQuestionsBadge').textContent =
-      `⚽ ${DATA.questions.length} JUGADAS VERIFICADAS + SOFASCORE 3 TORNEOS`;
+      `⚽ ${DATA.questions.length} JUGADAS · MODO DT 2D · CARRERA DE 20 AÑOS`;
 
     if (nextRank) {
       const pct = Math.min(100, Math.max(8, ((state.xp - currentRank.min) / (nextRank.min - currentRank.min)) * 100));
@@ -240,21 +236,9 @@
     };
   }
 
-  // Cinta de noticias continua
-  const baseTickerHTML = document.getElementById('tickerContent').innerHTML;
-  function refreshTicker(liveNews = []) {
-    const tickerEl = document.getElementById('tickerContent');
-    let newsSpans = '';
-    if (liveNews && liveNews.length > 0) {
-      newsSpans = liveNews
-        .slice(0, 4)
-        .map((n) => `<span>📰 <strong>EN VIVO:</strong> ${escapeHtml(n.headline)}</span>`)
-        .join('');
-    }
-    const combined = newsSpans + baseTickerHTML;
-    tickerEl.innerHTML = combined + combined;
-  }
-  refreshTicker(LIVE.state.news);
+  // Duplicar cinta de titulares para bucle continuo
+  const tickerEl = document.getElementById('tickerContent');
+  tickerEl.innerHTML = tickerEl.innerHTML + tickerEl.innerHTML;
 
   // Sonido
   const soundBtn = document.getElementById('soundToggleBtn');
@@ -264,7 +248,7 @@
     soundBtn.textContent = muted ? '🔇' : '🔊';
   });
 
-  // Duración del partido
+  // Duración del partido Quiz
   document.querySelectorAll('.len-pill[data-qcount]').forEach((pill) => {
     pill.classList.toggle('active', Number(pill.dataset.qcount) === state.preferredQuizLen);
     pill.addEventListener('click', () => {
@@ -290,13 +274,15 @@
     if (viewName === 'manager' && window.fmChile) {
       window.fmChile.render(true);
     }
+    if (viewName === 'career' && window.playerCareerChile) {
+      window.playerCareerChile.render();
+    }
     if (viewName === 'sofascore') {
       unlockTrophy('historian');
       renderSofaHub();
     }
     if (viewName === 'duel' && !duelState.active) startDuelGame();
     if (viewName === 'penalties' && !penState.initialized) startPenaltiesGame();
-    if (viewName === 'live') renderLiveCenter();
     if (viewName === 'trophies') renderTrophies();
   }
 
@@ -307,14 +293,9 @@
     showQuizLobby();
   });
 
-  document.getElementById('goToFullTableBtn').addEventListener('click', () => {
-    switchView('sofascore');
-  });
-
-  const mgrHeroBtn = document.getElementById('goToManagerHeroBtn');
-  if (mgrHeroBtn) {
-    mgrHeroBtn.addEventListener('click', () => switchView('manager'));
-  }
+  document.getElementById('goToFullTableBtn').addEventListener('click', () => switchView('sofascore'));
+  document.getElementById('goToManagerHeroBtn').addEventListener('click', () => switchView('manager'));
+  document.getElementById('goToCareerHeroBtn').addEventListener('click', () => switchView('career'));
 
   function renderHeroMiniStandings() {
     const container = document.getElementById('heroMiniStandings');
@@ -323,7 +304,7 @@
       .map((t) => {
         const iconHtml = window.renderClubCrestHTML
           ? window.renderClubCrestHTML(t.team, t.logo, 'mini-crest')
-          : `<span class="team-dot" style="background:${t.colors?.[0] || '#2563eb'}"></span>`;
+          : '';
         return `
         <div class="mini-row">
           <div class="mini-team">
@@ -337,9 +318,9 @@
       .join('');
   }
 
-  // ---------- 4. CENTRAL SOFASCORE (3 TORNEOS: PRIMERA, COPA CHILE, PRIMERA B) ----------
+  // ---------- 4. CENTRAL ESTADÍSTICA (3 TORNEOS: PRIMERA, COPA CHILE, PRIMERA B) ----------
   const sofaUI = {
-    league: 'primera', // 'primera' | 'copachile' | 'primerab'
+    league: 'primera',
     pane: 'sofa-pane-players',
     posFilter: 'ALL',
     playerSort: { key: 'rating', dir: 'desc' },
@@ -357,7 +338,6 @@
 
     document.getElementById('sofaTournamentTitle').textContent = tour.title;
     document.getElementById('sofaTournamentSummary').textContent = tour.summary;
-    document.getElementById('sofaExternalLink').href = tour.url;
 
     document.querySelectorAll('.sofa-league-btn').forEach((b) =>
       b.classList.toggle('active', b.dataset.sofaLeague === sofaUI.league)
@@ -434,10 +414,6 @@
   function openPlayerModal(p, tourTitle) {
     AUDIO.click();
     const initials = p.name.split(' ').map((w) => w[0]).slice(0, 2).join('');
-    const avatarHtml = p.photo
-      ? `<img src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.name)}">`
-      : initials;
-
     const isGK = p.pos === 'ARQ';
     const attackPct = isGK ? Math.min(100, (p.cleanSheets || 0) * 7.5) : Math.min(100, ((p.goals || 0) * 3.5) + ((p.shotsOnTarget || 0) * 1.1));
     const createPct = isGK ? Math.min(100, (p.saves || 0) * 1.05) : Math.min(100, ((p.assists || 0) * 6) + ((p.keyPasses || 0) * 1.1));
@@ -446,7 +422,7 @@
 
     document.getElementById('playerModalContent').innerHTML = `
       <div class="pm-header">
-        <div class="pm-avatar">${avatarHtml}</div>
+        <div class="pm-avatar">${initials}</div>
         <div style="flex:1">
           <span class="pos-chip pos-${escapeHtml(p.pos)}">${escapeHtml(p.pos)}</span>
           <span class="muted" style="margin-left:8px;">${escapeHtml(tourTitle)}</span>
@@ -454,7 +430,7 @@
           <div class="muted">${escapeHtml(p.team)} · ${p.pj || 0} Partidos (${p.minutes || 0} min)</div>
         </div>
         <div style="text-align:right">
-          <div class="muted" style="font-size:10px; margin-bottom:4px;">SOFASCORE</div>
+          <div class="muted" style="font-size:10px; margin-bottom:4px;">VALORACIÓN</div>
           <span class="sofa-rating ${ratingClass(p.rating)}" style="font-size:18px; padding:8px 12px;">
             ${Number(p.rating || 0).toFixed(2)}
           </span>
@@ -519,9 +495,7 @@
     document.getElementById('playerModal').classList.add('hidden');
   });
   document.getElementById('playerModal').addEventListener('click', (e) => {
-    if (e.target.id === 'playerModal') {
-      document.getElementById('playerModal').classList.add('hidden');
-    }
+    if (e.target.id === 'playerModal') document.getElementById('playerModal').classList.add('hidden');
   });
 
   function renderSofaTeamsTable() {
@@ -541,7 +515,7 @@
       .map((t, idx) => {
         const logoHtml = window.renderClubCrestHTML
           ? window.renderClubCrestHTML(t.team, t.logo, 'club-crest-img')
-          : `<span class="club-badge">${escapeHtml(t.short || 'CL')}</span>`;
+          : '';
         return `
         <tr class="clickable-row" data-club-drill="${escapeHtml(t.team)}" title="Clic para filtrar los jugadores de ${escapeHtml(t.team)}">
           <td><strong>${idx + 1}</strong></td>
@@ -570,7 +544,6 @@
       })
       .join('');
 
-    // Al hacer clic en un club, abre la pestaña de jugadores filtrada por ese club
     tbody.querySelectorAll('tr[data-club-drill]').forEach((tr) => {
       tr.addEventListener('click', () => {
         AUDIO.click();
@@ -660,7 +633,7 @@
         .map((t) => {
           const badgeHtml = window.renderClubCrestHTML
             ? window.renderClubCrestHTML(t.team, t.logo, 'club-crest-img')
-            : `<span class="club-badge">${escapeHtml(t.short)}</span>`;
+            : '';
 
           return `
           <tr class="zone-${t.zone}">
@@ -730,14 +703,12 @@
   document.getElementById('sofaTeamStatsSearch').addEventListener('input', renderSofaTeamsTable);
   document.getElementById('teamSearchInput').addEventListener('input', renderSofaStandingsOrCopa);
 
-  // Ordenar columnas Jugadores SofaScore
   document.querySelectorAll('#sofaPlayersTable th[data-p-sort]').forEach((th) => {
     th.addEventListener('click', () => {
       AUDIO.click();
       const key = th.dataset.pSort;
-      if (sofaUI.playerSort.key === key) {
-        sofaUI.playerSort.dir = sofaUI.playerSort.dir === 'desc' ? 'asc' : 'desc';
-      } else {
+      if (sofaUI.playerSort.key === key) sofaUI.playerSort.dir = sofaUI.playerSort.dir === 'desc' ? 'asc' : 'desc';
+      else {
         sofaUI.playerSort.key = key;
         sofaUI.playerSort.dir = 'desc';
       }
@@ -751,14 +722,12 @@
     });
   });
 
-  // Ordenar columnas Equipos SofaScore
   document.querySelectorAll('#sofaTeamsTable th[data-t-sort]').forEach((th) => {
     th.addEventListener('click', () => {
       AUDIO.click();
       const key = th.dataset.tSort;
-      if (sofaUI.teamSort.key === key) {
-        sofaUI.teamSort.dir = sofaUI.teamSort.dir === 'desc' ? 'asc' : 'desc';
-      } else {
+      if (sofaUI.teamSort.key === key) sofaUI.teamSort.dir = sofaUI.teamSort.dir === 'desc' ? 'asc' : 'desc';
+      else {
         sofaUI.teamSort.key = key;
         sofaUI.teamSort.dir = 'desc';
       }
@@ -772,14 +741,12 @@
     });
   });
 
-  // Ordenar columnas Tabla Posiciones
   document.querySelectorAll('#standingsTable th[data-sort]').forEach((th) => {
     th.addEventListener('click', () => {
       AUDIO.click();
       const key = th.dataset.sort;
-      if (sofaUI.tableSort.key === key) {
-        sofaUI.tableSort.dir = sofaUI.tableSort.dir === 'desc' ? 'asc' : 'desc';
-      } else {
+      if (sofaUI.tableSort.key === key) sofaUI.tableSort.dir = sofaUI.tableSort.dir === 'desc' ? 'asc' : 'desc';
+      else {
         sofaUI.tableSort.key = key;
         sofaUI.tableSort.dir = key === 'pos' ? 'asc' : 'desc';
       }
@@ -912,9 +879,7 @@
     quizState.timerId = setInterval(() => {
       quizState.timeLeft = Math.max(0, quizState.timeLeft - 0.1);
       const whole = Math.ceil(quizState.timeLeft);
-      if (whole !== lastWholeSec && whole <= 5 && whole > 0) {
-        AUDIO.tick(true);
-      }
+      if (whole !== lastWholeSec && whole <= 5 && whole > 0) AUDIO.tick(true);
       lastWholeSec = whole;
       updateTimerUI();
 
@@ -1058,9 +1023,7 @@
     const total = quizState.deck.length;
     const accuracy = Math.round((quizState.correctCount / total) * 100);
 
-    if (quizState.score > state.bestScore) {
-      state.bestScore = quizState.score;
-    }
+    if (quizState.score > state.bestScore) state.bestScore = quizState.score;
     addXP(100);
 
     unlockTrophy('debut');
@@ -1118,25 +1081,24 @@
     }
   });
 
-  // ---------- 6. MODO 2: ¿QUIÉN TIENE MÁS? (9 MAZOS SOFASCORE + HISTÓRICOS) ----------
+  // ---------- 6. MODO ¿QUIÉN TIENE MÁS? (9 MAZOS) ----------
   function buildDuelDecks() {
     const sf = DATA.sofascore;
     return [
       {
-        tag: 'SOFASCORE · RATING JUGADORES 2026',
-        sub: 'Valoración promedio SofaScore en Liga de Primera 2026',
-        unit: 'RATING SOFASCORE',
+        tag: 'VALORACIÓN JUGADORES 2026',
+        sub: 'Rating promedio en Liga de Primera 2026',
+        unit: 'RATING',
         isDecimal: true,
         items: sf.primera.players.slice(0, 22).map((p) => ({
           title: p.name,
           avatar: p.pos,
-          photo: p.photo || '',
           value: p.rating,
           extra: p.team
         }))
       },
       {
-        tag: 'SOFASCORE · POSESIÓN EQUIPOS 2026',
+        tag: 'POSESIÓN EQUIPOS 2026',
         sub: 'Porcentaje de posesión promedio en Liga de Primera 2026',
         unit: '% DE POSESIÓN',
         isDecimal: true,
@@ -1148,7 +1110,7 @@
         }))
       },
       {
-        tag: 'SOFASCORE · PRIMERA B 2026 (#1240)',
+        tag: 'PRIMERA B 2026',
         sub: 'Puntos totales en la Fase Regular de Primera B 2026',
         unit: 'PUNTOS EN PRIMERA B',
         items: sf.primerab.standings.map((t) => ({
@@ -1170,7 +1132,7 @@
         }))
       },
       {
-        tag: 'TABLA LIGA DE PRIMERA 2026 (#11653)',
+        tag: 'TABLA LIGA DE PRIMERA 2026',
         sub: 'Puntos totales en Primera División 2026',
         unit: 'PUNTOS',
         items: sf.primera.standings.map((t) => ({
@@ -1254,9 +1216,7 @@
 
   function renderDuelAvatar(elId, item) {
     const el = document.getElementById(elId);
-    if (item.photo) {
-      el.innerHTML = `<img src="${escapeHtml(item.photo)}" alt="" style="width:54px;height:54px;object-fit:cover;border-radius:50%;">`;
-    } else if (item.logo || (!item.extra && window.renderClubCrestHTML)) {
+    if (item.logo || (!item.extra && window.renderClubCrestHTML)) {
       el.innerHTML = window.renderClubCrestHTML(item.title, item.logo || '', 'fm-big-crest');
     } else if (item.extra && window.renderClubCrestHTML && !item.extra.includes('-')) {
       el.innerHTML = window.renderClubCrestHTML(item.extra, '', 'fm-big-crest');
@@ -1366,7 +1326,7 @@
     startDuelGame();
   });
 
-  // ---------- 7. MODO 3: TANDA DE PENALES ----------
+  // ---------- 7. TANDA DE PENALES ----------
   const penState = {
     initialized: false,
     round: 0,
@@ -1512,7 +1472,7 @@
     startPenaltiesGame();
   });
 
-  // ---------- 8. VISTA MARCADORES & NOTICIAS EN VIVO ----------
+  // ---------- 8. RÉCORDS HISTÓRICOS, CUADRO DE HONOR & ENCICLOPEDIA ----------
   function renderHonors2026() {
     document.getElementById('honors2026Grid').innerHTML = DATA.season2026Honors
       .map(
@@ -1526,136 +1486,6 @@
       .join('');
   }
 
-  function renderLiveCenter() {
-    const st = LIVE.state;
-    const statusText = document.getElementById('livePanelStatusText');
-    if (st.status === 'live') {
-      const srcStr = (st.sourcesActive || []).join(' + ') || 'Red Deportiva';
-      statusText.textContent = `🟢 Conectado (${srcStr}) · Última actualización: ${st.lastSync}`;
-    } else if (st.status === 'syncing') {
-      statusText.textContent = '🔄 Sincronizando SofaScore (11653, 1221, 1240) y ESPN Chile...';
-    } else {
-      statusText.textContent = st.lastSync
-        ? `📦 Mostrando caché sincronizada (${st.lastSync}) + base SofaScore 2026 verificada.`
-        : '📦 Base SofaScore 2026 completa activa (Primera, Copa Chile y Primera B).';
-    }
-
-    const matchesGrid = document.getElementById('liveMatchesGrid');
-    if (st.matches && st.matches.length > 0) {
-      document.getElementById('liveMatchesCountChip').textContent = `${st.matches.length} Partidos Sincronizados`;
-      matchesGrid.innerHTML = st.matches
-        .map((m) => {
-          const homeIcon = m.home.logo ? `<img src="${escapeHtml(m.home.logo)}" alt="" class="mini-crest">` : '⚽';
-          const awayIcon = m.away.logo ? `<img src="${escapeHtml(m.away.logo)}" alt="" class="mini-crest">` : '⚽';
-          return `
-          <article class="match-card">
-            <div class="match-meta">
-              <span>${escapeHtml(m.tournament)}</span>
-              <span class="match-status ${escapeHtml(m.state)}">${escapeHtml(m.statusDetail)}</span>
-            </div>
-            <div class="match-team-row">
-              <div class="match-team-info">${homeIcon} <span>${escapeHtml(m.home.name)}</span></div>
-              <span class="match-score">${escapeHtml(m.home.score)}</span>
-            </div>
-            <div class="match-team-row">
-              <div class="match-team-info">${awayIcon} <span>${escapeHtml(m.away.name)}</span></div>
-              <span class="match-score">${escapeHtml(m.away.score)}</span>
-            </div>
-            <div class="match-venue">🏟️ ${escapeHtml(m.venue)} · ${escapeHtml(m.city)}</div>
-          </article>`;
-        })
-        .join('');
-    } else {
-      document.getElementById('liveMatchesCountChip').textContent = 'Finales Oficiales 2026';
-      matchesGrid.innerHTML = `
-        <article class="match-card">
-          <div class="match-meta"><span>Final Copa Chile 2026 (#89063)</span><span class="match-status">Penales 3-2</span></div>
-          <div class="match-team-row"><div class="match-team-info">⚪ <span>Colo-Colo (Vidal 90+11')</span></div><span class="match-score">1 (2)</span></div>
-          <div class="match-team-row"><div class="match-team-info">🔵 <span>U. de Chile 🏆 (Arce 23')</span></div><span class="match-score">1 (3)</span></div>
-          <div class="match-venue">🏟️ Estadio El Teniente · Rancagua</div>
-        </article>
-        <article class="match-card">
-          <div class="match-meta"><span>Final Liguilla Primera B (#89007)</span><span class="match-status">Global 2-1</span></div>
-          <div class="match-team-row"><div class="match-team-info">🟡 <span>San Luis 🏆 (DT H. Suazo)</span></div><span class="match-score">2</span></div>
-          <div class="match-team-row"><div class="match-team-info">🔵 <span>Deportes Antofagasta</span></div><span class="match-score">1</span></div>
-          <div class="match-venue">🏟️ Lucio Fariña · Figura: Nicolás Peranic</div>
-        </article>
-        <article class="match-card">
-          <div class="match-meta"><span>Desempate Campeón Primera B</span><span class="match-status">Penales</span></div>
-          <div class="match-team-row"><div class="match-team-info">🟠 <span>Cobreloa 🏆 (Gotti 21 goles)</span></div><span class="match-score">57 pts (P)</span></div>
-          <div class="match-team-row"><div class="match-team-info">🟡 <span>San Luis de Quillota</span></div><span class="match-score">57 pts</span></div>
-          <div class="match-venue">🏟️ Estadio Santa Laura · Santiago</div>
-        </article>`;
-    }
-
-    const newsGrid = document.getElementById('liveNewsGrid');
-    if (st.news && st.news.length > 0) {
-      newsGrid.innerHTML = st.news
-        .map(
-          (n) => `
-        <a class="news-card" href="${escapeHtml(n.link)}" target="_blank" rel="noopener noreferrer">
-          ${n.image ? `<img src="${escapeHtml(n.image)}" alt="" class="news-thumb">` : ''}
-          <div class="news-body">
-            <h4>${escapeHtml(n.headline)}</h4>
-            <p>${escapeHtml(n.description)}</p>
-            <span class="news-cta">Leer crónica completa →</span>
-          </div>
-        </a>`
-        )
-        .join('');
-    } else {
-      newsGrid.innerHTML = `
-        <div class="vault-card">
-          <span class="cat-badge">SofaScore 3 Torneos</span>
-          <h5>Explora la pestaña "🟢 SofaScore (3 Ligas)"</h5>
-          <p>Tienes cargadas todas las métricas detalladas de jugadores y equipos de Primera División (#11653), Copa Chile (#1221) y Primera B (#1240).</p>
-        </div>`;
-    }
-  }
-
-  async function triggerManualLiveSync() {
-    AUDIO.click();
-    const ok = await LIVE.syncNow();
-    if (ok) {
-      const src = (LIVE.state.sourcesActive || []).join(' + ');
-      showToast('🟢', `${src} actualizado (${LIVE.state.lastSync})`, 'SINCRONIZACIÓN EN VIVO OK', false);
-    } else {
-      showToast('📦', 'Mostrando base completa SofaScore 2026 integrada', 'MODO LOCAL ACTIVO', false);
-    }
-  }
-
-  document.getElementById('liveSyncTopBtn').addEventListener('click', triggerManualLiveSync);
-  document.getElementById('refreshLivePanelBtn').addEventListener('click', triggerManualLiveSync);
-  document.getElementById('sofaSyncBtn').addEventListener('click', triggerManualLiveSync);
-
-  LIVE.onUpdate((liveState) => {
-    const dot = document.getElementById('liveDotIndicator');
-    const lbl = document.getElementById('liveSyncLabel');
-    dot.className = 'live-dot';
-
-    if (liveState.status === 'syncing') {
-      dot.classList.add('is-syncing');
-      lbl.textContent = 'Sincronizando...';
-    } else if (liveState.status === 'live') {
-      dot.classList.add('is-live');
-      const hasSofa = (liveState.sourcesActive || []).some((s) => s.includes('SofaScore'));
-      lbl.textContent = `${hasSofa ? 'SofaScore' : 'En Vivo'} · ${liveState.lastSync}`;
-      document.getElementById('heroSyncChip').textContent = `🟢 En Vivo ${liveState.lastSync}`;
-      refreshTicker(liveState.news);
-    } else {
-      dot.classList.add('is-offline');
-      lbl.textContent = liveState.lastSync ? `Caché · ${liveState.lastSync}` : 'SofaScore 2026';
-    }
-
-    if (window.hydrateAllClubLogos) window.hydrateAllClubLogos();
-    updateHUD();
-    renderHeroMiniStandings();
-    renderSofaHub();
-    renderLiveCenter();
-    renderVault();
-  });
-
-  // ---------- 9. RÉCORDS HISTÓRICOS & ENCICLOPEDIA ----------
   function renderLeaderBars(containerId, list, maxVal) {
     const el = document.getElementById(containerId);
     if (!el) return;
@@ -1740,7 +1570,7 @@
     });
   });
 
-  // ---------- 10. VITRINA DE TROFEOS ----------
+  // ---------- 9. VITRINA DE TROFEOS ----------
   function renderTrophies() {
     document.getElementById('trophiesGrid').innerHTML = TROPHIES.map((t) => {
       const unlocked = state.trophies.includes(t.id);
@@ -1764,7 +1594,7 @@
     }
   });
 
-  // ---------- 11. PWA & AUTO-SINCRONIZACIÓN ----------
+  // ---------- 10. PWA ----------
   let deferredPrompt = null;
   const installBtn = document.getElementById('installPwaBtn');
 
@@ -1795,13 +1625,4 @@
   renderHistoricScorers();
   renderVault();
   renderTrophies();
-  renderLiveCenter();
-
-  // Sincronización automática al abrir y cada 90 segundos
-  LIVE.syncNow();
-  setInterval(() => {
-    if (document.visibilityState === 'visible') {
-      LIVE.syncNow();
-    }
-  }, 90000);
 })();

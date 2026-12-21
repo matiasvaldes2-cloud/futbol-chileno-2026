@@ -1,49 +1,97 @@
 // ============================================================================
-// MOTOR MODO DT / FOOTBALL MANAGER CHILE 2026 (PLANTELES CERRADOS · 30 FECHAS)
-// - Selección libre entre los 32 clubes (Liga de Primera o Primera B)
-// - Sin fichajes: planteles oficiales tal como cerraron 2026
-// - Gestión de 11 titular, formación, estilo táctico (sistema de contrarresto),
-//   mentalidad y charla técnica: ¡cualquiera puede ganarle a cualquiera!
-// - Simulación rápida (5s con relato) o instantánea (1 clic) con cambios automáticos
+// MOTOR MODO DT / FOOTBALL MANAGER CHILE 2026 v5.0
+// Incluye Simulador Visual 2D en Canvas con 22 Fichitas en Movimiento + Balón,
+// control de velocidad (1x / 2x / 4x / Saltar), planteles cerrados 2026
+// (18 jugadores por club) y cambios automáticos al minuto 65'.
 // ============================================================================
 
 (() => {
   const FM_DB = window.FM_CHILE_DATA;
-  const SAVE_KEY = 'fq_fm2026_career_v1';
+  const SAVE_KEY = 'fq_fm2026_career_v2';
 
+  // Coordenadas normalizadas (x: 0..1 de arco propio a rival, y: 0..1 arriba a abajo) para las 11 fichitas
   const FORMATIONS = {
-    "4-3-3":   { label: "4-3-3 Ofensivo",   slots: ["ARQ", "DEF", "DEF", "DEF", "DEF", "MED", "MED", "MED", "DEL", "DEL", "DEL"], rows: [[8,9,10],[5,6,7],[1,2,3,4],[0]] },
-    "4-4-2":   { label: "4-4-2 Clásico",    slots: ["ARQ", "DEF", "DEF", "DEF", "DEF", "MED", "MED", "MED", "MED", "DEL", "DEL"], rows: [[9,10],[5,6,7,8],[1,2,3,4],[0]] },
-    "4-2-3-1": { label: "4-2-3-1 Control",  slots: ["ARQ", "DEF", "DEF", "DEF", "DEF", "MED", "MED", "MED", "MED", "MED", "DEL"], rows: [[10],[7,8,9],[5,6],[1,2,3,4],[0]] },
-    "3-5-2":   { label: "3-5-2 Carrileros", slots: ["ARQ", "DEF", "DEF", "DEF", "MED", "MED", "MED", "MED", "MED", "DEL", "DEL"], rows: [[9,10],[4,5,6,7,8],[1,2,3],[0]] },
-    "5-3-2":   { label: "5-3-2 Muralla",    slots: ["ARQ", "DEF", "DEF", "DEF", "DEF", "DEF", "MED", "MED", "MED", "DEL", "DEL"], rows: [[9,10],[6,7,8],[1,2,3,4,5],[0]] }
+    "4-3-3": {
+      label: "4-3-3 Ofensivo",
+      slots: ["ARQ", "DEF", "DEF", "DEF", "DEF", "MED", "MED", "MED", "DEL", "DEL", "DEL"],
+      rows: [[8, 9, 10], [5, 6, 7], [1, 2, 3, 4], [0]],
+      coords: [
+        [0.06, 0.50],
+        [0.23, 0.16], [0.21, 0.38], [0.21, 0.62], [0.23, 0.84],
+        [0.45, 0.25], [0.42, 0.50], [0.45, 0.75],
+        [0.72, 0.20], [0.76, 0.50], [0.72, 0.80]
+      ]
+    },
+    "4-4-2": {
+      label: "4-4-2 Clásico",
+      slots: ["ARQ", "DEF", "DEF", "DEF", "DEF", "MED", "MED", "MED", "MED", "DEL", "DEL"],
+      rows: [[9, 10], [5, 6, 7, 8], [1, 2, 3, 4], [0]],
+      coords: [
+        [0.06, 0.50],
+        [0.23, 0.16], [0.21, 0.38], [0.21, 0.62], [0.23, 0.84],
+        [0.48, 0.16], [0.45, 0.38], [0.45, 0.62], [0.48, 0.84],
+        [0.75, 0.36], [0.75, 0.64]
+      ]
+    },
+    "4-2-3-1": {
+      label: "4-2-3-1 Control",
+      slots: ["ARQ", "DEF", "DEF", "DEF", "DEF", "MED", "MED", "MED", "MED", "MED", "DEL"],
+      rows: [[10], [7, 8, 9], [5, 6], [1, 2, 3, 4], [0]],
+      coords: [
+        [0.06, 0.50],
+        [0.23, 0.16], [0.21, 0.38], [0.21, 0.62], [0.23, 0.84],
+        [0.39, 0.36], [0.39, 0.64],
+        [0.60, 0.20], [0.58, 0.50], [0.60, 0.80],
+        [0.78, 0.50]
+      ]
+    },
+    "3-5-2": {
+      label: "3-5-2 Carrileros",
+      slots: ["ARQ", "DEF", "DEF", "DEF", "MED", "MED", "MED", "MED", "MED", "DEL", "DEL"],
+      rows: [[9, 10], [4, 5, 6, 7, 8], [1, 2, 3], [0]],
+      coords: [
+        [0.06, 0.50],
+        [0.22, 0.25], [0.20, 0.50], [0.22, 0.75],
+        [0.49, 0.13], [0.44, 0.33], [0.42, 0.50], [0.44, 0.67], [0.49, 0.87],
+        [0.75, 0.36], [0.75, 0.64]
+      ]
+    },
+    "5-3-2": {
+      label: "5-3-2 Muralla",
+      slots: ["ARQ", "DEF", "DEF", "DEF", "DEF", "DEF", "MED", "MED", "MED", "DEL", "DEL"],
+      rows: [[9, 10], [6, 7, 8], [1, 2, 3, 4, 5], [0]],
+      coords: [
+        [0.06, 0.50],
+        [0.25, 0.12], [0.21, 0.31], [0.19, 0.50], [0.21, 0.69], [0.25, 0.88],
+        [0.46, 0.26], [0.43, 0.50], [0.46, 0.74],
+        [0.73, 0.36], [0.73, 0.64]
+      ]
+    }
   };
 
-  // Rueda táctica: cada estilo domina a uno y sufre contra otro (+5.8 / -3.2 OVR efectivo)
   const STYLES = {
-    press:      { id: "press",      name: "🔥 Presión Alta",        beats: "possession", losesTo: "counter",    staminaCost: 13, hint: "Ahoga a rivales de Posesión; vulnerable al Contragolpe." },
-    possession: { id: "possession", name: "🧭 Posesión y Toque",    beats: "lowblock",   losesTo: "press",      staminaCost: 9,  hint: "Abre rivales en Bloque Bajo; sufre ante Presión Alta." },
-    lowblock:   { id: "lowblock",   name: "🛡️ Bloque Bajo y Orden", beats: "counter",    losesTo: "possession", staminaCost: 8,  hint: "Anula el Contragolpe rival; cede terreno ante Posesión." },
-    counter:    { id: "counter",    name: "⚡ Contragolpe Directo", beats: "press",      losesTo: "lowblock",   staminaCost: 10, hint: "Letal contra Presión Alta; le cuesta ante Bloque Bajo." }
+    press:      { id: "press",      name: "🔥 Presión Alta",        beats: "possession", losesTo: "counter",    staminaCost: 13, linePush: +0.07, hint: "Ahoga a rivales de Posesión; vulnerable al Contragolpe." },
+    possession: { id: "possession", name: "🧭 Posesión y Toque",    beats: "lowblock",   losesTo: "press",      staminaCost: 9,  linePush: +0.03, hint: "Abre rivales en Bloque Bajo; sufre ante Presión Alta." },
+    lowblock:   { id: "lowblock",   name: "🛡️ Bloque Bajo y Orden", beats: "counter",    losesTo: "possession", staminaCost: 8,  linePush: -0.06, hint: "Anula el Contragolpe rival; cede terreno ante Posesión." },
+    counter:    { id: "counter",    name: "⚡ Contragolpe Directo", beats: "press",      losesTo: "lowblock",   staminaCost: 10, linePush: -0.02, hint: "Letal contra Presión Alta; le cuesta ante Bloque Bajo." }
   };
 
   const MENTALITIES = {
-    cautious: { id: "cautious", name: "🛡️ Cautelosa", atkMod: -1.4, defMod: +2.6 },
-    balanced: { id: "balanced", name: "⚖️ Equilibrada", atkMod: +0.6, defMod: +0.8 },
-    attacking:{ id: "attacking",name: "⚔️ Ofensiva",   atkMod: +2.8, defMod: -1.5 }
+    cautious:  { id: "cautious",  name: "🛡️ Cautelosa",   atkMod: -1.4, defMod: +2.6 },
+    balanced:  { id: "balanced",  name: "⚖️ Equilibrada", atkMod: +0.6, defMod: +0.8 },
+    attacking: { id: "attacking", name: "⚔️ Ofensiva",    atkMod: +2.8, defMod: -1.5 }
   };
 
   const PEP_TALKS = {
-    calm:    { id: "calm",    name: "🧠 'Orden táctico y concentración los 90 minutos'", bonusType: "underdog" },
-    passion: { id: "passion", name: "❤️ '¡Jueguen por esta camiseta y nuestra gente!'", bonusType: "home" },
-    demand:  { id: "demand",  name: "🔥 '¡Salgan a presionar y ganar desde el minuto 1!'", bonusType: "favorite" }
+    calm:    { id: "calm",    name: "🧠 'Orden táctico y concentración los 90 minutos'" },
+    passion: { id: "passion", name: "❤️ '¡Jueguen por esta camiseta y nuestra gente!'" },
+    demand:  { id: "demand",  name: "🔥 '¡Salgan a presionar y ganar desde el minuto 1!'" }
   };
 
   function escapeHtml(s) {
     return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  // Genera calendario round-robin de 30 fechas (Ida y Vuelta) para 16 clubes
   function generateSchedule(clubIds) {
     const teams = [...clubIds];
     const n = teams.length;
@@ -59,7 +107,6 @@
         else matches.push({ home: t2, away: t1 });
       }
       roundsFirstHalf.push(matches);
-      // Rotar dejando fijo el índice 0
       const last = rot.pop();
       rot.splice(1, 0, last);
     }
@@ -80,13 +127,413 @@
     return { atk, mid, def, ovr: Math.round((atk + mid + def) / 3) };
   }
 
+  // ==========================================================================
+  // ANIMADOR 2D DE CANCHA CON 22 FICHITAS Y BALÓN EN TIEMPO REAL (~32s a 1x)
+  // ==========================================================================
+  class Match2DPitchSimulator {
+    constructor(canvas, report, homeClub, awayClub, onFinish) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext('2d');
+      this.rep = report;
+      this.homeClub = homeClub;
+      this.awayClub = awayClub;
+      this.onFinish = onFinish;
+
+      this.speed = 1; // 1x (~32 seg por partido), 2x (~16 seg), 4x (~8 seg)
+      this.matchMin = 0; // 0 .. 90
+      this.stopped = false;
+      this.lastTs = performance.now();
+
+      // Colores de fichitas evitando choque cromático
+      this.homeKit = window.getClubKitColors ? window.getClubKitColors(homeClub.name) : { primary: '#e11d48', secondary: '#ffffff', text: '#ffffff' };
+      this.awayKit = window.getClubKitColors ? window.getClubKitColors(awayClub.name) : { primary: '#2563eb', secondary: '#facc15', text: '#ffffff' };
+      if (this.homeKit.primary.toLowerCase() === this.awayKit.primary.toLowerCase()) {
+        this.awayKit = {
+          primary: this.awayKit.secondary !== this.homeKit.primary ? this.awayKit.secondary : '#facc15',
+          secondary: '#0f172a',
+          text: '#0f172a'
+        };
+      }
+
+      const hCoords = (FORMATIONS[homeClub.formation] || FORMATIONS['4-3-3']).coords;
+      const aCoords = (FORMATIONS[awayClub.formation] || FORMATIONS['4-3-3']).coords;
+      const hPush = STYLES[homeClub.style]?.linePush || 0;
+      const aPush = STYLES[awayClub.style]?.linePush || 0;
+
+      this.homeTokens = homeClub.roster.slice(0, 11).map((p, i) => ({
+        num: i + 1,
+        name: p.name.split(' ').slice(-1)[0],
+        pos: p.pos,
+        baseX: i === 0 ? hCoords[i][0] : Math.min(0.84, Math.max(0.16, hCoords[i][0] + hPush)),
+        baseY: hCoords[i][1],
+        x: hCoords[i][0],
+        y: hCoords[i][1],
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      this.awayTokens = awayClub.roster.slice(0, 11).map((p, i) => ({
+        num: i + 1,
+        name: p.name.split(' ').slice(-1)[0],
+        pos: p.pos,
+        baseX: i === 0 ? 1 - aCoords[i][0] : Math.min(0.84, Math.max(0.16, 1 - (aCoords[i][0] + aPush))),
+        baseY: 1 - aCoords[i][1],
+        x: 1 - aCoords[i][0],
+        y: 1 - aCoords[i][1],
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      this.ball = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+      this.possTeam = 'home';
+      this.carrierIdx = 6;
+      this.passCooldown = 0;
+      this.bannerText = '⚽ ¡PITAZO INICIAL!';
+      this.bannerColor = '#38bdf8';
+      this.bannerTimer = 1.8;
+      this.triggeredEvents = new Set();
+
+      this.setupHiDPI();
+      this.frameLoop = this.frameLoop.bind(this);
+      requestAnimationFrame(this.frameLoop);
+    }
+
+    setupHiDPI() {
+      const dpr = window.devicePixelRatio || 1;
+      const w = 620;
+      const h = 360;
+      this.w = w;
+      this.h = h;
+      this.canvas.width = w * dpr;
+      this.canvas.height = h * dpr;
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    setSpeed(mult) {
+      this.speed = mult;
+    }
+
+    skipToEnd() {
+      this.stopped = true;
+      this.onFinish();
+    }
+
+    updateSimulation(dt) {
+      // A 1x: 90 minutos duran ~32 segundos => 2.8125 minutos de partido por segundo real
+      const prevMin = this.matchMin;
+      this.matchMin = Math.min(90, this.matchMin + dt * 2.82 * this.speed);
+
+      if (this.bannerTimer > 0) {
+        this.bannerTimer = Math.max(0, this.bannerTimer - dt);
+      }
+
+      // Verificar si hay un evento programado cerca o recién alcanzado
+      const upcomingEvent = this.rep.timeline.find(
+        (ev, idx) => !this.triggeredEvents.has(idx) && ev.min <= this.matchMin + 2.4 && ev.min >= this.matchMin - 0.5
+      );
+
+      // Disparar evento exacto al cruzar su minuto
+      this.rep.timeline.forEach((ev, idx) => {
+        if (!this.triggeredEvents.has(idx) && this.matchMin >= ev.min) {
+          this.triggeredEvents.add(idx);
+          if (ev.type === 'goal') {
+            if (window.stadiumAudio) window.stadiumAudio.goal();
+            this.bannerText = ev.text;
+            this.bannerColor = '#10b981';
+            this.bannerTimer = 2.6;
+            // Balón dentro del arco rival
+            this.ball.x = ev.side === 'home' ? 0.985 : 0.015;
+            this.ball.y = 0.46 + Math.random() * 0.08;
+            this.ball.tx = this.ball.x;
+            this.ball.ty = this.ball.y;
+          } else if (ev.type === 'save') {
+            this.bannerText = ev.text;
+            this.bannerColor = '#facc15';
+            this.bannerTimer = 1.8;
+          } else if (ev.type === 'sub') {
+            this.bannerText = '🔄 65\' Triple Cambio Automático';
+            this.bannerColor = '#38bdf8';
+            this.bannerTimer = 2.0;
+          }
+          // Actualizar marcador y log lateral en DOM
+          this.syncDomHud();
+        }
+      });
+
+      if (Math.floor(prevMin) !== Math.floor(this.matchMin)) {
+        this.syncDomHud();
+      }
+
+      // Movimiento táctico del balón
+      this.passCooldown -= dt * this.speed;
+      if (upcomingEvent && upcomingEvent.type === 'goal') {
+        // Armar jugada de ataque hacia el arco correspondiente
+        this.possTeam = upcomingEvent.side;
+        const attackers = this.possTeam === 'home' ? this.homeTokens : this.awayTokens;
+        this.carrierIdx = 8 + (upcomingEvent.min % 3); // uno de los atacantes
+        const striker = attackers[Math.min(10, this.carrierIdx)];
+        this.ball.tx = this.possTeam === 'home' ? 0.88 : 0.12;
+        this.ball.ty = striker ? striker.y : 0.5;
+      } else if (this.passCooldown <= 0 && this.bannerColor !== '#10b981') {
+        this.passCooldown = 0.65 + Math.random() * 0.55;
+        // Cambiar posesión según porcentaje real del partido
+        if (Math.random() < 0.28) {
+          this.possTeam = Math.random() * 100 < this.rep.possHome ? 'home' : 'away';
+        }
+        // Elegir nuevo receptor de pase (evitando arquero casi siempre)
+        const pool = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        this.carrierIdx = pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      const activeTeam = this.possTeam === 'home' ? this.homeTokens : this.awayTokens;
+      const carrier = activeTeam[this.carrierIdx] || activeTeam[6];
+
+      if (!(this.bannerTimer > 1.4 && this.bannerColor === '#10b981')) {
+        this.ball.tx = carrier.x + (this.possTeam === 'home' ? 0.018 : -0.018);
+        this.ball.ty = carrier.y;
+      }
+
+      const ballLerp = Math.min(1, dt * 6.5 * this.speed);
+      this.ball.x += (this.ball.tx - this.ball.x) * ballLerp;
+      this.ball.y += (this.ball.ty - this.ball.y) * ballLerp;
+
+      // Mover las 22 fichitas con desplazamiento colectivo hacia la zona del balón
+      const shiftX = (this.ball.x - 0.5) * 0.24;
+      const shiftY = (this.ball.y - 0.5) * 0.18;
+      const tNow = performance.now() * 0.0025;
+
+      const moveTokens = (tokens, isHome) => {
+        tokens.forEach((tk, idx) => {
+          if (idx === 0) {
+            // Arquero sigue la coordenada Y del balón cerca de su línea
+            const gkTargetX = isHome ? 0.045 : 0.955;
+            const gkTargetY = Math.min(0.58, Math.max(0.42, 0.5 + (this.ball.y - 0.5) * 0.35));
+            tk.x += (gkTargetX - tk.x) * Math.min(1, dt * 5 * this.speed);
+            tk.y += (gkTargetY - tk.y) * Math.min(1, dt * 5 * this.speed);
+            return;
+          }
+
+          const hasBallTeam = (isHome && this.possTeam === 'home') || (!isHome && this.possTeam === 'away');
+          const attackPush = hasBallTeam ? (isHome ? 0.06 : -0.06) : (isHome ? -0.04 : 0.04);
+          const wobbleX = Math.cos(tNow + tk.phase) * 0.018;
+          const wobbleY = Math.sin(tNow * 1.2 + tk.phase) * 0.022;
+
+          let tx = Math.min(0.93, Math.max(0.07, tk.baseX + shiftX + attackPush + wobbleX));
+          let ty = Math.min(0.92, Math.max(0.08, tk.baseY + shiftY + wobbleY));
+
+          // Si es el portador o presionador cercano, acercarse más a la jugada
+          if (hasBallTeam && idx === this.carrierIdx) {
+            tx = Math.min(0.92, Math.max(0.08, tx + (isHome ? 0.04 : -0.04)));
+          }
+
+          const pLerp = Math.min(1, dt * 3.4 * this.speed);
+          tk.x += (tx - tk.x) * pLerp;
+          tk.y += (ty - tk.y) * pLerp;
+        });
+      };
+
+      moveTokens(this.homeTokens, true);
+      moveTokens(this.awayTokens, false);
+    }
+
+    syncDomHud() {
+      const minEl = document.getElementById('fm2dClock');
+      const scoreEl = document.getElementById('fm2dScore');
+      const logEl = document.getElementById('fm2dLog');
+      if (!minEl || !scoreEl || !logEl) return;
+
+      const curMin = Math.floor(this.matchMin);
+      minEl.textContent = curMin >= 90 ? "FINAL 90'" : `${curMin}'`;
+
+      const eventsSoFar = this.rep.timeline.filter((_, idx) => this.triggeredEvents.has(idx));
+      const hNow = eventsSoFar.filter((e) => e.type === 'goal' && e.side === 'home').length;
+      const aNow = eventsSoFar.filter((e) => e.type === 'goal' && e.side === 'away').length;
+      scoreEl.textContent = `${hNow} - ${aNow}`;
+
+      logEl.innerHTML =
+        eventsSoFar.length > 0
+          ? [...eventsSoFar]
+              .reverse()
+              .map((ev) => `<div class="fm-log-line">${escapeHtml(ev.text)}</div>`)
+              .join('')
+          : `<div class="fm-log-line muted">⚽ Balón en disputa · Posesión ${this.rep.possHome}% - ${this.rep.possAway}%</div>`;
+    }
+
+    drawPitch() {
+      const ctx = this.ctx;
+      const W = this.w;
+      const H = this.h;
+      const pad = 18;
+      const pw = W - pad * 2;
+      const ph = H - pad * 2;
+
+      // Franjas de césped
+      const stripes = 10;
+      for (let i = 0; i < stripes; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#065f46' : '#047857';
+        ctx.fillRect(pad + (pw / stripes) * i, pad, pw / stripes + 1, ph);
+      }
+
+      // Borde exterior oscuro
+      ctx.fillStyle = '#052e16';
+      ctx.fillRect(0, 0, W, pad);
+      ctx.fillRect(0, H - pad, W, pad);
+      ctx.fillRect(0, 0, pad, H);
+      ctx.fillRect(W - pad, 0, pad, H);
+
+      // Líneas de cal
+      ctx.strokeStyle = 'rgba(255,255,255,0.78)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(pad, pad, pw, ph);
+
+      // Línea media y círculo central
+      ctx.beginPath();
+      ctx.moveTo(W / 2, pad);
+      ctx.lineTo(W / 2, H - pad);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(W / 2, H / 2, 42, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(W / 2, H / 2, 3, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Áreas grandes y chicas
+      const areaW = 86;
+      const areaH = 176;
+      const smallW = 32;
+      const smallH = 88;
+      ctx.strokeRect(pad, (H - areaH) / 2, areaW, areaH);
+      ctx.strokeRect(W - pad - areaW, (H - areaH) / 2, areaW, areaH);
+      ctx.strokeRect(pad, (H - smallH) / 2, smallW, smallH);
+      ctx.strokeRect(W - pad - smallW, (H - smallH) / 2, smallW, smallH);
+
+      // Arcos
+      const goalH = 52;
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.fillRect(pad - 10, (H - goalH) / 2, 10, goalH);
+      ctx.fillRect(W - pad, (H - goalH) / 2, 10, goalH);
+      ctx.strokeRect(pad - 10, (H - goalH) / 2, 10, goalH);
+      ctx.strokeRect(W - pad, (H - goalH) / 2, 10, goalH);
+
+      // Función auxiliar para convertir 0..1 a píxeles
+      const toX = (nx) => pad + nx * pw;
+      const toY = (ny) => pad + ny * ph;
+
+      // Dibujar las 22 fichitas
+      const drawToken = (tk, kit, isCarrier) => {
+        const cx = toX(tk.x);
+        const cy = toY(tk.y);
+
+        // Sombra
+        ctx.fillStyle = 'rgba(0,0,0,0.38)';
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 9, 10, 4.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Halo si lleva la pelota
+        if (isCarrier) {
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Cuerpo de la fichita
+        ctx.fillStyle = kit.primary;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 10.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = kit.secondary || '#ffffff';
+        ctx.stroke();
+
+        // Número de dorsal
+        ctx.fillStyle = kit.text;
+        ctx.font = 'bold 9.5px Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(tk.num), cx, cy + 0.5);
+
+        // Apellido sobre el jugador activo
+        if (isCarrier) {
+          ctx.fillStyle = 'rgba(7,11,20,0.82)';
+          const tw = ctx.measureText(tk.name).width + 10;
+          ctx.fillRect(cx - tw / 2, cy - 25, tw, 13);
+          ctx.fillStyle = '#fde047';
+          ctx.font = 'bold 9px Arial, sans-serif';
+          ctx.fillText(tk.name, cx, cy - 18.5);
+        }
+      };
+
+      this.homeTokens.forEach((tk, i) => drawToken(tk, this.homeKit, this.possTeam === 'home' && this.carrierIdx === i));
+      this.awayTokens.forEach((tk, i) => drawToken(tk, this.awayKit, this.possTeam === 'away' && this.carrierIdx === i));
+
+      // Dibujar Balón
+      const bx = toX(this.ball.x);
+      const by = toY(this.ball.y);
+      ctx.fillStyle = 'rgba(0,0,0,0.4)';
+      ctx.beginPath();
+      ctx.arc(bx + 1.5, by + 3, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(bx, by, 5.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Banner de evento (GOL / ATAJADA / CAMBIOS)
+      if (this.bannerTimer > 0 && this.bannerText) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(7, 11, 20, 0.88)';
+        ctx.strokeStyle = this.bannerColor;
+        ctx.lineWidth = 2;
+        const bw = Math.min(pw - 30, 440);
+        const bx0 = (W - bw) / 2;
+        ctx.fillRect(bx0, 26, bw, 32);
+        ctx.strokeRect(bx0, 26, bw, 32);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12.5px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(this.bannerText.slice(0, 58), W / 2, 42);
+        ctx.restore();
+      }
+    }
+
+    frameLoop(now) {
+      if (this.stopped) return;
+      const dt = Math.min(0.08, (now - this.lastTs) / 1000);
+      this.lastTs = now;
+
+      this.updateSimulation(dt);
+      this.drawPitch();
+
+      if (this.matchMin >= 90 && this.bannerTimer <= 0.1) {
+        this.stopped = true;
+        this.onFinish();
+        return;
+      }
+      requestAnimationFrame(this.frameLoop);
+    }
+  }
+
+  // ==========================================================================
+  // CLASE PRINCIPAL FOOTBALL MANAGER CHILE 2026
+  // ==========================================================================
   class FootballManagerChile {
     constructor() {
       this.career = this.loadCareer();
       this.selectedLeaguePicker = 'primera';
-      this.swapSourceIndex = null; // índice en el plantel (0..10 titular o 11..15 suplente)
-      this.simTimer = null;
-      this.subTab = 'standings'; // 'standings' | 'scorers' | 'results'
+      this.swapSourceIndex = null;
+      this.activePitchSim = null;
+      this.subTab = 'standings';
     }
 
     loadCareer() {
@@ -99,14 +546,10 @@
     }
 
     saveCareer() {
-      if (this.career) {
-        localStorage.setItem(SAVE_KEY, JSON.stringify(this.career));
-      } else {
-        localStorage.removeItem(SAVE_KEY);
-      }
+      if (this.career) localStorage.setItem(SAVE_KEY, JSON.stringify(this.career));
+      else localStorage.removeItem(SAVE_KEY);
     }
 
-    // Construye el mejor XI respetando los puestos de la formación y la energía actual
     autoPickBestXI(roster, formationKey) {
       const slots = FORMATIONS[formationKey].slots;
       const pool = roster.map((p, i) => ({ ...p, origIdx: i }));
@@ -118,7 +561,7 @@
           .filter((p) => !chosenIds.has(p.uid))
           .sort((a, b) => {
             const aMatch = a.pos === neededPos ? 12 : (neededPos !== 'ARQ' && a.pos !== 'ARQ' ? 0 : -35);
-            const bMatch = b.pos === neededPos ? 12 : (neededPos !== 'ARQ' && b.pos !== 'ARQ' ? 0 : -35);
+            const bMatch = b.pos === neededPos ? 12 : (neededPos !== 'ARQ' && a.pos !== 'ARQ' ? 0 : -35);
             const aScore = a.ovr * (0.65 + (a.stamina / 100) * 0.35) + aMatch;
             const bScore = b.ovr * (0.65 + (b.stamina / 100) * 0.35) + bMatch;
             return bScore - aScore;
@@ -133,6 +576,10 @@
     }
 
     startNewCareer(divisionKey, clubId) {
+      if (this.activePitchSim) {
+        this.activePitchSim.stopped = true;
+        this.activePitchSim = null;
+      }
       const clubsRaw = FM_DB[divisionKey];
       const clubs = {};
       const table = {};
@@ -175,7 +622,7 @@
         division: divisionKey,
         divisionTitle: divisionKey === 'primera' ? 'Liga de Primera 2026' : 'Primera B · Ascenso 2026',
         userClubId: clubId,
-        round: 0, // 0..29 (30 fechas)
+        round: 0,
         finished: false,
         clubs,
         table,
@@ -189,7 +636,6 @@
       this.render();
     }
 
-    // Evalúa fuerza efectiva de ataque y defensa de un equipo en un partido
     evaluateTeamMatchStrength(club, opponent, isHome, isUser) {
       const slots = FORMATIONS[club.formation].slots;
       const starters = club.roster.slice(0, 11);
@@ -200,44 +646,38 @@
 
       starters.forEach((p, idx) => {
         const slotPos = slots[idx];
-        // Penalización por cansancio bajo 74%
         const stamFactor = p.stamina >= 75
           ? 0.96 + (p.stamina - 75) * 0.0024
           : 0.72 + (p.stamina / 75) * 0.24;
         if (p.stamina < 72) tiredCount++;
 
-        // Penalización si está fuera de su línea natural
         let posMod = 0;
         if (p.pos !== slotPos) {
           outOfPosCount++;
           posMod = (p.pos === 'ARQ' || slotPos === 'ARQ') ? -14 : -4.5;
         }
-
         sumEff += p.ovr * stamFactor + posMod;
       });
 
       const baseXI = sumEff / 11;
-
-      // 1) Bonus de contrarresto táctico (clave para que cualquiera le gane a cualquiera)
       const myStyle = STYLES[club.style];
       let tacticBonus = 0;
       let tacticReason = '';
+
       if (myStyle.beats === opponent.style) {
         tacticBonus = isUser ? 4.5 : 3.2;
-        tacticReason = `¡Acierto táctico! Tu ${myStyle.name} neutralizó su ${STYLES[opponent.style].name}`;
+        tacticReason = `¡Acierto táctico! Tu ${myStyle.name} superó su ${STYLES[opponent.style].name}`;
       } else if (myStyle.losesTo === opponent.style) {
         tacticBonus = -3.0;
         tacticReason = `Su ${STYLES[opponent.style].name} complicó tu ${myStyle.name}`;
       }
 
-      // 2) Bonus de orden posicional y frescura para el usuario que gestiona bien
       let managementBonus = 0;
       if (isUser) {
         if (outOfPosCount === 0 && tiredCount === 0) managementBonus += 2.2;
         if (club.morale >= 82) managementBonus += 1.1;
       }
 
-      // 3) Bonus de charla técnica según contexto
       let pepBonus = 0;
       if (isUser) {
         const oppAvg = opponent.roster.slice(0, 11).reduce((s, p) => s + p.ovr, 0) / 11;
@@ -254,9 +694,7 @@
       return {
         atkPower: baseXI + tacticBonus + managementBonus + pepBonus + homeBonus + ment.atkMod,
         defPower: baseXI + tacticBonus * 0.8 + managementBonus + pepBonus * 0.7 + homeBonus + ment.defMod,
-        tacticReason,
-        outOfPosCount,
-        tiredCount
+        tacticReason
       };
     }
 
@@ -276,14 +714,12 @@
       return activeEleven[activeEleven.length - 1];
     }
 
-    // Ejecuta 3 cambios automáticos inteligentes alrededor del minuto 65
     performAutoSubs(club) {
       const starters = club.roster.slice(0, 11);
       const bench = club.roster.slice(11);
       const subsMade = [];
       const usedBench = new Set();
 
-      // Ordenar titulares de campo del más cansado al más fresco
       const fieldIdxs = starters
         .map((p, idx) => ({ p, idx }))
         .filter((x) => x.p.pos !== 'ARQ')
@@ -294,11 +730,9 @@
         const samePosSub = bench
           .filter((b) => !usedBench.has(b.uid) && b.pos === item.p.pos && b.stamina >= item.p.stamina)
           .sort((a, b) => b.ovr - a.ovr)[0];
-
         const fallbackSub = bench
           .filter((b) => !usedBench.has(b.uid) && b.pos !== 'ARQ')
           .sort((a, b) => b.ovr - a.ovr)[0];
-
         const chosenSub = samePosSub || fallbackSub;
         if (chosenSub) {
           usedBench.add(chosenSub.uid);
@@ -308,7 +742,6 @@
       return subsMade;
     }
 
-    // Simula un partido completo devolviendo goles, relato minuto a minuto, cambios automáticos y desgaste
     simulateSingleMatch(homeId, awayId) {
       const C = this.career;
       const home = C.clubs[homeId];
@@ -316,18 +749,12 @@
       const userIsHome = homeId === C.userClubId;
       const userIsAway = awayId === C.userClubId;
 
-      // IA ajusta su mejor XI fresco antes del partido
-      if (!userIsHome) {
-        home.roster = this.autoPickBestXI(home.roster, home.formation);
-      }
-      if (!userIsAway) {
-        away.roster = this.autoPickBestXI(away.roster, away.formation);
-      }
+      if (!userIsHome) home.roster = this.autoPickBestXI(home.roster, home.formation);
+      if (!userIsAway) away.roster = this.autoPickBestXI(away.roster, away.formation);
 
       const hEval = this.evaluateTeamMatchStrength(home, away, true, userIsHome);
       const aEval = this.evaluateTeamMatchStrength(away, home, false, userIsAway);
 
-      // Diferencial suavizado para que siempre haya partido abierto pero premiando la gestión
       const hDiff = hEval.atkPower - aEval.defPower;
       const aDiff = aEval.atkPower - hEval.defPower;
 
@@ -343,17 +770,16 @@
       const hSubs = this.performAutoSubs(home);
       const aSubs = this.performAutoSubs(away);
 
-      const checkpoints = [14, 29, 43, 58, 66, 77, 89];
+      const checkpoints = [11, 24, 38, 53, 65, 75, 86];
       checkpoints.forEach((baseMin) => {
         const min = baseMin + Math.floor(Math.random() * 4);
 
-        if (baseMin === 66) {
-          // Aplicar cambios automáticos en cancha
+        if (baseMin === 65) {
           if (userIsHome || userIsAway) {
             const mySubs = userIsHome ? hSubs : aSubs;
             if (mySubs.length > 0) {
               const names = mySubs.map((s) => `${s.in.name} por ${s.out.name}`).join(', ');
-              timeline.push({ min: 65, type: 'sub', text: `🔄 Cambios automáticos: entran ${names}` });
+              timeline.push({ min: 65, type: 'sub', text: `🔄 65' Cambios automáticos: entran ${names}` });
             }
           }
           hSubs.forEach((s) => {
@@ -377,7 +803,8 @@
             min,
             type: 'goal',
             side: 'home',
-            text: `⚽ ${min}' ¡GOL de ${home.name}! Anota ${scorer.name} (${hGoals}-${aGoals})`
+            scorerName: scorer.name,
+            text: `⚽ ${min}' ¡GOL de ${home.name}! ${scorer.name} (${hGoals}-${aGoals})`
           });
         } else if (Math.random() < pAwayGoal) {
           aGoals++;
@@ -387,19 +814,19 @@
             min,
             type: 'goal',
             side: 'away',
-            text: `⚽ ${min}' ¡GOL de ${away.name}! Convierte ${scorer.name} (${hGoals}-${aGoals})`
+            scorerName: scorer.name,
+            text: `⚽ ${min}' ¡GOL de ${away.name}! ${scorer.name} (${hGoals}-${aGoals})`
           });
-        } else if ((userIsHome || userIsAway) && Math.random() < 0.28) {
+        } else if ((userIsHome || userIsAway) && Math.random() < 0.35) {
           const gk = (Math.random() < 0.5 ? hActive : aActive)[0];
           timeline.push({
             min,
             type: 'save',
-            text: `🧤 ${min}' Notable intervención de ${gk.name} para evitar la caída de su pórtico.`
+            text: `🧤 ${min}' ¡Atajadón de ${gk.name} para salvar su arco!`
           });
         }
       });
 
-      // Actualizar tabla de posiciones
       const updateRow = (row, gf, gc) => {
         row.pj++;
         row.gf += gf;
@@ -422,7 +849,6 @@
       updateRow(C.table[homeId], hGoals, aGoals);
       updateRow(C.table[awayId], aGoals, hGoals);
 
-      // Actualizar fatiga / recuperación de ambos planteles y moral
       const applyFatigue = (club, subs, won, drew) => {
         const cost = STYLES[club.style].staminaCost;
         const subbedOutIds = new Set(subs.map((s) => s.out.uid));
@@ -437,10 +863,6 @@
           } else {
             p.stamina = Math.min(100, p.stamina + 22);
           }
-        });
-
-        // Recuperación entre semana para todos (+5%)
-        club.roster.forEach((p) => {
           p.stamina = Math.min(100, p.stamina + 5);
         });
 
@@ -450,7 +872,7 @@
       };
 
       applyFatigue(home, hSubs, hGoals > aGoals, hGoals === aGoals);
-      applyFatigue(away, aSubs, aGoals > hGoals, hGoals === aGoals);
+      applyFatigue(away, aSubs, aGoals > hGoals, aGoals === hGoals);
 
       const possHome = Math.min(68, Math.max(32, Math.round(50 + (home.style === 'possession' ? 7 : home.style === 'lowblock' ? -6 : 0) + (hEval.atkPower - aEval.atkPower) * 0.6)));
 
@@ -470,11 +892,16 @@
       };
     }
 
-    playCurrentRound(animated = true) {
-      if (!this.career || this.career.finished || this.simTimer) return;
+    playCurrentRound(visual2D = true) {
+      if (!this.career || this.career.finished || this.activePitchSim) return;
       const C = this.career;
       const fixtures = C.schedule[C.round];
       if (!fixtures) return;
+
+      // Guardar snapshot pre-partido de los planteles titulares para dibujar las fichitas
+      const myFx = fixtures.find((f) => f.home === C.userClubId || f.away === C.userClubId);
+      const snapHome = JSON.parse(JSON.stringify(C.clubs[myFx.home]));
+      const snapAway = JSON.parse(JSON.stringify(C.clubs[myFx.away]));
 
       const results = [];
       let userReport = null;
@@ -495,72 +922,70 @@
       }
       this.saveCareer();
 
-      if (!animated || !userReport) {
+      if (!visual2D || !userReport) {
         if (window.stadiumAudio) window.stadiumAudio.whistle();
-        this.render();
+        this.render(true);
         this.celebrateIfChampion();
         return;
       }
 
-      // Simulación rápida animada (4.5 segundos)
-      this.runQuickMatchAnimation(userReport);
+      this.launch2DPitchMatch(userReport, snapHome, snapAway);
     }
 
-    runQuickMatchAnimation(rep) {
+    launch2DPitchMatch(rep, homeSnap, awaySnap) {
       if (window.stadiumAudio) window.stadiumAudio.whistle();
       const box = document.getElementById('fmLiveSimBox');
       if (!box) {
-        this.render();
+        this.render(true);
         return;
       }
       box.classList.remove('hidden');
-
-      const steps = [15, 30, 45, 65, 80, 90];
-      let idx = 0;
-
-      const renderFrame = (maxMin) => {
-        const eventsSoFar = rep.timeline.filter((e) => e.min <= maxMin);
-        const hNow = eventsSoFar.filter((e) => e.type === 'goal' && e.side === 'home').length;
-        const aNow = eventsSoFar.filter((e) => e.type === 'goal' && e.side === 'away').length;
-
-        box.innerHTML = `
-          <div class="fm-sim-header">
-            <span class="live-chip">⏱️ ${maxMin >= 90 ? 'FINAL 90\'' : `EN JUEGO · ${maxMin}'`}</span>
-            <span>Posesión: ${rep.possHome}% - ${rep.possAway}% · Tiros: ${rep.shotsHome} - ${rep.shotsAway}</span>
+      box.innerHTML = `
+        <div class="fm-sim-header">
+          <span class="live-chip" id="fm2dClock">0'</span>
+          <div class="fm-speed-controls">
+            <button class="len-pill active" data-sim-speed="1">1x Normal</button>
+            <button class="len-pill" data-sim-speed="2">2x Rápido</button>
+            <button class="len-pill" data-sim-speed="4">4x Turbo</button>
+            <button class="len-pill" id="fmSkipMatchBtn">⏭️ Final 90'</button>
           </div>
-          <div class="fm-sim-scoreline">
-            <div class="fm-sim-team">${window.renderClubCrestHTML(rep.homeName, '', 'club-crest-img')} <strong>${escapeHtml(rep.homeName)}</strong></div>
-            <div class="fm-sim-digits">${hNow} - ${aNow}</div>
-            <div class="fm-sim-team"><strong>${escapeHtml(rep.awayName)}</strong> ${window.renderClubCrestHTML(rep.awayName, '', 'club-crest-img')}</div>
-          </div>
-          ${rep.tacticFeedback ? `<div class="fm-tactic-banner">📋 ${escapeHtml(rep.tacticFeedback)}</div>` : ''}
-          <div class="fm-sim-log">
-            ${
-              eventsSoFar.length > 0
-                ? eventsSoFar.map((ev) => `<div class="fm-log-line">${escapeHtml(ev.text)}</div>`).join('')
-                : '<div class="fm-log-line muted">Partido muy disputado en el mediocampo...</div>'
-            }
-          </div>
-        `;
-      };
+        </div>
 
-      renderFrame(15);
-      this.simTimer = setInterval(() => {
-        idx++;
-        if (idx < steps.length) {
-          renderFrame(steps[idx]);
-        } else {
-          clearInterval(this.simTimer);
-          this.simTimer = null;
-          const userClubName = this.career.clubs[this.career.userClubId].name;
-          const userWon =
-            (rep.homeName === userClubName && rep.hGoals > rep.aGoals) ||
-            (rep.awayName === userClubName && rep.aGoals > rep.hGoals);
-          if (userWon && window.stadiumAudio) window.stadiumAudio.goal();
-          this.render(true);
-          this.celebrateIfChampion();
-        }
-      }, 680);
+        <div class="fm-sim-scoreline">
+          <div class="fm-sim-team">${window.renderClubCrestHTML(rep.homeName, '', 'club-crest-img')} <strong>${escapeHtml(rep.homeName)}</strong></div>
+          <div class="fm-sim-digits" id="fm2dScore">0 - 0</div>
+          <div class="fm-sim-team"><strong>${escapeHtml(rep.awayName)}</strong> ${window.renderClubCrestHTML(rep.awayName, '', 'club-crest-img')}</div>
+        </div>
+
+        <div class="fm-2d-canvas-wrap">
+          <canvas id="fm2dMatchCanvas" class="fm-2d-canvas"></canvas>
+        </div>
+
+        ${rep.tacticFeedback ? `<div class="fm-tactic-banner">📋 ${escapeHtml(rep.tacticFeedback)}</div>` : ''}
+        <div class="fm-sim-log" id="fm2dLog">
+          <div class="fm-log-line muted">⚽ Rueda el balón en ${escapeHtml(homeSnap.stadium)}...</div>
+        </div>
+      `;
+
+      const canvas = document.getElementById('fm2dMatchCanvas');
+      this.activePitchSim = new Match2DPitchSimulator(canvas, rep, homeSnap, awaySnap, () => {
+        this.activePitchSim = null;
+        if (window.stadiumAudio) window.stadiumAudio.whistle();
+        this.render(true);
+        this.celebrateIfChampion();
+      });
+
+      box.querySelectorAll('[data-sim-speed]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!this.activePitchSim) return;
+          this.activePitchSim.setSpeed(Number(btn.dataset.simSpeed));
+          box.querySelectorAll('[data-sim-speed]').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.getElementById('fmSkipMatchBtn').addEventListener('click', () => {
+        if (this.activePitchSim) this.activePitchSim.skipToEnd();
+      });
     }
 
     celebrateIfChampion() {
@@ -587,16 +1012,13 @@
       return all.sort((a, b) => b.goals - a.goals || b.ovr - a.ovr).slice(0, 15);
     }
 
-    // ---------- RENDERIZADO UI DEL MODO DT ----------
     render(keepSimLog = false) {
+      if (this.activePitchSim) return; // no sobrescribir mientras corre el partido 2D
       const root = document.getElementById('fmRootContainer');
       if (!root) return;
 
-      if (!this.career) {
-        this.renderClubSelectionScreen(root);
-      } else {
-        this.renderCareerDashboard(root, keepSimLog);
-      }
+      if (!this.career) this.renderClubSelectionScreen(root);
+      else this.renderCareerDashboard(root, keepSimLog);
     }
 
     renderClubSelectionScreen(root) {
@@ -604,9 +1026,9 @@
       root.innerHTML = `
         <div class="fm-picker-header">
           <div>
-            <span class="live-chip">👔 MODO DT CHILE 2026 · PLANTELES OFICIALES CERRADOS (SIN FICHAJES)</span>
+            <span class="live-chip">👔 MODO DT 2D · PLANTILLAS DE CIERRE 2026 (SIN FICHAJES)</span>
             <h2>Elige tu Club para Dirigir las 30 Fechas</h2>
-            <p class="muted">Cada futbolista tiene su Media (OVR) calculada según su temporada 2026. Sin mercado de pases: con buena lectura táctica, rotación de energía y formación adecuada, <strong>cualquier equipo puede ganarle a cualquiera</strong>.</p>
+            <p class="muted">Partidos simulados en cancha 2D con las <strong>22 fichitas en movimiento</strong>. Con buena lectura táctica, rotación de energía y esquema adecuado, <strong>cualquier equipo puede salir campeón</strong>.</p>
           </div>
           <div class="sofa-mode-tabs">
             <button class="sub-pill ${this.selectedLeaguePicker === 'primera' ? 'active' : ''}" data-fm-div="primera">
@@ -670,7 +1092,6 @@
       const myRow = C.table[C.userClubId];
       const formSpec = FORMATIONS[myClub.formation];
 
-      // Próximo rival
       let nextMatchHtml = '';
       if (!C.finished) {
         const fixtures = C.schedule[C.round];
@@ -702,12 +1123,12 @@
 
             <div class="fm-scout-box">
               <strong>🕵️ Informe del Rival (${escapeHtml(oppClub.name)} · ${oppPos}° lugar):</strong>
-              <p>Juega con esquema <strong>${oppClub.formation}</strong> y estilo <strong>${oppStyle.name}</strong>. 
-              💡 <em>Consejo del ayudante:</em> El estilo <strong>${counterRec.name}</strong> contrarresta su planteamiento (+ventaja táctica).</p>
+              <p>Esquema <strong>${oppClub.formation}</strong> con estilo <strong>${oppStyle.name}</strong>. 
+              💡 <em>Clave táctica:</em> El estilo <strong>${counterRec.name}</strong> contrarresta su planteamiento.</p>
             </div>
 
             <div class="fm-sim-buttons">
-              <button id="fmPlayAnimatedBtn" class="cta-primary">⚡ Jugar Partido Rápido (Relato 5s)</button>
+              <button id="fmPlayAnimatedBtn" class="cta-primary">🏟️ Ver Partido 2D (Fichitas en Cancha)</button>
               <button id="fmPlayInstantBtn" class="cta-secondary">⏩ Resultado Instantáneo</button>
             </div>
           </div>
@@ -719,13 +1140,12 @@
           <div class="fm-next-card" style="text-align:center;">
             <div style="font-size:52px;margin-bottom:8px;">${isChamp ? '🏆' : '🏁'}</div>
             <h3>${isChamp ? `¡CAMPEÓN CON ${escapeHtml(myClub.name).toUpperCase()}!` : `Temporada Finalizada · Terminaste ${myPos}°`}</h3>
-            <p class="muted" style="margin:8px 0 16px;">Campeón del torneo: <strong>${escapeHtml(champ.team)} (${champ.pts} pts)</strong>. Tu campaña: ${myRow.pts} pts (${myRow.g}G - ${myRow.e}E - ${myRow.p}P).</p>
+            <p class="muted" style="margin:8px 0 16px;">Campeón: <strong>${escapeHtml(champ.team)} (${champ.pts} pts)</strong>. Tu campaña: ${myRow.pts} pts (${myRow.g}G - ${myRow.e}E - ${myRow.p}P).</p>
             <button id="fmNewSeasonSameBtn" class="cta-primary">🔄 Jugar Nueva Temporada con ${escapeHtml(myClub.name)}</button>
           </div>
         `;
       }
 
-      // Renderizar Pizarra Cancha 2D con los 11 titulares
       const starters = myClub.roster.slice(0, 11);
       const bench = myClub.roster.slice(11);
 
@@ -741,7 +1161,7 @@
               const isSelected = this.swapSourceIndex === sIdx;
               const lastName = p.name.split(' ').slice(-1)[0];
               return `
-              <button class="fm-pitch-token ${isSelected ? 'selected' : ''} ${wrongPos ? 'out-pos' : ''}" data-roster-idx="${sIdx}" title="${escapeHtml(p.name)} (${p.pos}) · Media ${p.ovr} · Energía ${p.stamina}%${wrongPos ? ' · ⚠️ Fuera de puesto (' + reqPos + ')' : ''}">
+              <button class="fm-pitch-token ${isSelected ? 'selected' : ''} ${wrongPos ? 'out-pos' : ''}" data-roster-idx="${sIdx}" title="${escapeHtml(p.name)} (${p.pos}) · Media ${p.ovr} · Energía ${p.stamina}%">
                 <span class="fm-token-ovr">${p.ovr}</span>
                 <span class="fm-token-name">${escapeHtml(lastName)}</span>
                 <span class="fm-token-stam" style="color:${p.stamina < 72 ? '#fda4af' : '#6ee7b7'}">⚡${p.stamina}%</span>
@@ -752,13 +1172,12 @@
         )
         .join('');
 
-      // Renderizar reporte último partido si existe
       let lastRepHtml = '';
       if (keepSimLog && C.lastMatchReport) {
         const rep = C.lastMatchReport;
         lastRepHtml = `
           <div class="fm-sim-header">
-            <span class="live-chip">🏁 FINAL DEL PARTIDO · FECHA ${C.round}</span>
+            <span class="live-chip">🏁 FINAL FECHA ${C.round}</span>
             <span>Posesión: ${rep.possHome}% - ${rep.possAway}% · Tiros: ${rep.shotsHome} - ${rep.shotsAway}</span>
           </div>
           <div class="fm-sim-scoreline">
@@ -771,20 +1190,19 @@
             ${
               rep.timeline.length > 0
                 ? rep.timeline.map((ev) => `<div class="fm-log-line">${escapeHtml(ev.text)}</div>`).join('')
-                : '<div class="fm-log-line muted">Empate sin goles muy táctico.</div>'
+                : '<div class="fm-log-line muted">Empate 0-0 muy cerrado en todas las líneas.</div>'
             }
           </div>`;
       }
 
       root.innerHTML = `
-        <!-- Barra Superior de Carrera DT -->
         <div class="fm-career-bar">
           <div class="fm-career-club">
             ${window.renderClubCrestHTML(myClub.name, '', 'fm-big-crest')}
             <div>
               <span class="live-chip" style="margin-bottom:4px;">👔 ${escapeHtml(C.divisionTitle)} · PLANTEL OFICIAL CERRADO</span>
               <h2>${escapeHtml(myClub.name)}</h2>
-              <span class="muted">Posición: <strong>${myPos}°</strong> · <strong>${myRow.pts} PTS</strong> (${myRow.g}G ${myRow.e}E ${myRow.p}P) · Moral Camarín: <strong>${myClub.morale}%</strong></span>
+              <span class="muted">Posición: <strong>${myPos}°</strong> · <strong>${myRow.pts} PTS</strong> (${myRow.g}G ${myRow.e}E ${myRow.p}P) · Moral: <strong>${myClub.morale}%</strong></span>
             </div>
           </div>
           <div class="sofa-actions">
@@ -794,10 +1212,9 @@
         </div>
 
         <div class="fm-dashboard-grid">
-          <!-- COLUMNA IZQUIERDA: TÁCTICAS Y 11 TITULAR -->
           <div class="fm-left-col">
             <div class="fm-panel-card">
-              <h3>📋 Pizarra Táctica &amp; Estilo</h3>
+              <h3>📋 Pizarra Táctica &amp; 11 Titular</h3>
               <div class="fm-tactics-controls">
                 <label>
                   <span>Esquema / Formación</span>
@@ -834,14 +1251,12 @@
               </div>
               <p class="fm-style-hint">💡 ${escapeHtml(STYLES[myClub.style].hint)}</p>
 
-              <!-- Cancha 2D -->
               <div class="fm-pitch-2d">
                 ${pitchRowsHtml}
               </div>
 
-              <!-- Lista Titulares y Suplentes (Clic para intercambiar) -->
               <div class="fm-squad-help">
-                <span>🔄 <strong>Elegir Titulares:</strong> Haz clic en un jugador y luego en otro para intercambiar titular/suplente (los cambios durante el partido son automáticos).</span>
+                <span>🔄 Haz clic en un jugador titular y luego en un suplente para cambiar tu once inicial (18 jugadores oficiales de cierre de temporada).</span>
               </div>
 
               <div class="fm-roster-columns">
@@ -855,7 +1270,7 @@
                         return `
                         <button class="fm-roster-row ${this.swapSourceIndex === idx ? 'selected' : ''}" data-roster-idx="${idx}">
                           <span class="pos-chip pos-${p.pos}">${req}</span>
-                          <span class="fm-r-name">${escapeHtml(p.name)} ${wrong ? '<small style="color:#fda4af">(es ' + p.pos + ')</small>' : ''}</span>
+                          <span class="fm-r-name">${escapeHtml(p.name)} ${wrong ? '<small style="color:#fda4af">(' + p.pos + ')</small>' : ''}</span>
                           <span class="fm-r-stam" style="color:${p.stamina < 72 ? '#fda4af' : '#6ee7b7'}">⚡${p.stamina}%</span>
                           <strong class="fm-r-ovr">${p.ovr}</strong>
                         </button>`;
@@ -865,7 +1280,7 @@
                 </div>
 
                 <div>
-                  <h4 class="fm-subhead">🪑 Banca Oficial (Sin Fichajes)</h4>
+                  <h4 class="fm-subhead">🪑 Banca Oficial (7 Suplentes)</h4>
                   <div class="fm-player-list">
                     ${bench
                       .map((p, bIdx) => {
@@ -885,28 +1300,25 @@
             </div>
           </div>
 
-          <!-- COLUMNA DERECHA: PARTIDO Y TABLA DE LA TEMPORADA -->
           <div class="fm-right-col">
-            ${nextMatchHtml}
-
             <div id="fmLiveSimBox" class="fm-live-sim-box ${lastRepHtml ? '' : 'hidden'}">
               ${lastRepHtml}
             </div>
 
+            ${nextMatchHtml}
+
             <div class="fm-panel-card">
               <div class="sofa-mode-tabs" style="margin-bottom:14px;">
-                <button class="sub-pill ${this.subTab === 'standings' ? 'active' : ''}" data-fm-sub="standings">📋 Tabla (${C.round}/30 Fechas)</button>
+                <button class="sub-pill ${this.subTab === 'standings' ? 'active' : ''}" data-fm-sub="standings">📋 Tabla (${C.round}/30)</button>
                 <button class="sub-pill ${this.subTab === 'scorers' ? 'active' : ''}" data-fm-sub="scorers">⚽ Goleadores DT</button>
                 <button class="sub-pill ${this.subTab === 'results' ? 'active' : ''}" data-fm-sub="results">📅 Última Fecha</button>
               </div>
-
               ${this.renderRightSubTabContent(standings)}
             </div>
           </div>
         </div>
       `;
 
-      // Listeners de controles tácticos
       document.getElementById('fmFormationSelect').addEventListener('change', (e) => {
         myClub.formation = e.target.value;
         this.saveCareer();
@@ -935,23 +1347,20 @@
       });
 
       document.getElementById('fmResetCareerBtn').addEventListener('click', () => {
-        if (confirm('¿Quieres salir al selector de clubes para iniciar una nueva carrera de DT?')) {
+        if (confirm('¿Quieres cambiar de club e iniciar una nueva temporada de DT?')) {
           this.career = null;
           this.saveCareer();
           this.render();
         }
       });
 
-      // Intercambio de jugadores titular <-> suplente
       root.querySelectorAll('[data-roster-idx]').forEach((btn) => {
         btn.addEventListener('click', () => {
           if (window.stadiumAudio) window.stadiumAudio.click();
           const idx = Number(btn.dataset.rosterIdx);
-          if (this.swapSourceIndex === null) {
-            this.swapSourceIndex = idx;
-          } else if (this.swapSourceIndex === idx) {
-            this.swapSourceIndex = null;
-          } else {
+          if (this.swapSourceIndex === null) this.swapSourceIndex = idx;
+          else if (this.swapSourceIndex === idx) this.swapSourceIndex = null;
+          else {
             const arr = myClub.roster;
             [arr[this.swapSourceIndex], arr[idx]] = [arr[idx], arr[this.swapSourceIndex]];
             this.swapSourceIndex = null;
@@ -985,9 +1394,7 @@
       const C = this.career;
       if (this.subTab === 'scorers') {
         const scorers = this.getTopScorers();
-        if (scorers.length === 0) {
-          return `<p class="muted">Simula la Fecha 1 para inaugurar la tabla de goleadores.</p>`;
-        }
+        if (scorers.length === 0) return `<p class="muted">Juega la Fecha 1 para ver los goleadores de la temporada.</p>`;
         return `
           <div class="leader-bars">
             ${scorers
@@ -1009,7 +1416,7 @@
 
       if (this.subTab === 'results') {
         if (!C.lastRoundResults || C.lastRoundResults.length === 0) {
-          return `<p class="muted">Aún no se han jugado fechas en esta temporada.</p>`;
+          return `<p class="muted">Aún no se han disputado jornadas.</p>`;
         }
         return `
           <div class="fm-results-list">
@@ -1027,7 +1434,6 @@
           </div>`;
       }
 
-      // Tabla de posiciones DT con escudos
       return `
         <div class="table-responsive">
           <table class="standings-table">

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'futbol-chileno-2026-v4';
+const CACHE_NAME = 'futbol-chileno-2026-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,7 @@ const ASSETS = [
   './logos.js',
   './fm_data.js',
   './fm_engine.js',
-  './live.js',
+  './career_engine.js',
   './audio.js',
   './app.js',
   './pwa.webmanifest',
@@ -30,16 +30,17 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Estrategia Network-First 100% autónoma (sin llamadas a APIs externas)
 self.addEventListener('fetch', (event) => {
-  if (
-    event.request.url.includes('sofascore.com') ||
-    event.request.url.includes('sofascore.app') ||
-    event.request.url.includes('espn.com') ||
-    event.request.url.includes('espncdn.com')
-  ) {
-    return;
-  }
+  if (event.request.method !== 'GET') return;
+
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((networkRes) => {
+        const clone = networkRes.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        return networkRes;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
