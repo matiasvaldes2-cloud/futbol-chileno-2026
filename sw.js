@@ -1,4 +1,4 @@
-const CACHE_NAME = 'futbol-chileno-2026-v6';
+const CACHE_NAME = 'futbol-chileno-2026-v10';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   './fm_data.js',
   './fm_engine.js',
   './career_engine.js',
+  './tactics_lab.js',
   './audio.js',
   './app.js',
   './pwa.webmanifest',

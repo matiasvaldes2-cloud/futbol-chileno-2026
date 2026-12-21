@@ -126,7 +126,8 @@
     { id: "var_master", icon: "🖥️", title: "Juez del VAR", desc: "Utiliza la Revisión VAR y convierte el gol en esa misma jugada." },
     { id: "duel_king", icon: "⚡", title: "Invicto como Palestino 78", desc: "Alcanza una racha de 6 aciertos seguidos en ¿Quién Tiene Más?." },
     { id: "penalty_hero", icon: "🥅", title: "Héroe como Castellón y Peranic", desc: "Anota 4 o 5 goles en una Tanda de Penales." },
-    { id: "historian", icon: "📊", title: "Scout Oficial del Fútbol Chileno", desc: "Explora las métricas detalladas de jugadores y clubes en Estadísticas." }
+    { id: "historian", icon: "📊", title: "Scout Oficial del Fútbol Chileno", desc: "Explora las métricas detalladas de jugadores y clubes en Estadísticas." },
+    { id: "tactics_guru", icon: "📋", title: "Maestro de la Pizarra Táctica", desc: "Logra 80% o más de precisión en la categoría Pizarra Táctica (4-1-4-1, 3-5-2 y 3-4-3)." }
   ];
 
   const state = {
@@ -277,6 +278,9 @@
     if (viewName === 'career' && window.playerCareerChile) {
       window.playerCareerChile.render();
     }
+    if (viewName === 'tactics' && window.tacticsLabChile) {
+      window.tacticsLabChile.render();
+    }
     if (viewName === 'sofascore') {
       unlockTrophy('historian');
       renderSofaHub();
@@ -296,6 +300,8 @@
   document.getElementById('goToFullTableBtn').addEventListener('click', () => switchView('sofascore'));
   document.getElementById('goToManagerHeroBtn').addEventListener('click', () => switchView('manager'));
   document.getElementById('goToCareerHeroBtn').addEventListener('click', () => switchView('career'));
+  const tacHeroBtn = document.getElementById('goToTacticsHeroBtn');
+  if (tacHeroBtn) tacHeroBtn.addEventListener('click', () => switchView('tactics'));
 
   function renderHeroMiniStandings() {
     const container = document.getElementById('heroMiniStandings');
@@ -1028,6 +1034,7 @@
 
     unlockTrophy('debut');
     if (quizState.mode === '2026' && accuracy >= 80) unlockTrophy('experto_2026');
+    if (quizState.mode === 'tactics' && accuracy >= 80) unlockTrophy('tactics_guru');
     if (accuracy === 100) unlockTrophy('buljubasich');
 
     let headline = '¡Buen Partido en Primera!';

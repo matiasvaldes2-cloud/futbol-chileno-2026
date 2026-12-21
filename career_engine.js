@@ -19,6 +19,34 @@
     { id: 'ARQ', label: '🧤 Arquero', goalRate: 0.01, assistRate: 0.03 }
   ];
 
+  // Roles tácticos individuales nutridos por los 15 sistemas tácticos
+  const TACTICAL_ROLES_BY_POS = {
+    DEL: [
+      { id: 'ref9', name: '🎯 9 de Referencia y Fijación (Zampedri / Lewandowski)', desc: 'Fija a los dos centrales, juega de espaldas y remata centros.', goalMult: 1.15, astMult: 0.95, teamBonus: 1.2, fitForms: ['4-2-3-1', '4-1-4-1', '3-4-2-1', '4-3-3', '4-2-3-1-flick'] },
+      { id: 'falso9', name: '🧠 Falso 9 en Pasillos Interiores (Messi / Firmino)', desc: 'Baja a crear superioridad 4v3 en el medio y abre diagonales.', goalMult: 0.94, astMult: 1.45, teamBonus: 1.8, fitForms: ['4-3-3-falso9', '3-4-3-rombo', '3-2-4-1', '3-4-2-1', '4-1-4-1'] },
+      { id: 'split9', name: '⚡ Ruptura & Split Striker (Vardy / Salah / Tévez)', desc: 'Cae a los canales exteriores arrastrando centrales y letal al contragolpe.', goalMult: 1.10, astMult: 1.18, teamBonus: 1.4, fitForms: ['4-4-2', '4-4-2-rombo', '3-5-2', '3-1-4-2', '3-4-1-2', '5-3-2'] }
+    ],
+    EXT: [
+      { id: 'inv_wing', name: '🔥 Extremo a Pierna Cambiada (Salah / Hazard / Raphinha)', desc: 'Recorta al pasillo interior para rematar y abre banda al lateral.', goalMult: 1.24, astMult: 1.02, teamBonus: 1.4, fitForms: ['4-2-3-1', '4-2-3-1-flick', '4-3-3-falso9', '3-4-3'] },
+      { id: 'zona14_10', name: '🎩 Enganche #10 en Zona 14 (Wirtz / Özil / Vidal en Juve)', desc: 'Opera entre líneas a espalda del pivote rival filtrando pases de gol.', goalMult: 0.96, astMult: 1.32, teamBonus: 1.9, fitForms: ['4-2-3-1', '4-4-2-rombo', '3-4-2-1', '3-4-1-2', '3-2-4-1', '3-4-3-rombo'] },
+      { id: 'touchline', name: '📐 Extremo de Amplitud en 5 Carriles (Alexis en Barça)', desc: 'Fija bien abierto en la cal para estirar líneas de 4 o 5 defensores.', goalMult: 1.06, astMult: 1.22, teamBonus: 1.5, fitForms: ['4-3-3', '3-2-4-1', '3-4-3', '4-4-2', '4-1-4-1'] }
+    ],
+    MED: [
+      { id: 'piv6', name: '🛡️ Pivote Único / Ancla #6 (Busquets / Makélélé / Rodri)', desc: 'Protege entrelíneas, sostiene vigilancia 3+2 y ordena la salida.', goalMult: 0.78, astMult: 1.05, teamBonus: 2.3, fitForms: ['4-1-4-1', '4-3-3', '4-3-3-falso9', '3-1-4-2', '4-2-3-1', '3-4-2-1'] },
+      { id: 'mezzala8', name: '🚀 Mezzala / Box-to-Box #8 (Vidal / Goretzka / Bellingham)', desc: 'Ataca intervalos y llega desde segunda línea al área rival.', goalMult: 1.35, astMult: 1.12, teamBonus: 1.5, fitForms: ['4-3-3', '3-5-2', '4-4-2', '4-4-2-rombo', '4-1-4-1', '4-2-3-1-flick'] },
+      { id: 'regista', name: '🧭 Organizador & Salida Lavolpiana (Xabi Alonso / Pirlo)', desc: 'Forma el cuadrado de salida y rompe líneas con pases diagonales.', goalMult: 0.88, astMult: 1.36, teamBonus: 2.0, fitForms: ['4-2-3-1', '3-2-4-1', '3-4-3-rombo', '3-1-4-2', '3-4-2-1'] }
+    ],
+    DEF: [
+      { id: 'carrilero', name: '⚡ Carrilero de Banda Completa (Grimaldo / Frimpong)', desc: 'Da toda la amplitud como extremo en 3-2-5 y repliega a línea de 5.', goalMult: 1.45, astMult: 1.55, teamBonus: 1.5, fitForms: ['3-5-2', '3-1-4-2', '3-4-1-2', '3-4-3', '3-4-2-1', '4-4-2-rombo'] },
+      { id: 'invertido', name: '🧠 Lateral/Central Invertido al Cuadrado (Stones / Postecoglou)', desc: 'Se cierra al doble pivote con balón para dominar posesión y frenar contras.', goalMult: 1.05, astMult: 1.32, teamBonus: 2.2, fitForms: ['3-2-4-1', '4-3-3', '4-2-3-1', '3-4-3-rombo'] },
+      { id: 'offside_cb', name: '🧱 Caudillo Zonal & Trampa Offside (Godín / Línea Alta Flick)', desc: 'Manda la línea defensiva, achica en 25-30m y domina el juego aéreo.', goalMult: 0.95, astMult: 0.85, csMult: 1.24, teamBonus: 2.1, fitForms: ['4-4-2', '4-2-3-1-flick', '5-3-2', '4-1-4-1', '4-2-3-1'] }
+    ],
+    ARQ: [
+      { id: 'sweeper_gk', name: '👟 Arquero-Líbero & Salida 3v2 (Línea Alta Flick / 4-3-3)', desc: 'Juega adelantado barriendo 50m a espalda de la zaga e inicia superioridades.', goalMult: 1.0, astMult: 1.8, csMult: 1.12, teamBonus: 2.1, fitForms: ['4-2-3-1-flick', '4-3-3', '4-3-3-falso9', '3-4-3-rombo', '3-2-4-1'] },
+      { id: 'shot_stopper', name: '🧤 Muralla Bajo Palos & Penales (Castellón / Peranic / Courtois)', desc: 'Reflejos felinos en bloques compactos y héroe en definiciones.', goalMult: 1.0, astMult: 1.0, csMult: 1.25, teamBonus: 1.9, fitForms: ['4-4-2', '5-3-2', '4-1-4-1', '3-5-2', '4-2-3-1'] }
+    ]
+  };
+
   // Acciones semanales / de temporada
   const LIFESTYLE_ACTIONS = [
     {
@@ -148,6 +176,8 @@
       name: c.name,
       rivalId: c.rivalId,
       stadium: c.stadium,
+      aiFormation: c.aiFormation || '4-3-3',
+      aiStyle: c.aiStyle || 'possession',
       division: 'primera',
       prestige: 86 - idx // 86 .. 71
     }));
@@ -156,6 +186,8 @@
       name: c.name,
       rivalId: c.rivalId,
       stadium: c.stadium,
+      aiFormation: c.aiFormation || '4-4-2',
+      aiStyle: c.aiStyle || 'counter',
       division: 'primerab',
       prestige: 72 - Math.floor(idx * 0.8) // 72 .. 60
     }));
@@ -187,14 +219,34 @@
       return this.clubsCatalog.find((c) => c.id === id) || this.clubsCatalog[0];
     }
 
+    getRoleSpec(posId, roleId) {
+      const list = TACTICAL_ROLES_BY_POS[posId] || TACTICAL_ROLES_BY_POS.DEL;
+      return list.find((r) => r.id === roleId) || list[0];
+    }
+
+    getFormationInfo(formKey) {
+      const dict = window.FM_FORMATIONS || {};
+      return dict[formKey] || dict['4-3-3'] || {
+        label: formKey || '4-3-3',
+        morphAttackLabel: '2-3-5',
+        morphDefendLabel: '4-1-4-1',
+        pros: 'Equilibrio entre control central y amplitud.',
+        cons: 'Espacios a la espalda de laterales en transición.',
+        counterTip: 'Ataca los espacios libres en transición tras recuperar.'
+      };
+    }
+
     startNewPlayer(name, posId, clubId) {
       const club = this.getClub(clubId);
       const baseOvr = club.division === 'primera' ? 67 : 65;
       const salary = club.division === 'primera' ? 45 : 24; // millones CLP/año al debutar
+      const roles = TACTICAL_ROLES_BY_POS[posId] || TACTICAL_ROLES_BY_POS.DEL;
+      const autoRole = roles.find((r) => r.fitForms.includes(club.aiFormation)) || roles[0];
 
       this.state = {
         name: (name || 'Matías "El Crá"').trim(),
         pos: posId,
+        tacticalRole: autoRole.id,
         age: 17,
         year: 2026,
         seasonNum: 1, // 1 a 20
@@ -445,13 +497,42 @@
       const club = this.getClub(S.clubId);
       const rival = this.getClub(club.rivalId);
 
+      const attachTactics = (matchObj, myTeamName, myFormKey, oppTeamName, oppFormKey) => {
+        const myF = this.getFormationInfo(myFormKey);
+        const oppF = this.getFormationInfo(oppFormKey);
+        return {
+          ...matchObj,
+          myTeamName,
+          myFormKey,
+          myFormLabel: myF.label,
+          myMorph: `⚽ ${myF.morphAttackLabel} · 🛡️ ${myF.morphDefendLabel}`,
+          myPros: myF.pros,
+          myCons: myF.cons,
+          oppTeamName,
+          oppFormKey,
+          oppFormLabel: oppF.label,
+          oppMorph: `⚽ ${oppF.morphAttackLabel} · 🛡️ ${oppF.morphDefendLabel}`,
+          oppPros: oppF.pros,
+          oppCons: oppF.cons,
+          options: [
+            ...matchObj.options,
+            {
+              label: `📋 Lectura de Pizarra vs ${oppFormKey}: ${(oppF.counterTip || 'Explotar sus espacios en transición').replace(/\.$/, '')}`,
+              bonus: 0.19
+            }
+          ]
+        };
+      };
+
       // Calendario Selección Chilena (Copa América o Mundial FIFA si OVR >= 73 y sin sanción grave)
       const isWorldCupYear = [2030, 2034, 2038, 2042].includes(S.year);
       const isCopaAmericaYear = [2027, 2031, 2035, 2039, 2043].includes(S.year);
       const calledUp = S.ovr >= 73 && S.suspendedMatches === 0;
 
       if (calledUp && isWorldCupYear) {
-        return {
+        const oppForms = ['3-2-4-1', '4-2-3-1-flick', '3-4-2-1', '4-3-3'];
+        const oppFk = oppForms[S.year % oppForms.length];
+        return attachTactics({
           type: 'mundialFifa',
           badge: `🌍 COPA MUNDIAL DE LA FIFA ${S.year} · LA ROJA`,
           title: `Minuto 88' en Octavos/Cuartos del Mundial ${S.year} defendiendo a Chile`,
@@ -461,11 +542,13 @@
             { label: '🧠 Filtrar pase milimétrico o asegurar el balón con clase', bonus: 0.16 },
             { label: '🎭 Tirarte en el área buscando engañar al VAR (riesgoso)', bonus: -0.02 }
           ]
-        };
+        }, 'La Roja de Chile', '4-3-3', 'Potencia Europea', oppFk);
       }
 
       if (calledUp && isCopaAmericaYear) {
-        return {
+        const oppForms = ['4-4-2-rombo', '4-2-3-1', '4-3-3-falso9'];
+        const oppFk = oppForms[S.year % oppForms.length];
+        return attachTactics({
           type: 'copaAmerica',
           badge: `🏆 COPA AMÉRICA ${S.year} · SELECCIÓN CHILENA`,
           title: `Instancia decisiva de Copa América ${S.year} con La Roja`,
@@ -475,11 +558,13 @@
             { label: '🔥 Encarar en velocidad dejando pagando al central', bonus: 0.11 },
             { label: '🤬 Provocar al arquero rival y picarla a lo Panenka', bonus: 0.04 }
           ]
-        };
+        }, 'La Roja de Chile', '3-5-2', 'Potencia Sudamericana', oppFk);
       }
 
       if (S.continentalCup === 'libertadores') {
-        return {
+        const oppForms = ['4-2-3-1', '3-4-3', '3-4-2-1', '4-3-3'];
+        const oppFk = oppForms[S.seasonNum % oppForms.length];
+        return attachTactics({
           type: 'libertadores',
           badge: `🌎 CONMEBOL LIBERTADORES ${S.year} · ${club.name.toUpperCase()}`,
           title: `Noche de Copa Libertadores con ${club.name}`,
@@ -489,11 +574,13 @@
             { label: '💥 Pegarle un bombazo desde 28 metros', bonus: 0.08 },
             { label: '🛡️ Asegurar el orden táctico y llevarlo a penales', bonus: 0.11 }
           ]
-        };
+        }, club.name, club.aiFormation, 'Gigante Continental', oppFk);
       }
 
       if (S.continentalCup === 'sudamericana') {
-        return {
+        const oppForms = ['4-4-2', '4-1-4-1', '3-5-2'];
+        const oppFk = oppForms[S.seasonNum % oppForms.length];
+        return attachTactics({
           type: 'sudamericana',
           badge: `🌎 CONMEBOL SUDAMERICANA ${S.year} · ${club.name.toUpperCase()}`,
           title: `Eliminatoria de Copa Sudamericana con ${club.name}`,
@@ -503,10 +590,10 @@
             { label: '⚽ Remate colocado al segundo palo', bonus: 0.12 },
             { label: '🟨 Cortar con falta táctica al borde de la roja', bonus: 0.05 }
           ]
-        };
+        }, club.name, club.aiFormation, 'Rival Sudamericano', oppFk);
       }
 
-      return {
+      return attachTactics({
         type: 'clasico',
         badge: `🇨🇱 CLÁSICO CHILENO ${S.year} · ${club.name.toUpperCase()} vs ${rival.name.toUpperCase()}`,
         title: `Clásico de alta tensión ante ${rival.name}`,
@@ -516,7 +603,7 @@
           { label: '🐍 Si anotas, ir a gritárselo en la cara a la barra rival', bonus: 0.09, extraFame: true },
           { label: '🎰 Jugar a media máquina cuidando las piernas', bonus: -0.12 }
         ]
-      };
+      }, club.name, club.aiFormation, rival.name, rival.aiFormation);
     }
 
     resolveSeasonSimulation(optionIdx) {
@@ -527,21 +614,25 @@
       const opt = km.options[optionIdx] || km.options[0];
       const club = this.getClub(S.clubId);
       const posSpec = POSITIONS.find((p) => p.id === S.pos) || POSITIONS[0];
+      const roleSpec = this.getRoleSpec(S.pos, S.tacticalRole);
+      const isRoleSynergy = roleSpec.fitForms.includes(club.aiFormation);
+      const synMult = isRoleSynergy ? 1.12 : 1.0;
 
       // Calcular rendimiento anual del jugador
       const availMatches = Math.max(8, (30 + (S.continentalCup ? 8 : 0) + 6) - S.suspendedMatches);
       const formFactor =
         (S.ovr / 80) *
         (0.6 + (S.fitness / 100) * 0.4) *
-        (0.75 + (S.coachTrust / 100) * 0.3);
+        (0.75 + (S.coachTrust / 100) * 0.3) *
+        synMult;
 
       const played = S.coachTrust < 25 ? Math.round(availMatches * 0.45) : availMatches;
       const goals = S.pos === 'ARQ'
         ? (Math.random() < 0.18 ? 1 : 0)
-        : Math.max(0, Math.round(played * posSpec.goalRate * formFactor * (0.8 + Math.random() * 0.45)));
-      const assists = Math.max(0, Math.round(played * posSpec.assistRate * formFactor * (0.75 + Math.random() * 0.5)));
+        : Math.max(0, Math.round(played * posSpec.goalRate * (roleSpec.goalMult || 1) * formFactor * (0.8 + Math.random() * 0.45)));
+      const assists = Math.max(0, Math.round(played * posSpec.assistRate * (roleSpec.astMult || 1) * formFactor * (0.75 + Math.random() * 0.5)));
       const cleanSheets = (S.pos === 'ARQ' || S.pos === 'DEF')
-        ? Math.round(played * 0.36 * formFactor)
+        ? Math.round(played * 0.36 * (roleSpec.csMult || 1) * formFactor)
         : 0;
 
       S.stats.matches += played;
@@ -552,8 +643,9 @@
 
       const titlesWonThisYear = [];
 
-      // 1) Resultado Torneo Nacional
-      const teamPower = club.prestige * 0.55 + S.ovr * 0.45 + (opt.bonus * 22) + (Math.random() * 14 - 7);
+      // 1) Resultado Torneo Nacional (incluye impacto de rol táctico y sinergia con el esquema del club)
+      const tacticBoost = (roleSpec.teamBonus || 1.2) + (isRoleSynergy ? 1.3 : 0);
+      const teamPower = club.prestige * 0.55 + S.ovr * 0.45 + tacticBoost + (opt.bonus * 22) + (Math.random() * 14 - 7);
       let nextContinental = null;
 
       if (S.division === 'primera') {
@@ -896,17 +988,35 @@
         `;
       } else if (S.phase === 'keymatch' && S.pendingKeyMatch) {
         const KM = S.pendingKeyMatch;
+        const hasTacCompare = Boolean(KM.myFormLabel && KM.oppFormLabel);
         centerStageHtml = `
           <div class="fm-panel-card pc-dilemma-box" style="border-color:#10b981;">
             <span class="live-chip sofa-chip">${escapeHtml(KM.badge)}</span>
             <h3 style="margin:8px 0;">${escapeHtml(KM.title)}</h3>
-            <p style="color:#e2e8f0; line-height:1.55; margin-bottom:18px;">${escapeHtml(KM.desc)}</p>
+            <p style="color:#e2e8f0; line-height:1.55; margin-bottom:12px;">${escapeHtml(KM.desc)}</p>
+
+            ${hasTacCompare ? `
+            <div class="fm-matchday-compare" style="margin-bottom:14px;">
+              <div class="fm-mc-col mine">
+                <div class="fm-mc-title">🟢 ${escapeHtml(KM.myTeamName)}: ${escapeHtml(KM.myFormLabel)}</div>
+                <div class="fm-mc-sub">${escapeHtml(KM.myMorph || '')}</div>
+                <p><strong style="color:#6ee7b7">✅ Fortalezas:</strong> ${escapeHtml(KM.myPros)}</p>
+                <p><strong style="color:#fda4af">⚠️ Debilidades:</strong> ${escapeHtml(KM.myCons)}</p>
+              </div>
+              <div class="fm-mc-col opp">
+                <div class="fm-mc-title">🔴 ${escapeHtml(KM.oppTeamName)}: ${escapeHtml(KM.oppFormLabel)}</div>
+                <div class="fm-mc-sub">${escapeHtml(KM.oppMorph || '')}</div>
+                <p><strong style="color:#6ee7b7">✅ Fortalezas:</strong> ${escapeHtml(KM.oppPros)}</p>
+                <p><strong style="color:#fda4af">⚠️ Debilidades:</strong> ${escapeHtml(KM.oppCons)}</p>
+              </div>
+            </div>` : ''}
+
             <div class="pen-options">
               ${KM.options
                 .map(
                   (o, idx) => `
                 <button class="option-btn" data-pc-keymatch="${idx}">
-                  <span class="option-key">⚽</span>
+                  <span class="option-key">${idx === 3 ? '📋' : '⚽'}</span>
                   <span>${escapeHtml(o.label)}</span>
                 </button>`
                 )
@@ -915,6 +1025,7 @@
           </div>
         `;
       } else if (S.phase === 'transfer') {
+        const curRole = this.getRoleSpec(S.pos, S.tacticalRole);
         const clubsFiltered = this.clubsCatalog.filter((c) =>
           this.transferFilterDiv === 'all' ? true : c.division === this.transferFilterDiv
         );
@@ -923,14 +1034,14 @@
           <div class="fm-panel-card">
             <span class="live-chip">💼 MERCADO DE PASES NACIONAL · FIN DE TEMPORADA ${S.year}</span>
             <h3>Elige tu Club Chileno para ${S.year + 1} (Año ${S.seasonNum + 1} de 20)</h3>
-            <p class="muted" style="margin-bottom:14px;">Puedes renovar con <strong>${escapeHtml(club.name)}</strong>, irte a cualquier club de Primera o Primera B, o protagonizar una traición fichando por el archirrival.</p>
+            <p class="muted" style="margin-bottom:14px;">Puedes renovar con <strong>${escapeHtml(club.name)}</strong>, irte a cualquier club de Primera o Primera B (revisa qué esquema juega su DT para potenciar tu rol), o traicionar fichando por el archirrival.</p>
 
             <div class="pc-transfer-top-actions">
               <button class="cta-primary" id="pcRenewBtn">
-                🤝 Renovar en ${escapeHtml(club.name)} ($${S.salary}M/año)
+                🤝 Renovar en ${escapeHtml(club.name)} · ${escapeHtml(club.aiFormation)} ($${S.salary}M/año)
               </button>
               <button class="cta-secondary pc-betray-btn" id="pcBetrayRivalBtn">
-                🐍 TRAICIONAR: Fichar directo por ${escapeHtml(rival.name)} (+Prima Millonaria)
+                🐍 TRAICIONAR: Fichar por ${escapeHtml(rival.name)} (${escapeHtml(rival.aiFormation)} · +Prima)
               </button>
             </div>
 
@@ -946,12 +1057,13 @@
                 .map((c) => {
                   const cup = this.initialContinentalForClub(c.id, c.division);
                   const isRiv = c.id === club.rivalId;
+                  const fitsRole = curRole.fitForms.includes(c.aiFormation);
                   return `
                   <button class="pc-market-club ${isRiv ? 'is-rival' : ''}" data-sign-club="${c.id}">
                     ${window.renderClubCrestHTML(c.name, '', 'mini-crest')}
                     <div style="flex:1; text-align:left;">
                       <strong>${escapeHtml(c.name)} ${isRiv ? '🐍' : ''}</strong>
-                      <span class="club-note">${c.division === 'primera' ? 'Primera' : 'Primera B'}${cup === 'libertadores' ? ' · 🌎 Libertadores' : cup === 'sudamericana' ? ' · 🌎 Sudamericana' : ''}</span>
+                      <span class="club-note">${c.division === 'primera' ? 'Primera' : 'Primera B'} · 📋 ${escapeHtml(c.aiFormation)}${fitsRole ? ' (🟢 Ideal)' : ''}${cup === 'libertadores' ? ' · 🌎 Lib.' : cup === 'sudamericana' ? ' · 🌎 Sud.' : ''}</span>
                     </div>
                     <span class="mini-pts">Fichar →</span>
                   </button>`;
@@ -1019,8 +1131,38 @@
             ${centerStageHtml}
           </div>
 
-          <!-- Panel Lateral: Estadísticas, Palmarés Internacional y Diario -->
+          <!-- Panel Lateral: Pizarra Táctica del Club, Estadísticas, Palmarés y Diario -->
           <div>
+            ${(() => {
+              const clubForm = this.getFormationInfo(club.aiFormation);
+              const rolesList = TACTICAL_ROLES_BY_POS[S.pos] || TACTICAL_ROLES_BY_POS.DEL;
+              const curRole = this.getRoleSpec(S.pos, S.tacticalRole);
+              const hasSynergy = curRole.fitForms.includes(club.aiFormation);
+              return `
+              <div class="fm-panel-card">
+                <div class="fm-tg-head" style="margin-bottom:8px;">
+                  <h3 style="margin:0;">📋 Pizarra de ${escapeHtml(club.name)}</h3>
+                  <span class="fm-morph-chip ${hasSynergy ? 'atk' : 'def'}">${hasSynergy ? '🟢 Sinergia Táctica +12%' : '⚖️ Rol Adaptado'}</span>
+                </div>
+                <p style="font-size:12.5px; color:#38bdf8; font-weight:800; margin-bottom:6px;">${escapeHtml(clubForm.label)}</p>
+                <div class="fm-tg-morphs" style="margin-bottom:8px;">
+                  <span class="fm-morph-chip atk">⚽ ${escapeHtml(clubForm.morphAttackLabel)}</span>
+                  <span class="fm-morph-chip def">🛡️ ${escapeHtml(clubForm.morphDefendLabel)}</span>
+                </div>
+                <div class="fm-tg-grid" style="margin-bottom:10px;">
+                  <div><strong style="color:#6ee7b7">✅ Fortalezas:</strong> ${escapeHtml(clubForm.pros)}</div>
+                  <div><strong style="color:#fda4af">⚠️ Debilidades:</strong> ${escapeHtml(clubForm.cons)}</div>
+                </div>
+                <label style="display:flex; flex-direction:column; gap:5px; font-size:11.5px; font-weight:700; color:#94a3b8;">
+                  <span>👟 Tu Rol Táctico Individual en Cancha:</span>
+                  <select id="pcTacticalRoleSelect" class="fm-select">
+                    ${rolesList.map((r) => `<option value="${r.id}" ${curRole.id === r.id ? 'selected' : ''}>${escapeHtml(r.name)}${r.fitForms.includes(club.aiFormation) ? ' ★' : ''}</option>`).join('')}
+                  </select>
+                </label>
+                <p class="muted" style="font-size:11.5px; margin-top:6px;">${escapeHtml(curRole.desc)}</p>
+              </div>`;
+            })()}
+
             <div class="fm-panel-card">
               <h3>🏆 Tu Palmarés &amp; Números de Carrera</h3>
               <div class="pm-stats-kpi" style="margin-bottom:14px;">
@@ -1056,6 +1198,16 @@
           </div>
         </div>
       `;
+
+      const roleSel = document.getElementById('pcTacticalRoleSelect');
+      if (roleSel) {
+        roleSel.addEventListener('change', (e) => {
+          if (window.stadiumAudio) window.stadiumAudio.click();
+          S.tacticalRole = e.target.value;
+          this.save();
+          this.render();
+        });
+      }
 
       root.querySelectorAll('[data-pc-action]').forEach((btn) => {
         btn.addEventListener('click', () => this.applyAction(btn.dataset.pcAction));

@@ -16,7 +16,7 @@ window.FM_CHILE_DATA = {
       rivalId: "uch",
       stadium: "Estadio Monumental",
       boardGoal: "Salir Campeón (Top 2)",
-      aiFormation: "4-3-3",
+      aiFormation: "4-3-3-falso9",
       aiStyle: "press",
       players: [
         ["Brayan Cortés", "ARQ", 82], ["Fernando De Paul", "ARQ", 77],
@@ -31,7 +31,7 @@ window.FM_CHILE_DATA = {
       rivalId: "cc",
       stadium: "Estadio Nacional",
       boardGoal: "Pelear el Título (Top 2)",
-      aiFormation: "4-3-3",
+      aiFormation: "3-5-2",
       aiStyle: "possession",
       players: [
         ["Gabriel Castellón", "ARQ", 83], ["Cristopher Toselli", "ARQ", 76],
@@ -46,7 +46,7 @@ window.FM_CHILE_DATA = {
       rivalId: "uch",
       stadium: "Claro Arena",
       boardGoal: "Clasificar a Libertadores (Top 3)",
-      aiFormation: "4-2-3-1",
+      aiFormation: "3-4-2-1",
       aiStyle: "possession",
       players: [
         ["Vicente Bernedo", "ARQ", 78], ["Darío Melo", "ARQ", 75],
@@ -91,7 +91,7 @@ window.FM_CHILE_DATA = {
       rivalId: "ulc",
       stadium: "Nicolás Chahuán / Lucio Fariña",
       boardGoal: "Pelear Sudamericana (Top 7)",
-      aiFormation: "4-3-3",
+      aiFormation: "3-4-3",
       aiStyle: "counter",
       players: [
         ["César Rigamonti", "ARQ", 77], ["Claudio González", "ARQ", 72],
@@ -106,7 +106,7 @@ window.FM_CHILE_DATA = {
       rivalId: "coq",
       stadium: "Estadio La Portada",
       boardGoal: "Mitad Superior / Sudamericana",
-      aiFormation: "4-2-3-1",
+      aiFormation: "4-1-4-1",
       aiStyle: "lowblock",
       players: [
         ["Federico Lanzillotta", "ARQ", 77], ["Eryin Sanhueza", "ARQ", 74],
@@ -121,7 +121,7 @@ window.FM_CHILE_DATA = {
       rivalId: "con",
       stadium: "Nelson Oyarzún Arenas",
       boardGoal: "Pelear Cupo Internacional",
-      aiFormation: "4-3-3",
+      aiFormation: "3-2-4-1",
       aiStyle: "possession",
       players: [
         ["Nicola Pérez", "ARQ", 78], ["Hernán Muñoz", "ARQ", 72],
@@ -151,7 +151,7 @@ window.FM_CHILE_DATA = {
       rivalId: "aud",
       stadium: "Municipal de La Cisterna",
       boardGoal: "Clasificar a Copa Sudamericana",
-      aiFormation: "4-3-3",
+      aiFormation: "4-1-4-1",
       aiStyle: "possession",
       players: [
         ["Sebastián 'Zanahoria' Pérez", "ARQ", 78], ["Sebastián Salas", "ARQ", 71],
@@ -166,7 +166,7 @@ window.FM_CHILE_DATA = {
       rivalId: "con",
       stadium: "Estadio Huachipato-CAP",
       boardGoal: "Mitad Superior de Tabla",
-      aiFormation: "4-3-3",
+      aiFormation: "3-4-3",
       aiStyle: "press",
       players: [
         ["Rodrigo Odriozola", "ARQ", 76], ["Sebastián Mella", "ARQ", 71],
@@ -181,8 +181,8 @@ window.FM_CHILE_DATA = {
       rivalId: "aud",
       stadium: "Estadio El Teniente",
       boardGoal: "Pelear Puestos de Copas",
-      aiFormation: "4-2-3-1",
-      aiStyle: "counter",
+      aiFormation: "4-4-2-rombo",
+      aiStyle: "possession",
       players: [
         ["Omar Carabalí", "ARQ", 76], ["Jorge Peña", "ARQ", 72],
         ["Luis Pavez Muñoz", "DEF", 76], ["Alan Robledo", "DEF", 76], ["Miguel Brizuela", "DEF", 75], ["Nicolás Garrido", "DEF", 74], ["Felipe Faúndez", "DEF", 73], ["Leandro Díaz", "DEF", 74],
@@ -196,7 +196,7 @@ window.FM_CHILE_DATA = {
       rivalId: "pal",
       stadium: "Bicentenario de La Florida",
       boardGoal: "Mitad de Tabla / Sudamericana",
-      aiFormation: "4-3-3",
+      aiFormation: "3-1-4-2",
       aiStyle: "counter",
       players: [
         ["Tomás Ahumada", "ARQ", 77], ["Pedro Garrido", "ARQ", 71],
@@ -211,7 +211,7 @@ window.FM_CHILE_DATA = {
       rivalId: "cob",
       stadium: "Estadio El Cobre",
       boardGoal: "Mantener la Categoría",
-      aiFormation: "4-3-3",
+      aiFormation: "3-4-1-2",
       aiStyle: "counter",
       players: [
         ["Alejandro Santander", "ARQ", 74], ["Matías Vásquez", "ARQ", 71],
@@ -262,7 +262,7 @@ window.FM_CHILE_DATA = {
       rivalId: "csl",
       stadium: "Zorros del Desierto",
       boardGoal: "Salir Campeón y Ascender",
-      aiFormation: "4-3-3",
+      aiFormation: "4-2-3-1-flick",
       aiStyle: "press",
       players: [
         ["Hugo Araya", "ARQ", 77], ["Diego Tapia", "ARQ", 71],
@@ -277,7 +277,7 @@ window.FM_CHILE_DATA = {
       rivalId: "ulc",
       stadium: "Lucio Fariña Fernández",
       boardGoal: "Ascender a Primera División",
-      aiFormation: "4-4-2",
+      aiFormation: "4-1-4-1",
       aiStyle: "counter",
       players: [
         ["Nicolás Peranic", "ARQ", 79], ["Tomás Charpentier", "ARQ", 70],
@@ -292,7 +292,7 @@ window.FM_CHILE_DATA = {
       rivalId: "iqq",
       stadium: "Calvo y Bascuñán",
       boardGoal: "Pelear Ascenso Directo",
-      aiFormation: "4-3-3",
+      aiFormation: "3-4-3",
       aiStyle: "possession",
       players: [
         ["Fernando Hurtado", "ARQ", 77], ["Juan Cisternas", "ARQ", 70],
@@ -307,7 +307,7 @@ window.FM_CHILE_DATA = {
       rivalId: "eve",
       stadium: "Elías Figueroa Brander",
       boardGoal: "Pelear Ascenso / Liguilla",
-      aiFormation: "4-2-3-1",
+      aiFormation: "3-5-2",
       aiStyle: "press",
       players: [
         ["Eduardo Miranda", "ARQ", 75], ["Vicente Castellano", "ARQ", 73],
@@ -322,7 +322,7 @@ window.FM_CHILE_DATA = {
       rivalId: "rec",
       stadium: "Municipal de San Bernardo",
       boardGoal: "Clasificar a Liguilla de Ascenso",
-      aiFormation: "4-3-3",
+      aiFormation: "4-1-4-1",
       aiStyle: "possession",
       players: [
         ["Joaquín Muñoz", "ARQ", 74], ["Juan Pablo Zozaya", "ARQ", 72],
@@ -367,7 +367,7 @@ window.FM_CHILE_DATA = {
       rivalId: "ant",
       stadium: "Luis Valenzuela Hermosilla",
       boardGoal: "Clasificar a Liguilla",
-      aiFormation: "4-3-3",
+      aiFormation: "3-4-2-1",
       aiStyle: "counter",
       players: [
         ["Richard Leyton", "ARQ", 74], ["Nicolás Temperini", "ARQ", 72],
@@ -382,7 +382,7 @@ window.FM_CHILE_DATA = {
       rivalId: "pal",
       stadium: "Estadio Santa Laura",
       boardGoal: "Pelear el Retorno a Primera",
-      aiFormation: "4-3-3",
+      aiFormation: "3-4-3-rombo",
       aiStyle: "possession",
       players: [
         ["Martín Parra", "ARQ", 74], ["Julio Fierro", "ARQ", 72],
@@ -397,7 +397,7 @@ window.FM_CHILE_DATA = {
       rivalId: "sma",
       stadium: "Tierra de Campeones",
       boardGoal: "Pelear Liguilla de Ascenso",
-      aiFormation: "4-3-3",
+      aiFormation: "3-2-4-1",
       aiStyle: "press",
       players: [
         ["Leandro Requena", "ARQ", 75], ["Daniel Castillo", "ARQ", 74],
@@ -427,7 +427,7 @@ window.FM_CHILE_DATA = {
       rivalId: "dpm",
       stadium: "Germán Becker",
       boardGoal: "Pelear Clasificación a Liguilla",
-      aiFormation: "4-2-3-1",
+      aiFormation: "3-4-1-2",
       aiStyle: "possession",
       players: [
         ["Yerko Urra", "ARQ", 76], ["Bastián Escobar", "ARQ", 70],
@@ -442,8 +442,8 @@ window.FM_CHILE_DATA = {
       rivalId: "ran",
       stadium: "Estadio La Granja",
       boardGoal: "Consolidar Plantel en Primera B",
-      aiFormation: "4-4-2",
-      aiStyle: "counter",
+      aiFormation: "4-4-2-rombo",
+      aiStyle: "possession",
       players: [
         ["Damián Tello", "ARQ", 73], ["Tomás Vergara", "ARQ", 70],
         ["Ronald De La Fuente", "DEF", 75], ["Rodrigo Colombo", "DEF", 74], ["Francisco Oliver", "DEF", 73], ["Henry Sanhueza", "DEF", 73], ["Cristopher Medina", "DEF", 72], ["Williams Sáez", "DEF", 71],
