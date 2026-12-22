@@ -196,18 +196,18 @@ window.CHILE_DATA = {
       category: "Actualidad 2026",
       difficulty: "2026",
       question: "¿Quién fue el máximo goleador exclusivo de la Liga Chilena 2026 con una marca extraordinaria de 30 goles?",
-      options: ["Javier Correa", "Eduardo Vargas", "Fernando Zampedri", "Daniel Castro Santibáñez"],
+      options: ["Marcelo Correa", "Eduardo Vargas", "Fernando Zampedri", "Daniel Castro"],
       correct: 2,
-      fact: "Fernando 'Toro' Zampedri (Universidad Católica) arrasó en la tabla de artilleros 2026 con 30 goles, superando por 12 tantos a Javier Correa (18)."
+      fact: "Fernando 'Toro' Zampedri (Universidad Católica) arrasó en la tabla de artilleros 2026 con 30 goles, superando por 12 tantos a Marcelo Correa (18 en Colo-Colo)."
     },
     {
       id: "26_3",
       category: "Actualidad 2026",
       difficulty: "2026",
-      question: "¿Qué futbolista lideró la tabla de asistencias de la Primera División 2026 con 12 pases de gol jugando por Deportes Limache?",
-      options: ["Jean Meneses", "Kevin Méndez", "Maximiliano Guerrero", "Juan Cornejo"],
+      question: "¿Qué futbolista lideró la tabla de asistencias de la Primera División 2026 jugando por Deportes Limache?",
+      options: ["Jean Meneses", "Kevin Méndez", "Maximiliano Guerrero", "Cristián Cuevas"],
       correct: 0,
-      fact: "Jean Meneses brilló en Deportes Limache siendo el máximo asistidor 2026 con 12 habilitaciones, seguido por Kevin Méndez (10 en U. La Calera)."
+      fact: "Jean Meneses brilló en Deportes Limache siendo el máximo asistidor de la Liga de Primera 2026 (10 asistencias en ESPN), escoltado por Maximiliano Guerrero (9 en U. de Chile)."
     },
     {
       id: "26_4",
@@ -263,10 +263,10 @@ window.CHILE_DATA = {
       id: "26_9",
       category: "Actualidad 2026",
       difficulty: "2026",
-      question: "¿Qué jugador acumuló más tarjetas amarillas en la Liga Chilena 2026 con 13 amonestaciones?",
+      question: "¿Qué jugador de Universidad Católica lideró las tarjetas amarillas de toda la Liga Chilena 2026?",
       options: ["Arturo Vidal", "Marcelo Morales", "Cristián Cuevas", "Francis Mac Allister"],
       correct: 2,
-      fact: "Cristián 'Cimbi' Cuevas (U. Católica) encabezó el listado de tarjetas amarillas con 13, seguido con 11 por Mac Allister, Jhojan Valencia y Marcelo Morales."
+      fact: "Cristián 'Cimbi' Cuevas (U. Católica) encabezó el ranking de amonestaciones del campeonato 2026 (12-13 amarillas), seguido de cerca por Marcelo Morales (11) y Jhojan Valencia."
     },
     {
       id: "26_10",
@@ -344,7 +344,7 @@ window.CHILE_DATA = {
       question: "¿En qué posición sorpresa finalizó Deportes Limache en la Liga de Primera 2026, sumando 43 puntos y 51 goles a favor?",
       options: ["4° lugar", "6° lugar", "9° lugar", "12° lugar"],
       correct: 1,
-      fact: "Deportes Limache cerró un notable 6° puesto en 2026 con 43 puntos (clasificando a Copa Sudamericana), impulsado por los 15 goles de Daniel Castro y 12 asistencias de Jean Meneses."
+      fact: "Deportes Limache cerró un notable 6° puesto en 2026 con 43 puntos (clasificando a Copa Sudamericana), impulsado por los 15 goles de Daniel Castro y las 10 asistencias de Jean Meneses."
     },
     {
       id: "26_17",
@@ -380,10 +380,10 @@ window.CHILE_DATA = {
       id: "roja_1",
       category: "La Roja & Mundiales",
       difficulty: "laroja",
-      question: "¿Quién es el único futbolista chileno que ha anotado goles en DOS Copas del Mundo adultas diferentes (Sudáfrica 2010 y Brasil 2014)?",
+      question: "¿Quién es el único futbolista chileno en toda la historia que ha anotado goles en DOS Copas del Mundo adultas diferentes (Sudáfrica 2010 y Brasil 2014)?",
       options: ["Alexis Sánchez", "Marcelo Salas", "Arturo Vidal", "Jean Beausejour"],
-      correct: 2,
-      fact: "Según registros oficiales, Jean Beausejour y Alexis también brillaron, y Arturo Vidal destaca junto a los goleadores históricos bicampeones en citas mundialistas 2010-2014."
+      correct: 3,
+      fact: "Jean 'Palmatoria' Beausejour es el único chileno en marcar en dos Mundiales distintos: convirtió el 1-0 ante Honduras en Sudáfrica 2010 y cerró el 3-1 ante Australia en Brasil 2014."
     },
     {
       id: "roja_2",
@@ -398,15 +398,15 @@ window.CHILE_DATA = {
       id: "roja_3",
       category: "La Roja & Copa América",
       difficulty: "laroja",
-      question: "¿Qué dos bicampeones de América comparten el récord chileno de más partidos jugados en la historia de la Copa América (27 encuentros cada uno)?",
+      question: "¿Qué legendario arquero chileno mantuvo por más de 70 años el récord absoluto de más partidos disputados en la historia de la Copa América con 34 encuentros?",
       options: [
-        "Claudio Bravo y Alexis Sánchez",
-        "Mauricio Isla y Gary Medel",
-        "Arturo Vidal y Charles Aránguiz",
-        "Gonzalo Jara y Jean Beausejour"
+        "Claudio Bravo",
+        "Sergio 'Sapito' Livingstone",
+        "Roberto 'Cóndor' Rojas",
+        "Nelson Tapia"
       ],
       correct: 1,
-      fact: "Mauricio 'Huaso' Isla y Gary 'Pitbull' Medel lideran a Chile en Copa América con 27 presencias cada uno, seguidos por Alexis Sánchez y Eduardo Vargas (26)."
+      fact: "Sergio 'El Sapito' Livingstone disputó 34 partidos de Copa América entre 1941 y 1953, marca histórica continental que recién fue superada por Lionel Messi en 2024."
     },
     {
       id: "roja_4",
@@ -421,10 +421,10 @@ window.CHILE_DATA = {
       id: "roja_5",
       category: "La Roja Récords",
       difficulty: "laroja",
-      question: "¿Quién ostenta el récord absoluto como el debutante MÁS JOVEN en la historia de la Selección Chilena adulta (17 años, 2 meses y 17 días en 2011)?",
+      question: "Considerando también amistosos Clase A, ¿quién es el debutante MÁS JOVEN en la historia de la Selección Chilena adulta (17 años, 2 meses y 17 días ante Paraguay en dic. 2011)?",
       options: ["Alexis Sánchez", "Matías Gutiérrez", "Damián Pizarro", "Darío Osorio"],
       correct: 1,
-      fact: "Matías Gutiérrez debutó ante Paraguay en diciembre de 2011 con 17a 2m 17d (superando a Alexis: 17a 4m 8d). Por Clasificatorias oficiales lidera Damián Pizarro (18a 7m 19d)."
+      fact: "Matías Gutiérrez debutó en el amistoso ante Paraguay el 21 de diciembre de 2011 con 17a 2m 17d (superando a Alexis: 17a 4m 8d). En Eliminatorias por los puntos lidera Damián Pizarro (18 años y 233 días)."
     },
     {
       id: "roja_6",
@@ -503,24 +503,24 @@ window.CHILE_DATA = {
       id: "roja_13",
       category: "La Roja Récords",
       difficulty: "laroja",
-      question: "¿Quién anotó el gol más rápido en la historia de la Selección Chilena, a solo 22 segundos de iniciado un duelo ante Argentina en 1967?",
-      options: ["Leonel Sánchez", "Rubén Marcos", "Carlos Caszely", "Alberto Fouillioux"],
+      question: "En octubre de 2024 ante Brasil en el Estadio Nacional, ¿quién anotó el gol más rápido de la Selección Chilena en la historia de las Eliminatorias Sudamericanas (a los 69 segundos)?",
+      options: ["Alexis Sánchez", "Eduardo Vargas", "Arturo Vidal", "Darío Osorio"],
       correct: 1,
-      fact: "El incansable volante Rubén 'Siete Pulmones' Marcos marcó a los 22 segundos ante Argentina en 1967 (marca igualada en un amistoso por Diego Rubio ante Guinea en 2019)."
+      fact: "Eduardo 'Turboman' Vargas marcó de cabeza a los 69 segundos frente a Brasil, batiendo el récord previo de Waldo Ponce ante Perú en 2011 (76 segundos)."
     },
     {
       id: "roja_14",
       category: "Copa Libertadores",
       difficulty: "laroja",
-      question: "¿Qué dos futbolistas comparten el récord de máximos goleadores chilenos en la historia de la Copa Libertadores con 23 tantos cada uno?",
+      question: "¿Quién es el máximo goleador chileno exclusivo en la historia de la Copa Libertadores con 23 tantos (superando en 2020 el histórico registro de 20 goles de Francisco 'Chamaco' Valdés)?",
       options: [
-        "Carlos Caszely y Marcelo Salas",
-        "Francisco 'Chamaco' Valdés y Esteban Paredes",
-        "Alberto Acosta y Fernando Zampedri",
-        "Eduardo Vargas y Gustavo Canales"
+        "Carlos Caszely",
+        "Marcelo Salas",
+        "Esteban Paredes",
+        "Eduardo Vargas"
       ],
-      correct: 1,
-      fact: "Francisco 'Chamaco' Valdés y Esteban Paredes (con UdeC, Cobreloa y Colo-Colo) lideran a los artilleros chilenos en la Copa Libertadores con 23 goles."
+      correct: 2,
+      fact: "Esteban Paredes lidera en solitario entre los futbolistas chilenos en la Copa Libertadores con 23 goles (21 con Colo-Colo y 2 con UdeC), escoltado por Francisco 'Chamaco' Valdés con 20."
     },
     {
       id: "roja_15",
@@ -554,7 +554,7 @@ window.CHILE_DATA = {
       question: "¿Qué club ganó el primer torneo profesional de Primera División en 1933 y logró además el primer tricampeonato (1933-1935)?",
       options: ["Colo-Colo", "Magallanes", "Audax Italiano", "Unión Española"],
       correct: 1,
-      fact: "Magallanes ('La Academia') ganó invicto en 1933, repitió en 1934 y selló el primer tricampeonato profesional de Chile en 1935."
+      fact: "Magallanes ('La Academia') ganó el torneo inaugural de 1933 tras vencer en la final de desempate a Colo-Colo, fue campeón invicto en 1934 y selló el primer tricampeonato en 1935."
     },
     {
       id: "ez_2",
@@ -748,10 +748,10 @@ window.CHILE_DATA = {
       id: "md_7",
       category: "Estadios y Geografía",
       difficulty: "medium",
-      question: "¿Cuál es el estadio a mayor altitud del fútbol profesional chileno (~2.260 metros sobre el nivel del mar)?",
+      question: "¿Cuál es el estadio profesional ubicado a MAYOR altitud en el fútbol chileno (~2.600 metros sobre el nivel del mar, en la Región de Atacama)?",
       options: ["Estadio El Cobre (El Salvador)", "Estadio Zorros del Desierto (Calama)", "Estadio Carlos Dittborn (Arica)", "Estadio Tierra de Campeones (Iquique)"],
-      correct: 1,
-      fact: "El Estadio Zorros del Desierto de Calama (hogar de Cobreloa) se ubica a ~2.260 msnm, superando por poco al Estadio El Cobre de El Salvador (~2.200 msnm)."
+      correct: 0,
+      fact: "El Estadio El Cobre de El Salvador (casa de Cobresal) se ubica a cerca de 2.600 msnm, superando en altitud al Estadio Zorros del Desierto de Calama (~2.274 msnm)."
     },
     {
       id: "md_8",
@@ -775,10 +775,10 @@ window.CHILE_DATA = {
       id: "md_10",
       category: "La Roja en Mundiales",
       difficulty: "medium",
-      question: "¿Contra qué selección consiguió Chile su primer triunfo en un Mundial jugado FUERA de territorio chileno (Sudáfrica 2010)?",
+      question: "En el Mundial de Sudáfrica 2010, ¿contra qué selección cortó Chile una sequía de 48 años sin ganar un partido en Copas del Mundo (1-0 con gol de Jean Beausejour)?",
       options: ["Suiza", "Honduras", "España", "Australia"],
       correct: 1,
-      fact: "El 1-0 ante Honduras en Nelspruit (gol de Jean Beausejour en Sudáfrica 2010) fue la primera victoria mundialista de Chile fuera de casa tras 1962."
+      fact: "El 1-0 ante Honduras en Nelspruit (gol de Jean Beausejour el 16 de junio de 2010) fue el primer triunfo mundialista de La Roja desde el tercer lugar en Chile 1962."
     },
     {
       id: "md_11",
@@ -852,15 +852,15 @@ window.CHILE_DATA = {
       id: "md_18",
       category: "Finales Históricas",
       difficulty: "medium",
-      question: "¿Cuál fue la PRIMERA final de Primera División de Chile que se definió mediante lanzamientos penales?",
+      question: "¿Cuál fue la PRIMERA final en toda la historia de la Primera División de Chile que se definió mediante tanda de penales?",
       options: [
-        "Clausura 2005 (U. Católica vs U. de Chile)",
-        "Apertura 2006 (Colo-Colo vs U. de Chile)",
-        "Clausura 2004 (Cobreloa vs Unión Española)",
-        "Apertura 2009 (U. de Chile vs Unión Española)"
+        "Apertura 2004 (Universidad de Chile vs Cobreloa en Calama)",
+        "Clausura 2005 (Universidad Católica vs Universidad de Chile)",
+        "Apertura 2006 (Colo-Colo vs Universidad de Chile)",
+        "Apertura 2009 (Universidad de Chile vs Unión Española)"
       ],
-      correct: 1,
-      fact: "El Torneo de Apertura 2006 fue la primera final de liga decidida en tanda de penales, con victoria de Colo-Colo sobre Universidad de Chile (con famosa atajada de Claudio Bravo a Mayer Candelo)."
+      correct: 0,
+      fact: "En el Apertura 2004 (tras empatar 0-0 y 1-1), Universidad de Chile venció 4-2 por penales a Cobreloa en Calama con remate definitivo de Johnny Herrera, siendo la primera final de Primera decidida desde los 12 pasos (Clausura 2005 fue la segunda y Apertura 2006 la tercera)."
     },
     {
       id: "md_19",
@@ -894,10 +894,10 @@ window.CHILE_DATA = {
       id: "md_21",
       category: "Primera B Histórica",
       difficulty: "medium",
-      question: "¿Qué club es el máximo campeón histórico de la Primera B de Chile con 5 títulos en la segunda categoría?",
-      options: ["Rangers de Talca", "Deportes Temuco", "San Luis de Quillota", "Santiago Morning"],
+      question: "Sumando sus etapas históricas (Green Cross y actual), ¿qué institución sureña acumula 5 títulos anuales de Primera B (1960, 1963, 1991, 2001 y 2015-16)?",
+      options: ["Rangers de Talca", "Deportes Temuco", "Curicó Unido", "Santiago Morning"],
       correct: 1,
-      fact: "Deportes Temuco lidera el palmarés histórico de la Primera B con 5 coronas, mientras que San Luis de Quillota fue el primer bicampeón (1955 y 1958)."
+      fact: "Deportes Temuco suma 5 coronas anuales en la categoría de plata (dos como Green Cross y tres como Deportes Temuco)."
     },
     {
       id: "md_22",
@@ -941,19 +941,19 @@ window.CHILE_DATA = {
       id: "hd_4",
       category: "Récords de Velocidad",
       difficulty: "hard",
-      question: "¿Quién marcó el gol más rápido en la historia del fútbol chileno, a solo 6 segundos del pitazo inicial en 1995?",
-      options: ["Héctor Mancilla", "Carlos 'Paco' González", "Rubén Martínez", "Jaime Riveros"],
+      question: "¿Quién marcó el gol más rápido en la historia de la Primera División de Chile, a solo 7,3 segundos del pitazo inicial en 2010?",
+      options: ["Héctor Mancilla (Colo-Colo)", "Carlos Aguiar (Huachipato vs U. de Chile)", "Rubén Martínez (Cobresal)", "Jaime Riveros (Wanderers)"],
       correct: 1,
-      fact: "Carlos 'Paco' González anotó a los 6 segundos jugando por Deportes Concepción frente a Deportes Antofagasta en 1995."
+      fact: "El volante uruguayo Carlos Aguiar anotó a los 7,3 segundos para Huachipato ante Universidad de Chile en Talcahuano el 21 de agosto de 2010 (seguido por Gabriel Graciani con 8,3s en 2024)."
     },
     {
       id: "hd_5",
       category: "Expulsiones Récord",
       difficulty: "hard",
-      question: "¿Qué jugador sufrió la tarjeta roja más rápida en la historia del fútbol chileno, apenas a los 9 segundos de partido?",
+      question: "¿Qué jugador protagonizó la expulsión más rápida de un suplente en el fútbol chileno, viendo la roja directa apenas 9 segundos después de entrar a la cancha en 1996?",
       options: ["Kalule Meléndez", "Gary Medel", "Wilmer Velásquez", "Candonga Carreño"],
       correct: 2,
-      fact: "El delantero hondureño Wilmer 'Matador' Velásquez fue expulsado a los 9 segundos jugando por Deportes Concepción."
+      fact: "El delantero hondureño Wilmer 'Matador' Velásquez ingresó al 62' por Deportes Concepción ante U. Católica en abril de 1996 y fue expulsado 9 segundos después por falta sobre Jorge Vargas."
     },
     {
       id: "hd_6",
@@ -982,28 +982,28 @@ window.CHILE_DATA = {
       id: "hd_8",
       category: "Goleador en un Torneo",
       difficulty: "hard",
-      question: "¿Quién ostenta el récord de más goles en una misma temporada de Primera División chilena con 37 tantos en 1963?",
+      question: "¿Quién ostenta el récord de más goles en UN SOLO torneo nacional de Primera División chilena con 37 tantos en el campeonato de 1963?",
       options: ["Luis Hernán Álvarez", "Carlos Campos", "Esteban Paredes", "Óscar Fabbiani"],
       correct: 0,
-      fact: "Luis Hernán Álvarez marcó unos inalcanzables 37 goles para Colo-Colo en el torneo nacional de 1963."
+      fact: "Luis Hernán Álvarez marcó unos inalcanzables 37 goles para Colo-Colo en el torneo único de 1963 (mientras que en año calendario con dos torneos cortos Patricio Galaz sumó 42 en 2004)."
     },
     {
       id: "hd_9",
-      category: "Anécdotas Insólitas",
+      category: "Rachas Históricas",
       difficulty: "hard",
-      question: "En 2020 un partido entre Iquique y U. de Concepción duró 21 días por suspensión. ¿Qué delantero no pudo jugar la reanudación porque ya había sido transferido?",
-      options: ["Álvaro Ramos", "Matías Donoso", "Patricio Rubio", "Bryan Carvallo"],
-      correct: 1,
-      fact: "Matías Donoso había iniciado el partido, pero en las 3 semanas de suspensión fue transferido de club, quedando inhabilitado para terminar el mismo encuentro."
+      question: "En la Liga de Primera 2025, ¿qué club batió el récord de más triunfos consecutivos dentro de un mismo campeonato chileno, superando las 13 victorias seguidas de la U de 1999?",
+      options: ["Colo-Colo", "Universidad Católica", "Coquimbo Unido", "Huachipato"],
+      correct: 2,
+      fact: "Coquimbo Unido hizo historia en su campaña campeona de 2025 encadenando entre 14 y 16 victorias consecutivas en un mismo torneo nacional, dejando atrás las 13 de Universidad de Chile en 1999."
     },
     {
       id: "hd_10",
-      category: "Copa Chile Insólita",
+      category: "Definiciones Infartantes",
       difficulty: "hard",
-      question: "¿Cuántos penales se patearon en la definición más larga del fútbol chileno (Deportes Concepción vs Deportes Temuco en Copa Chile 2019)?",
-      options: ["22 penales", "26 penales", "30 penales", "34 penales"],
-      correct: 2,
-      fact: "Se ejecutaron 30 lanzamientos penales (15 por equipo), imponiéndose Deportes Concepción por 13-12 sobre Deportes Temuco."
+      question: "¿Cuántos lanzamientos penales se ejecutaron en la tanda más larga en la historia de la Primera División chilena (Unión Española 10-9 U. Católica en semifinales del Apertura 2005)?",
+      options: ["22 penales", "16 penales", "28 penales", "34 penales"],
+      correct: 0,
+      fact: "El 26 de junio de 2005 se patearon 22 penales (11 por equipo) en San Carlos de Apoquindo, clasificando Unión Española por 10-9 rumbo al título del Apertura 2005."
     },
     {
       id: "hd_11",
@@ -1127,15 +1127,15 @@ window.CHILE_DATA = {
       id: "hd_23",
       category: "Ascensos y Copas",
       difficulty: "hard",
-      question: "¿Qué dos clubes comparten el récord de equipos 'ascensor' con 9 ascensos cada uno a la Primera División de Chile?",
+      question: "¿Qué dos clubes comparten el récord histórico de más ascensos a la Primera División de Chile con 9 subidas cada uno?",
       options: [
-        "Deportes Temuco y Deportes La Serena",
-        "Rangers de Talca y Santiago Morning",
+        "Deportes Temuco y Santiago Morning",
+        "Rangers de Talca y Deportes La Serena",
         "San Luis de Quillota y Curicó Unido",
         "Santiago Wanderers y Everton"
       ],
       correct: 1,
-      fact: "Rangers de Talca y Santiago Morning lideran el historial de retornos a la máxima categoría con 9 ascensos cada uno."
+      fact: "Rangers de Talca y Deportes La Serena (que logró su noveno ascenso en 2024) lideran el historial del fútbol chileno con 9 ascensos a Primera División cada uno."
     },
     {
       id: "hd_24",
@@ -1203,12 +1203,17 @@ window.CHILE_DATA = {
     },
     {
       id: "hd_30",
-      category: "Anécdotas de Culto",
+      category: "Campeones Invictos",
       difficulty: "hard",
-      question: "A fines de los años 30 (Audax vs Colo-Colo), ¿qué arquero sufrió un golpe en la cabeza y se quedó solo atajando en su arco cuando el partido ya había terminado?",
-      options: ["Humberto 'Rucio' Roa", "Misael Escuti", "Sergio Livingstone", "Roberto Cortés"],
-      correct: 0,
-      fact: "Aturdido por un choque, Humberto 'Rucio' Roa siguió atajando en automático; cuando el juez pitó el final y todos fueron a camarines, tuvieron que volver a buscarlo al arco."
+      question: "¿Cuáles son los únicos DOS clubes en toda la historia de la Primera División de Chile que lograron coronarse campeones sin perder un solo partido?",
+      options: [
+        "Universidad de Chile y Colo-Colo",
+        "Magallanes y Colo-Colo",
+        "Palestino y Universidad de Chile",
+        "Cobreloa y Universidad Católica"
+      ],
+      correct: 1,
+      fact: "Solo Magallanes (en 1934) y Colo-Colo (en 1937 y 1941) lograron levantar el título de Primera División de Chile de manera invicta de punta a punta."
     },
     {
       id: "hd_31",
@@ -1223,19 +1228,19 @@ window.CHILE_DATA = {
       id: "hd_32",
       category: "Goles Fantasma",
       difficulty: "hard",
-      question: "¿Qué jugador protagonizó el insólito festejo de un 'gol' cuyo remate en realidad había entrado por un agujero exterior de la malla lateral?",
+      question: "El 15 de agosto de 1998 (Deportes Concepción vs Deportes Temuco), ¿qué jugador celebró un insólito 'gol' validado tras entrar por un agujero exterior de la malla lateral?",
       options: ["Luis 'Chiqui' Chavarría", "José Luis 'Pelé' Álvarez", "Francisco Huaiquipán", "Rodolfo Moya"],
       correct: 0,
-      fact: "Luis 'Chiqui' Chavarría celebró con total euforia un remate que ingresó por fuera de la red rota en uno de los bloopers más recordados del fútbol chileno."
+      fact: "Luis 'Chiqui' Chavarría anotó el 1-0 definitivo para Deportes Concepción con un remate que ingresó por un forado externo de la red rota y que el árbitro convalidó."
     },
     {
       id: "hd_33",
       category: "Copa Libertadores",
       difficulty: "hard",
-      question: "¿Cuál fue el primer club chileno en ganar un partido oficial en Brasil por Copa Libertadores (2-1 a Guaraní en Campinas en 1979)?",
+      question: "¿Cuál fue el primer club chileno en ganar un partido oficial en Brasil por Copa Libertadores (2-1 a Botafogo en el Estadio Maracaná el 6 de abril de 1973)?",
       options: ["Colo-Colo", "Cobreloa", "Palestino", "Unión Española"],
-      correct: 2,
-      fact: "El gran Palestino de 1979 (semifinalista de América con Elías Figueroa y Óscar Fabbiani) logró el primer triunfo chileno en suelo brasileño ante Guaraní."
+      correct: 0,
+      fact: "El inolvidable Colo-Colo 1973 del 'Zorro' Álamos venció 2-1 a Botafogo en el Maracaná con goles de Carlos Caszely y Francisco 'Chamaco' Valdés, logrando el primer triunfo chileno en Brasil."
     },
     {
       id: "hd_34",

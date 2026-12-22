@@ -302,7 +302,8 @@
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
     return copy.slice(0, count).map((q) => {
-      const correctAns = q.options[q.answer != null ? q.answer : 0];
+      const cIdx = q.correct != null ? q.correct : (q.answer != null ? q.answer : 0);
+      const correctAns = q.options[cIdx];
       const opts = [...q.options];
       for (let i = opts.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));

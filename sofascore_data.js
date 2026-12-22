@@ -256,9 +256,9 @@
       question: "Según los registros de valoración SofaScore en la Liga de Primera 2026, ¿qué dos figuras lideraron el rating promedio en la franja de 7.4+ puntos?",
       options: [
         "Arturo Vidal (7.48) y Fernando Zampedri (7.41)",
-        "Javier Correa (7.55) y Charles Aránguiz (7.50)",
+        "Marcelo Correa (7.55) y Charles Aránguiz (7.50)",
         "Eduardo Vargas (7.49) y Marcelo Morales (7.44)",
-        "Brayan Cortés (7.47) y Leonardo Valencia (7.42)"
+        "Fernando de Paul (7.47) y Leonardo Valencia (7.42)"
       ],
       correct: 0,
       fact: "Arturo Vidal (7.48 en Colo-Colo) y el artillero Fernando Zampedri (7.41 y 30 goles en Universidad Católica) encabezaron las valoraciones SofaScore 2026."
@@ -268,7 +268,7 @@
       category: "SofaScore · Liga 2026",
       difficulty: "2026",
       question: "¿Qué guardameta lideró las vallas invictas en la Liga de Primera 2026 con 12 arcos en cero (23 goles recibidos en 29 PJ) y fue héroe en la final de Copa Chile?",
-      options: ["Brayan Cortés", "Ignacio González", "Gabriel Castellón", "Sebastián Pérez"],
+      options: ["Fernando de Paul", "Ignacio González", "Gabriel Castellón", "Sebastián Pérez"],
       correct: 2,
       fact: "Gabriel Castellón (Universidad de Chile) fue el arquero menos batido de la Liga 2026 con 12 vallas invictas y luego brilló en los penales de la final de Copa Chile en Rancagua."
     },
@@ -287,10 +287,10 @@
       difficulty: "2026",
       question: "En la final de la Copa Chile 2026 en El Teniente de Rancagua (1-1 en los 90 minutos), ¿quiénes anotaron los goles antes del 3-2 en penales de la U?",
       options: [
-        "Eduardo Vargas (U) y Javier Correa (CC)",
+        "Eduardo Vargas (U) y Marcelo Correa (CC)",
         "Agustín Arce (23' U) y Arturo Vidal de penal (90+11' CC)",
         "Maximiliano Guerrero (U) y Maximiliano Romero (CC)",
-        "Charles Aránguiz (U) y Carlos Palacios (CC)"
+        "Charles Aránguiz (U) y Claudio Aquino (CC)"
       ],
       correct: 1,
       fact: "El juvenil Agustín Arce puso el 1-0 para la U al minuto 23 y Arturo Vidal empató de penal al 90+11', antes de que Universidad de Chile ganara 3-2 en la tanda."
