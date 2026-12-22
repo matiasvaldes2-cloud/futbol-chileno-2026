@@ -38,25 +38,26 @@ window.CHILE_DATA = {
   leaders2026: {
     goals: [
       { rank: 1, player: "Fernando Zampedri", team: "U. Católica", value: 30 },
-      { rank: 2, player: "Javier Correa", team: "Colo-Colo", value: 18 },
+      { rank: 2, player: "Marcelo Correa", team: "Colo-Colo", value: 18 },
       { rank: 3, player: "Daniel 'Popín' Castro", team: "Deportes Limache", value: 15 },
       { rank: 4, player: "Eduardo Vargas", team: "U. de Chile", value: 14 },
-      { rank: 5, player: "Alan Medina Silva", team: "Everton", value: 12 },
-      { rank: 5, player: "Arnaldo Castillo Benega", team: "O'Higgins", value: 12 },
-      { rank: 7, player: "Maximiliano Romero", team: "Colo-Colo", value: 11 },
+      { rank: 5, player: "Alan Medina", team: "Everton CD", value: 12 },
+      { rank: 5, player: "Arnaldo Castillo", team: "O'Higgins", value: 12 },
+      { rank: 7, player: "Maxi Romero", team: "Colo-Colo", value: 11 },
       { rank: 8, player: "Sebastián 'Sacha' Sáez", team: "U. La Calera", value: 10 },
       { rank: 8, player: "Lionel Altamirano", team: "Huachipato", value: 10 }
     ],
     assists: [
-      { rank: 1, player: "Jean Meneses", team: "Deportes Limache", value: 12 },
-      { rank: 2, player: "Kevin Méndez", team: "U. La Calera", value: 10 },
-      { rank: 3, player: "Maximiliano Guerrero", team: "U. de Chile", value: 9 },
-      { rank: 4, player: "Juan Cornejo", team: "Coquimbo Unido", value: 8 },
-      { rank: 5, player: "Cristián Cuevas", team: "U. Católica", value: 7 },
-      { rank: 5, player: "Daniel Castro Santibáñez", team: "Deportes Limache", value: 7 },
-      { rank: 5, player: "Jeisson Vargas", team: "La Serena", value: 7 },
-      { rank: 5, player: "Matías Palavecino", team: "U. Católica", value: 7 },
-      { rank: 5, player: "Matías Plaza", team: "Ñublense", value: 7 }
+      { rank: 1, player: "Jean Meneses", team: "Deportes Limache", value: 10 },
+      { rank: 2, player: "Maximiliano Guerrero", team: "U. de Chile", value: 9 },
+      { rank: 3, player: "Kevin Méndez", team: "U. La Calera", value: 8 },
+      { rank: 4, player: "Cristián Cuevas", team: "U. Católica", value: 7 },
+      { rank: 4, player: "Daniel Castro", team: "Deportes Limache", value: 7 },
+      { rank: 6, player: "Álvaro Madrid", team: "Colo-Colo", value: 6 },
+      { rank: 6, player: "Víctor Méndez", team: "Colo-Colo", value: 6 },
+      { rank: 6, player: "Marcelo Morales", team: "U. de Chile", value: 6 },
+      { rank: 6, player: "Justo Giani", team: "U. Católica", value: 6 },
+      { rank: 6, player: "Matías Palavecino", team: "U. Católica", value: 6 }
     ],
     yellows: [
       { rank: 1, player: "Cristián Cuevas", team: "U. Católica", value: 13 },

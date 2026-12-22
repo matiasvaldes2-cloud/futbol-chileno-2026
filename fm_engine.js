@@ -7,7 +7,7 @@
 
 (() => {
   const FM_DB = window.FM_CHILE_DATA;
-  const SAVE_KEY = 'fq_fm2026_career_v2';
+  const SAVE_KEY = 'fq_fm2026_career_v3';
 
   // Coordenadas normalizadas (x: 0..1 de arco propio a rival, y: 0..1 arriba a abajo) para las 11 fichitas
   // Incluye mutación dinámica en cancha 2D (coordsAttack con balón / coordsDefend sin balón),
@@ -727,6 +727,8 @@
       this.h = h;
       this.canvas.width = w * dpr;
       this.canvas.height = h * dpr;
+      this.canvas.style.width = '100%';
+      this.canvas.style.height = 'auto';
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
@@ -1138,11 +1140,12 @@
       const table = {};
 
       clubsRaw.forEach((c) => {
-        let roster = c.players.map(([name, pos, ovr], idx) => ({
+        let roster = c.players.map(([name, pos, ovr, meta], idx) => ({
           uid: `${c.id}_${idx}`,
           name,
           pos,
           ovr,
+          meta: meta || null,
           stamina: 100,
           goals: 0
         }));
@@ -1657,6 +1660,9 @@
       `;
 
       const canvas = document.getElementById('fm2dMatchCanvas');
+      if (box.scrollIntoView) {
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
       this.activePitchSim = new Match2DPitchSimulator(canvas, rep, homeSnap, awaySnap, () => {
         this.activePitchSim = null;
         if (window.stadiumAudio) window.stadiumAudio.whistle();
@@ -1806,31 +1812,36 @@
               <div class="fm-vs-team">
                 ${window.renderClubCrestHTML(C.clubs[myFx.home].name, '', 'fm-big-crest')}
                 <strong>${escapeHtml(C.clubs[myFx.home].name)}</strong>
+                <span class="club-note">${isHome ? `Tú (${myPos}°)` : `Rival (${oppPos}°)`}</span>
               </div>
               <div class="fm-vs-badge">VS</div>
               <div class="fm-vs-team">
                 ${window.renderClubCrestHTML(C.clubs[myFx.away].name, '', 'fm-big-crest')}
                 <strong>${escapeHtml(C.clubs[myFx.away].name)}</strong>
+                <span class="club-note">${!isHome ? `Tú (${myPos}°)` : `Rival (${oppPos}°)`}</span>
               </div>
             </div>
 
             <div class="fm-scout-box">
-              <strong>📋 Análisis Táctico de Día de Partido (${escapeHtml(myClub.name)} vs ${escapeHtml(oppClub.name)} · ${oppPos}° lugar):</strong>
-              <div class="fm-matchday-compare">
-                <div class="fm-mc-col mine">
-                  <div class="fm-mc-title">🟢 Tu Esquema: ${escapeHtml(formSpec.label)}</div>
-                  <div class="fm-mc-sub">⚽ ${escapeHtml(formSpec.morphAttackLabel)} · 🛡️ ${escapeHtml(formSpec.morphDefendLabel)}</div>
-                  <p><strong style="color:#6ee7b7">✅ Fortalezas:</strong> ${escapeHtml(formSpec.pros)}</p>
-                  <p><strong style="color:#fda4af">⚠️ Debilidades:</strong> ${escapeHtml(formSpec.cons)}</p>
+              <strong>🕵️ Rival: ${escapeHtml(oppClub.name)} (${oppPos}° · ${escapeHtml(oppClub.formation)} · ${oppStyle.name})</strong>
+              <p>💡 <em>Clave para ganar hoy:</em> ${escapeHtml(oppFormSpec.counterTip || '')} El estilo <strong>${counterRec.name}</strong>${bestFormCounters.length ? ` y esquemas como <strong>${bestFormCounters.slice(0, 3).join(' / ')}</strong>` : ''} te dan ventaja directa.</p>
+              <details class="fm-tactical-details">
+                <summary>📋 Ver Fortalezas y Debilidades de Día de Partido (${escapeHtml(myClub.formation)} vs ${escapeHtml(oppClub.formation)})</summary>
+                <div class="fm-matchday-compare">
+                  <div class="fm-mc-col mine">
+                    <div class="fm-mc-title">🟢 Tu ${escapeHtml(myClub.formation)}</div>
+                    <div class="fm-mc-sub">⚽ ${escapeHtml(formSpec.morphAttackLabel)} · 🛡️ ${escapeHtml(formSpec.morphDefendLabel)}</div>
+                    <p><strong style="color:#6ee7b7">✅ Fortalezas:</strong> ${escapeHtml(formSpec.pros)}</p>
+                    <p><strong style="color:#fda4af">⚠️ Debilidades:</strong> ${escapeHtml(formSpec.cons)}</p>
+                  </div>
+                  <div class="fm-mc-col opp">
+                    <div class="fm-mc-title">🔴 Su ${escapeHtml(oppClub.formation)}</div>
+                    <div class="fm-mc-sub">⚽ ${escapeHtml(oppFormSpec.morphAttackLabel)} · 🛡️ ${escapeHtml(oppFormSpec.morphDefendLabel)}</div>
+                    <p><strong style="color:#6ee7b7">✅ Fortalezas:</strong> ${escapeHtml(oppFormSpec.pros)}</p>
+                    <p><strong style="color:#fda4af">⚠️ Debilidades:</strong> ${escapeHtml(oppFormSpec.cons)}</p>
+                  </div>
                 </div>
-                <div class="fm-mc-col opp">
-                  <div class="fm-mc-title">🔴 Rival: ${escapeHtml(oppFormSpec.label)} (${oppStyle.name})</div>
-                  <div class="fm-mc-sub">⚽ ${escapeHtml(oppFormSpec.morphAttackLabel)} · 🛡️ ${escapeHtml(oppFormSpec.morphDefendLabel)}</div>
-                  <p><strong style="color:#6ee7b7">✅ Fortalezas:</strong> ${escapeHtml(oppFormSpec.pros)}</p>
-                  <p><strong style="color:#fda4af">⚠️ Debilidades:</strong> ${escapeHtml(oppFormSpec.cons)}</p>
-                </div>
-              </div>
-              <p style="margin-top:8px;">💡 <em>Plan para ganar hoy:</em> ${escapeHtml(oppFormSpec.counterTip || '')} El estilo <strong>${counterRec.name}</strong>${bestFormCounters.length ? ` y dibujos como <strong>${bestFormCounters.slice(0, 3).join(' / ')}</strong>` : ''} te dan ventaja directa en cancha.</p>
+              </details>
             </div>
 
             <div class="fm-sim-buttons">
@@ -1928,7 +1939,7 @@
                   <span>Esquema / Formación</span>
                   <select id="fmFormationSelect" class="fm-select">
                     ${Object.entries(FORMATIONS)
-                      .map(([k, v]) => `<option value="${k}" ${myClub.formation === k ? 'selected' : ''}>${v.label}</option>`)
+                      .map(([k, v]) => `<option value="${k}" ${myClub.formation === k ? 'selected' : ''}>${escapeHtml(v.label.split(' (')[0])}</option>`)
                       .join('')}
                   </select>
                 </label>
@@ -1959,28 +1970,24 @@
               </div>
               <p class="fm-style-hint">💡 ${escapeHtml(STYLES[myClub.style].hint)}</p>
 
-              <div class="fm-tactical-guide-box">
-                <div class="fm-tg-head">
-                  <strong>📘 Manual de Pizarra: ${escapeHtml(formSpec.label)}</strong>
-                  <div class="fm-tg-morphs">
-                    <span class="fm-morph-chip atk">⚽ Con balón: ${escapeHtml(formSpec.morphAttackLabel)}</span>
-                    <span class="fm-morph-chip def">🛡️ Sin balón: ${escapeHtml(formSpec.morphDefendLabel)}</span>
+              <details class="fm-tactical-details" style="margin-bottom:12px;">
+                <summary>📘 Manual de tu Esquema: ${escapeHtml(formSpec.label.split(' (')[0])} (⚽ ${escapeHtml(formSpec.morphAttackLabel)} · 🛡️ ${escapeHtml(formSpec.morphDefendLabel)})</summary>
+                <div style="margin-top:8px;">
+                  <p class="fm-tg-summary">${escapeHtml(formSpec.summary)}</p>
+                  <div class="fm-tg-grid">
+                    <div><strong style="color:#6ee7b7">✅ Fortalezas:</strong> ${escapeHtml(formSpec.pros)}</div>
+                    <div><strong style="color:#fda4af">⚠️ Debilidades:</strong> ${escapeHtml(formSpec.cons)}</div>
                   </div>
+                  <div class="fm-tg-coaches">👔 <em>Referentes:</em> ${escapeHtml(formSpec.coaches)}</div>
                 </div>
-                <p class="fm-tg-summary">${escapeHtml(formSpec.summary)}</p>
-                <div class="fm-tg-grid">
-                  <div><strong style="color:#6ee7b7">✅ Ventajas:</strong> ${escapeHtml(formSpec.pros)}</div>
-                  <div><strong style="color:#fda4af">⚠️ Riesgos:</strong> ${escapeHtml(formSpec.cons)}</div>
-                </div>
-                <div class="fm-tg-coaches">👔 <em>Referentes:</em> ${escapeHtml(formSpec.coaches)}</div>
-              </div>
+              </details>
 
               <div class="fm-pitch-2d">
                 ${pitchRowsHtml}
               </div>
 
               <div class="fm-squad-help">
-                <span>🔄 Haz clic en un jugador titular y luego en un suplente para cambiar tu once inicial (18 jugadores oficiales de cierre de temporada).</span>
+                <span>🔄 Haz clic en un titular y luego en cualquier suplente del plantel oficial ESPN 2026 (${myClub.roster.length} jugadores) para rotar o cambiar variantes.</span>
               </div>
 
               <div class="fm-roster-columns">
@@ -2005,13 +2012,14 @@
                 </div>
 
                 <div>
-                  <h4 class="fm-subhead">🪑 Banca Oficial (7 Suplentes)</h4>
-                  <div class="fm-player-list">
+                  <h4 class="fm-subhead">🪑 Plantel &amp; Banca Oficial (${bench.length} Suplentes)</h4>
+                  <div class="fm-player-list fm-bench-scroll">
                     ${bench
                       .map((p, bIdx) => {
                         const realIdx = 11 + bIdx;
+                        const traitTxt = p.meta && p.meta.trait ? ` · ${p.meta.trait}` : '';
                         return `
-                        <button class="fm-roster-row bench ${this.swapSourceIndex === realIdx ? 'selected' : ''}" data-roster-idx="${realIdx}">
+                        <button class="fm-roster-row bench ${this.swapSourceIndex === realIdx ? 'selected' : ''}" data-roster-idx="${realIdx}" title="${escapeHtml(p.name)}${escapeHtml(traitTxt)}">
                           <span class="pos-chip pos-${p.pos}">${p.pos}</span>
                           <span class="fm-r-name">${escapeHtml(p.name)}</span>
                           <span class="fm-r-stam" style="color:#6ee7b7">⚡${p.stamina}%</span>

@@ -139,13 +139,13 @@ body {
 .topbar {
   position: relative;
   z-index: 10;
-  max-width: 1220px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 16px 24px 10px;
+  padding: 14px 20px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
@@ -265,12 +265,13 @@ body {
 .main-nav {
   position: relative;
   z-index: 10;
-  max-width: 1220px;
-  margin: 4px auto 18px;
-  padding: 0 24px;
+  max-width: 1360px;
+  margin: 4px auto 16px;
+  padding: 0 20px 4px;
   display: flex;
   gap: 8px;
   overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 .nav-tab {
@@ -313,9 +314,9 @@ body {
 .stage {
   position: relative;
   z-index: 10;
-  max-width: 1220px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 0 24px 56px;
+  padding: 0 20px 56px;
 }
 
 .view {
@@ -1196,28 +1197,43 @@ body {
 
 .fm-dashboard-grid {
   display: grid;
-  grid-template-columns: 1.12fr 1fr;
-  gap: 20px;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 18px;
   align-items: start;
+}
+
+.fm-left-col,
+.fm-right-col,
+.fm-dashboard-grid > *,
+.fm-tactics-controls > label,
+.fm-roster-columns > div,
+.hero-banner > *,
+.duel-arena > *,
+.penalty-stage > *,
+.tlab-matchday-selectors > *,
+.fm-matchday-compare > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .fm-panel-card, .fm-next-card {
   background: var(--bg-card);
   border: 1px solid var(--border-glass);
-  border-radius: 20px;
-  padding: 20px;
-  margin-bottom: 18px;
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  overflow: hidden;
 }
 
 .fm-panel-card h3 {
-  margin-bottom: 14px;
-  font-size: 18px;
+  margin-bottom: 12px;
+  font-size: 17px;
 }
 
 .fm-tactics-controls {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 9px;
   margin-bottom: 10px;
 }
 
@@ -1231,13 +1247,19 @@ body {
 }
 
 .fm-select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   background: rgba(9, 15, 29, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: #f8fafc;
-  padding: 9px 10px;
+  padding: 8px 10px;
   border-radius: 10px;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .fm-style-hint {
@@ -1366,16 +1388,19 @@ body {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  width: 100%;
 }
 
 .fm-pitch-token {
-  background: rgba(9, 15, 29, 0.88);
+  background: rgba(9, 15, 29, 0.9);
   border: 2px solid #38bdf8;
   color: #fff;
-  border-radius: 12px;
-  padding: 5px 8px;
-  min-width: 68px;
+  border-radius: 11px;
+  padding: 4px 5px;
+  min-width: 50px;
+  max-width: 92px;
+  flex: 1 1 0;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -1425,8 +1450,8 @@ body {
 
 .fm-roster-columns {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 10px;
 }
 
 .fm-subhead {
@@ -1493,20 +1518,30 @@ body {
 }
 
 .fm-versus-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-around;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 10px;
+  margin-bottom: 12px;
+  background: rgba(7, 11, 20, 0.45);
+  padding: 12px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .fm-vs-team {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   text-align: center;
-  flex: 1;
+  min-width: 0;
+}
+
+.fm-vs-team strong {
+  font-size: 14px;
+  line-height: 1.25;
+  word-break: break-word;
 }
 
 .fm-vs-badge {
@@ -1556,31 +1591,46 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   font-size: 12px;
   color: var(--text-muted);
   margin-bottom: 10px;
 }
 
 .fm-sim-scoreline {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   margin-bottom: 10px;
 }
 
 .fm-sim-team {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 15px;
+  gap: 7px;
+  font-size: 13.5px;
+  min-width: 0;
+}
+
+.fm-sim-team:last-child {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.fm-sim-team strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .fm-sim-digits {
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 900;
   color: var(--gold);
   font-variant-numeric: tabular-nums;
+  padding: 0 6px;
 }
 
 .fm-tactic-banner {
@@ -1646,8 +1696,14 @@ body {
   color: var(--gold);
 }
 
-@media (max-width: 960px) {
-  .fm-dashboard-grid, .fm-roster-columns, .fm-tactics-controls {
+@media (max-width: 1060px) {
+  .fm-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .fm-roster-columns, .fm-tactics-controls {
     grid-template-columns: 1fr;
   }
 }
@@ -1655,6 +1711,7 @@ body {
 /* ==================== CANCHA 2D EN TIEMPO REAL (FICHITAS) ==================== */
 .fm-2d-canvas-wrap {
   width: 100%;
+  max-width: 100%;
   border-radius: 14px;
   overflow: hidden;
   border: 2px solid rgba(255, 255, 255, 0.22);
@@ -1664,9 +1721,39 @@ body {
 
 .fm-2d-canvas {
   display: block;
-  width: 100%;
-  height: auto;
+  width: 100% !important;
+  max-width: 100%;
+  height: auto !important;
   aspect-ratio: 620 / 360;
+}
+
+.fm-right-col .standings-table th,
+.fm-right-col .standings-table td,
+.pc-compact-table .standings-table th,
+.pc-compact-table .standings-table td {
+  padding: 8px 6px;
+  font-size: 12.5px;
+}
+
+.fm-right-col .club-cell,
+.pc-compact-table .club-cell {
+  gap: 7px;
+}
+
+.fm-tactical-details {
+  margin-top: 8px;
+  background: rgba(9, 15, 29, 0.6);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 10px;
+  padding: 7px 10px;
+}
+
+.fm-tactical-details summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+  color: #7dd3fc;
+  user-select: none;
 }
 
 .fm-speed-controls {
@@ -2752,10 +2839,17 @@ body {
   background: rgba(15, 23, 42, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: #fff;
-  padding: 11px 16px;
+  padding: 10px 14px;
   border-radius: 12px;
-  min-width: 280px;
+  width: 100%;
+  max-width: 340px;
+  min-width: 0;
   font-size: 13.5px;
+}
+
+.pc-form-grid .search-input,
+.tlab-picker-filters .search-input {
+  max-width: 100%;
 }
 
 .search-input:focus {
@@ -3287,4 +3381,383 @@ body {
   .tlab-metrics-strip {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+/* ==================== MODO JUGADOR PARTIDO A PARTIDO ==================== */
+.pc-status-pill {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.pc-status-pill.fit {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+}
+
+.pc-status-pill.warn {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+}
+
+.pc-status-pill.injured {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  color: #fecaca;
+}
+
+.pc-last-score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 4px;
+}
+
+.pc-score-big {
+  font-size: 16.5px;
+  color: var(--gold);
+}
+
+.pc-injury-banner {
+  margin-top: 6px;
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.pc-match-history-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* ==================== ANALIZADOR ANIMADO 11vs11 & VARIANTES DE PLANTEL ==================== */
+.fm-bench-scroll {
+  max-height: 410px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.tlab-sim-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.tlab-play-scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tlab-live-narration {
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(6, 78, 59, 0.55), rgba(15, 23, 42, 0.85));
+  border: 1px solid rgba(16, 185, 129, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tlab-narration-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #6ee7b7;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tlab-narration-body {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.tlab-prob-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.tlab-prob-card {
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 11px;
+  padding: 9px 11px;
+}
+
+.tlab-prob-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 800;
+  margin-bottom: 5px;
+  color: #cbd5e1;
+}
+
+.tlab-prob-track {
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.tlab-prob-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+
+.tlab-dual-squad-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.tlab-squad-editor {
+  min-width: 0;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 14px;
+  padding: 13px;
+}
+
+.tlab-slot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tlab-slot-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.tlab-slot-row.active-focus {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.11);
+}
+
+.tlab-slot-select {
+  width: 100%;
+  min-width: 0;
+  background: rgba(7, 11, 22, 0.88);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  padding: 5px 7px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tlab-slot-inspect-btn {
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+  border-radius: 7px;
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tlab-slot-inspect-btn:hover {
+  background: rgba(56, 189, 248, 0.3);
+}
+
+.tlab-variant-card {
+  margin-top: 11px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: rgba(7, 12, 24, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.tlab-stat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 7px 0;
+}
+
+.tlab-stat-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+}
+
+.tlab-alt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.tlab-alt-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.11);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #e0f2fe;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.tlab-alt-chip:hover {
+  background: rgba(56, 189, 248, 0.25);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 980px) {
+  .tlab-dual-squad-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== MODO JUGADOR v3.0: TIENDA PARODIA, NEGOCIACIÓN & ARCO CLAVE ==================== */
+.pc-shop-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.pc-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 10px;
+}
+
+.pc-shop-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 13px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.pc-shop-card:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  transform: translateY(-2px);
+}
+
+.pc-shop-card.owned {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(6, 78, 59, 0.25);
+}
+
+.pc-brand-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.22);
+}
+
+.pc-shop-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pc-shop-price {
+  font-size: 13px;
+  font-weight: 900;
+  color: #fde047;
+}
+
+.pc-neg-card {
+  border: 1.5px solid rgba(250, 204, 21, 0.48);
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.85));
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.pc-neg-salary-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(6, 78, 59, 0.34);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  margin: 10px 0 12px;
+}
+
+.pc-keyshot-arena {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 80%, rgba(6, 95, 70, 0.55), rgba(7, 11, 22, 0.92));
+  border: 1px solid rgba(52, 211, 153, 0.4);
+}
+
+.pc-prob-pill {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.18);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  color: #fde047;
 }

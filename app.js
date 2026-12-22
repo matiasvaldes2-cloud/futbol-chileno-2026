@@ -126,8 +126,7 @@
     { id: "var_master", icon: "🖥️", title: "Juez del VAR", desc: "Utiliza la Revisión VAR y convierte el gol en esa misma jugada." },
     { id: "duel_king", icon: "⚡", title: "Invicto como Palestino 78", desc: "Alcanza una racha de 6 aciertos seguidos en ¿Quién Tiene Más?." },
     { id: "penalty_hero", icon: "🥅", title: "Héroe como Castellón y Peranic", desc: "Anota 4 o 5 goles en una Tanda de Penales." },
-    { id: "historian", icon: "📊", title: "Scout Oficial del Fútbol Chileno", desc: "Explora las métricas detalladas de jugadores y clubes en Estadísticas." },
-    { id: "tactics_guru", icon: "📋", title: "Maestro de la Pizarra Táctica", desc: "Logra 80% o más de precisión en la categoría Pizarra Táctica (4-1-4-1, 3-5-2 y 3-4-3)." }
+    { id: "historian", icon: "📊", title: "Scout Oficial del Fútbol Chileno", desc: "Explora las métricas detalladas de jugadores y clubes en Estadísticas." }
   ];
 
   const state = {
@@ -334,6 +333,75 @@
     tableSort: { key: 'pts', dir: 'desc' }
   };
 
+  // Sincroniza los 903 jugadores oficiales (ESPN Primera + Primera B) con el Centro de Estadísticas y Duelos
+  function syncOfficialSquadsIntoSofa() {
+    const fmDb = window.FM_CHILE_DATA;
+    if (!fmDb || !DATA.sofascore) return;
+
+    const buildFullLeaguePlayers = (clubsList, existingPlayers) => {
+      const existingByKey = new Map();
+      (existingPlayers || []).forEach((ep) => {
+        existingByKey.set(ep.name.toLowerCase(), ep);
+      });
+
+      const merged = [];
+      (clubsList || []).forEach((club) => {
+        (club.players || []).forEach(([name, pos, ovr, meta]) => {
+          const m = meta || {};
+          const prev = existingByKey.get(name.toLowerCase());
+          const pj = m.ap != null ? m.ap : (prev?.pj ?? 18);
+          const starts = Math.max(0, pj - (m.sub || 0));
+          const minutes = pj === 0 ? 0 : Math.min(2700, starts * 84 + (m.sub || 0) * 24);
+          const goals = pos === 'ARQ' ? 0 : (m.g != null ? m.g : (prev?.goals ?? 0));
+          const assists = pos === 'ARQ' ? 0 : (m.a != null ? m.a : (prev?.assists ?? 0));
+          const saves = pos === 'ARQ' ? (m.sv != null ? m.sv : (prev?.saves ?? 35)) : 0;
+          const cleanSheets = pos === 'ARQ'
+            ? (prev?.cleanSheets ?? Math.max(0, Math.round(pj * 0.34 - (m.gc || 0) * 0.08)))
+            : (pos === 'DEF' ? Math.round(pj * 0.28) : 0);
+          const shotsOnTarget = pos === 'ARQ' ? 0 : (m.sot != null ? m.sot : Math.max(goals, Math.round(goals * 1.9)));
+          const calcRating = pj === 0
+            ? Number((6.30 + (ovr - 63) * 0.025).toFixed(2))
+            : Number(Math.min(7.55, Math.max(6.42, 6.45 + (ovr - 70) * 0.062 + goals * 0.012 + assists * 0.014)).toFixed(2));
+
+          merged.push({
+            name,
+            team: club.name,
+            pos,
+            ovr,
+            meta: m,
+            rating: prev && prev.team && club.name.includes(prev.team.replace('U. ', 'Universidad ')) ? prev.rating : calcRating,
+            pj,
+            minutes,
+            goals,
+            expectedGoals: Number((goals * 0.86 + shotsOnTarget * 0.04).toFixed(1)),
+            assists,
+            keyPasses: prev?.keyPasses ?? Math.max(assists * 4, Math.round(pj * (pos === 'MED' ? 1.3 : 0.7))),
+            shotsOnTarget,
+            dribbles: prev?.dribbles ?? (pos === 'DEL' || pos === 'MED' ? Math.round(pj * 0.9) : Math.round(pj * 0.25)),
+            tackles: prev?.tackles ?? (pos === 'DEF' || pos === 'MED' ? Math.round(pj * 1.55) : Math.round(pj * 0.4)),
+            interceptions: prev?.interceptions ?? (pos === 'DEF' || pos === 'MED' ? Math.round(pj * 1.15) : Math.round(pj * 0.22)),
+            cleanSheets,
+            saves,
+            passAcc: prev?.passAcc ?? Math.min(90, Math.round(74 + (ovr - 70) * 0.75 + (pos === 'MED' ? 3 : 0))),
+            yellows: m.ta != null ? m.ta : (prev?.yellows ?? 2),
+            reds: m.tr != null ? m.tr : (prev?.reds ?? 0)
+          });
+        });
+      });
+
+      return merged.sort((a, b) => b.rating - a.rating || b.pj - a.pj || b.ovr - a.ovr);
+    };
+
+    if (DATA.sofascore.primera && fmDb.primera) {
+      DATA.sofascore.primera.players = buildFullLeaguePlayers(fmDb.primera, DATA.sofascore.primera.players);
+    }
+    if (DATA.sofascore.primerab && fmDb.primerab) {
+      DATA.sofascore.primerab.players = buildFullLeaguePlayers(fmDb.primerab, DATA.sofascore.primerab.players);
+    }
+  }
+
+  syncOfficialSquadsIntoSofa();
+
   function getActiveSofaTournament() {
     return DATA.sofascore[sofaUI.league];
   }
@@ -432,8 +500,9 @@
         <div style="flex:1">
           <span class="pos-chip pos-${escapeHtml(p.pos)}">${escapeHtml(p.pos)}</span>
           <span class="muted" style="margin-left:8px;">${escapeHtml(tourTitle)}</span>
-          <h3 style="font-size:22px; margin-top:4px;">${escapeHtml(p.name)}</h3>
-          <div class="muted">${escapeHtml(p.team)} · ${p.pj || 0} Partidos (${p.minutes || 0} min)</div>
+          ${p.meta?.trait ? `<span class="cat-badge" style="margin-left:6px;">${escapeHtml(p.meta.trait)}</span>` : ''}
+          <h3 style="font-size:22px; margin-top:4px;">${p.meta?.num ? `#${p.meta.num} ` : ''}${escapeHtml(p.name)}</h3>
+          <div class="muted">${escapeHtml(p.team)} · ${p.pj || 0} PJ (${p.minutes || 0} min)${p.meta?.age ? ` · ${p.meta.age} años` : ''}${p.meta?.h ? ` · ${(p.meta.h / 100).toFixed(2)}m` : ''}${p.meta?.nat ? ` · ${escapeHtml(p.meta.nat)}` : ''}</div>
         </div>
         <div style="text-align:right">
           <div class="muted" style="font-size:10px; margin-bottom:4px;">VALORACIÓN</div>
@@ -1034,7 +1103,6 @@
 
     unlockTrophy('debut');
     if (quizState.mode === '2026' && accuracy >= 80) unlockTrophy('experto_2026');
-    if (quizState.mode === 'tactics' && accuracy >= 80) unlockTrophy('tactics_guru');
     if (accuracy === 100) unlockTrophy('buljubasich');
 
     let headline = '¡Buen Partido en Primera!';

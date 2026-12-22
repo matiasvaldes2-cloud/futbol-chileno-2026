@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Fútbol Chileno 2026 - Quiz, Modo DT 2D & Carrera Jugador",
   "short_name": "Fútbol CL 2026",
-  "version": "5.4.0",
-  "description": "Quiz animado, Modo DT con partido 2D de fichitas, Modo Carrera Jugador de 20 años y estadísticas oficiales del Fútbol Chileno 2026.",
+  "version": "5.7.0",
+  "description": "Quiz chileno animado, Modo DT 2D optimizado, Carrera Jugador partido a partido (20 años) y estadísticas del Fútbol Chileno 2026.",
   "action": {
     "default_popup": "popup.html",
     "default_title": "Fútbol Chileno 2026 · Quiz, DT 2D & Modo Jugador"
