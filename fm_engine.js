@@ -7,7 +7,7 @@
 
 (() => {
   const FM_DB = window.FM_CHILE_DATA;
-  const SAVE_KEY = 'fq_fm2026_career_v3';
+  const SAVE_KEY = 'fq_fm2026_career_v4';
 
   // Coordenadas normalizadas (x: 0..1 de arco propio a rival, y: 0..1 arriba a abajo) para las 11 fichitas
   // Incluye mutación dinámica en cancha 2D (coordsAttack con balón / coordsDefend sin balón),
@@ -777,6 +777,11 @@
             this.bannerText = '🔄 65\' Triple Cambio Automático';
             this.bannerColor = '#38bdf8';
             this.bannerTimer = 2.0;
+          } else if (ev.type === 'pens') {
+            if (window.stadiumAudio) window.stadiumAudio.goal();
+            this.bannerText = ev.text;
+            this.bannerColor = '#f59e0b';
+            this.bannerTimer = 2.8;
           }
           // Actualizar marcador y log lateral en DOM
           this.syncDomHud();
@@ -1179,6 +1184,8 @@
         divisionTitle: divisionKey === 'primera' ? 'Liga de Primera 2026' : 'Primera B · Ascenso 2026',
         userClubId: clubId,
         round: 0,
+        phase: 'regular', // 'regular' | 'playoffs' | 'finished'
+        playoffs: null,
         finished: false,
         clubs,
         table,
@@ -1430,7 +1437,8 @@
       return subsMade;
     }
 
-    simulateSingleMatch(homeId, awayId) {
+    simulateSingleMatch(homeId, awayId, opts = {}) {
+      const isKnockout = Boolean(opts.isKnockout);
       const C = this.career;
       const home = C.clubs[homeId];
       const away = C.clubs[awayId];
@@ -1515,27 +1523,51 @@
         }
       });
 
-      const updateRow = (row, gf, gc) => {
-        row.pj++;
-        row.gf += gf;
-        row.gc += gc;
-        row.dif = row.gf - row.gc;
-        if (gf > gc) {
-          row.g++;
-          row.pts += 3;
-          row.form = [...row.form.slice(-4), 'G'];
-        } else if (gf === gc) {
-          row.e++;
-          row.pts += 1;
-          row.form = [...row.form.slice(-4), 'E'];
-        } else {
-          row.p++;
-          row.form = [...row.form.slice(-4), 'P'];
-        }
-      };
+      let winnerId = hGoals > aGoals ? homeId : aGoals > hGoals ? awayId : null;
+      let penText = '';
 
-      updateRow(C.table[homeId], hGoals, aGoals);
-      updateRow(C.table[awayId], aGoals, hGoals);
+      if (isKnockout && hGoals === aGoals) {
+        const hGkOvr = hActive[0]?.ovr || 73;
+        const aGkOvr = aActive[0]?.ovr || 73;
+        const pHomePen = Math.min(0.66, Math.max(0.34, 0.52 + (hGkOvr - aGkOvr) * 0.015 + (home.morale - away.morale) * 0.002));
+        const homeWonPens = Math.random() < pHomePen;
+        winnerId = homeWonPens ? homeId : awayId;
+        const penPairs = [[4, 3], [5, 4], [4, 2], [5, 3], [6, 5]];
+        const [pw, pl] = penPairs[Math.floor(Math.random() * penPairs.length)];
+        const penH = homeWonPens ? pw : pl;
+        const penA = homeWonPens ? pl : pw;
+        penText = `(${penH}-${penA} pen.)`;
+        timeline.push({
+          min: 90,
+          type: 'pens',
+          side: homeWonPens ? 'home' : 'away',
+          text: `🥅 90+' ¡Definición a penales: clasifica ${homeWonPens ? home.name : away.name} ${penH}-${penA}!`
+        });
+      }
+
+      if (!isKnockout) {
+        const updateRow = (row, gf, gc) => {
+          row.pj++;
+          row.gf += gf;
+          row.gc += gc;
+          row.dif = row.gf - row.gc;
+          if (gf > gc) {
+            row.g++;
+            row.pts += 3;
+            row.form = [...row.form.slice(-4), 'G'];
+          } else if (gf === gc) {
+            row.e++;
+            row.pts += 1;
+            row.form = [...row.form.slice(-4), 'E'];
+          } else {
+            row.p++;
+            row.form = [...row.form.slice(-4), 'P'];
+          }
+        };
+
+        updateRow(C.table[homeId], hGoals, aGoals);
+        updateRow(C.table[awayId], aGoals, hGoals);
+      }
 
       const applyFatigue = (club, subs, won, drew) => {
         const cost = STYLES[club.style].staminaCost;
@@ -1546,7 +1578,6 @@
 
         club.roster.forEach((p, idx) => {
           if (idx < 11) {
-            // Los carrileros de 3-5-2 / 3-1-4-2 / 3-4-1-2 / 3-4-3 sufren mayor desgaste físico por recorrer toda la banda
             const wbExtra = wbSet.has(idx) ? 3 : 0;
             const baseDrop = p.pos === 'ARQ' ? 3 : subbedOutIds.has(p.uid) ? Math.round((cost + wbExtra) * 0.65) : cost + wbExtra;
             p.stamina = Math.max(50, p.stamina - baseDrop + Math.floor(Math.random() * 3));
@@ -1563,8 +1594,10 @@
         else club.morale = Math.max(52, club.morale - 6);
       };
 
-      applyFatigue(home, hSubs, hGoals > aGoals, hGoals === aGoals);
-      applyFatigue(away, aSubs, aGoals > hGoals, aGoals === hGoals);
+      const homeWonMatch = isKnockout ? winnerId === homeId : hGoals > aGoals;
+      const awayWonMatch = isKnockout ? winnerId === awayId : aGoals > hGoals;
+      applyFatigue(home, hSubs, homeWonMatch, !isKnockout && hGoals === aGoals);
+      applyFatigue(away, aSubs, awayWonMatch, !isKnockout && hGoals === aGoals);
 
       const possHome = Math.min(68, Math.max(32, Math.round(50 + (home.style === 'possession' ? 7 : home.style === 'lowblock' ? -6 : 0) + (hEval.atkPower - aEval.atkPower) * 0.6)));
 
@@ -1575,6 +1608,11 @@
         awayName: away.name,
         hGoals,
         aGoals,
+        isKnockout,
+        winnerId,
+        winnerName: winnerId ? C.clubs[winnerId]?.name : '',
+        penText,
+        stageLabel: opts.stageLabel || '',
         possHome,
         possAway: 100 - possHome,
         shotsHome: Math.max(hGoals + 2, Math.round(hLambda * 6.5)),
@@ -1584,13 +1622,194 @@
       };
     }
 
+    initPlayoffsPhase() {
+      const C = this.career;
+      const standings = this.getSortedStandings();
+      const seedMap = {};
+      standings.forEach((row, idx) => {
+        seedMap[row.id] = idx + 1;
+      });
+
+      if (C.division === 'primerab') {
+        const qualifiedIds = standings.slice(1, 8).map((r) => r.id);
+        C.playoffs = {
+          title: 'Play-Offs · Liguilla de Ascenso Primera B',
+          prizeLabel: '2° Ascenso a Primera División',
+          directChampId: standings[0].id,
+          directChampName: standings[0].team,
+          seedMap,
+          qualifiedIds,
+          byeSeed2Id: standings[1].id,
+          stageIdx: 0,
+          stageNames: ['Cuartos de Final Liguilla', 'Semifinales Liguilla', 'Gran Final Liguilla de Ascenso'],
+          currentTies: [
+            { home: standings[2].id, away: standings[7].id, label: '3° vs 8°' },
+            { home: standings[3].id, away: standings[6].id, label: '4° vs 7°' },
+            { home: standings[4].id, away: standings[5].id, label: '5° vs 6°' }
+          ],
+          roundsHistory: [],
+          winnerId: null,
+          winnerName: ''
+        };
+      } else {
+        const qualifiedIds = standings.slice(2, 6).map((r) => r.id);
+        C.playoffs = {
+          title: 'Play-Offs · Liguilla Pre-Libertadores',
+          prizeLabel: 'Cupo Chile 3 a CONMEBOL Libertadores',
+          directChampId: standings[0].id,
+          directChampName: standings[0].team,
+          seedMap,
+          qualifiedIds,
+          byeSeed2Id: null,
+          stageIdx: 0,
+          stageNames: ['Semifinales Pre-Libertadores', 'Gran Final Pre-Libertadores'],
+          currentTies: [
+            { home: standings[2].id, away: standings[5].id, label: '3° vs 6°' },
+            { home: standings[3].id, away: standings[4].id, label: '4° vs 5°' }
+          ],
+          roundsHistory: [],
+          winnerId: null,
+          winnerName: ''
+        };
+      }
+
+      C.phase = 'playoffs';
+      this.fastForwardPlayoffsIfUserIdle();
+    }
+
+    advancePlayoffBracketWithResults(stageResults) {
+      const C = this.career;
+      const P = C.playoffs;
+      if (!P) return;
+
+      const stageName = P.stageNames[P.stageIdx] || 'Play-Offs';
+      P.roundsHistory.push({
+        stageName,
+        matches: stageResults.map((r) => ({
+          homeId: r.homeId,
+          awayId: r.awayId,
+          homeName: r.homeName,
+          awayName: r.awayName,
+          hGoals: r.hGoals,
+          aGoals: r.aGoals,
+          penText: r.penText || '',
+          winnerId: r.winnerId,
+          winnerName: r.winnerName
+        }))
+      });
+
+      const winners = stageResults.map((r) => r.winnerId);
+
+      if (C.division === 'primerab') {
+        if (P.stageIdx === 0) {
+          const semiPool = [P.byeSeed2Id, ...winners].sort((a, b) => (P.seedMap[a] || 99) - (P.seedMap[b] || 99));
+          P.stageIdx = 1;
+          P.currentTies = [
+            { home: semiPool[0], away: semiPool[3], label: `${P.seedMap[semiPool[0]]}° vs ${P.seedMap[semiPool[3]]}°` },
+            { home: semiPool[1], away: semiPool[2], label: `${P.seedMap[semiPool[1]]}° vs ${P.seedMap[semiPool[2]]}°` }
+          ];
+          return;
+        }
+        if (P.stageIdx === 1) {
+          const finPool = [...winners].sort((a, b) => (P.seedMap[a] || 99) - (P.seedMap[b] || 99));
+          P.stageIdx = 2;
+          P.currentTies = [
+            { home: finPool[0], away: finPool[1], label: `Final (${P.seedMap[finPool[0]]}° vs ${P.seedMap[finPool[1]]}°)` }
+          ];
+          return;
+        }
+        P.winnerId = winners[0];
+        P.winnerName = C.clubs[P.winnerId]?.name || '';
+        P.currentTies = [];
+        C.phase = 'finished';
+        C.finished = true;
+      } else {
+        if (P.stageIdx === 0) {
+          const finPool = [...winners].sort((a, b) => (P.seedMap[a] || 99) - (P.seedMap[b] || 99));
+          P.stageIdx = 1;
+          P.currentTies = [
+            { home: finPool[0], away: finPool[1], label: `Final (${P.seedMap[finPool[0]]}° vs ${P.seedMap[finPool[1]]}°)` }
+          ];
+          return;
+        }
+        P.winnerId = winners[0];
+        P.winnerName = C.clubs[P.winnerId]?.name || '';
+        P.currentTies = [];
+        C.phase = 'finished';
+        C.finished = true;
+      }
+    }
+
+    fastForwardPlayoffsIfUserIdle() {
+      const C = this.career;
+      const P = C.playoffs;
+      if (!P || C.phase !== 'playoffs') return;
+
+      while (C.phase === 'playoffs' && P.currentTies && P.currentTies.length > 0) {
+        const userInCurrentStage = P.currentTies.some((t) => t.home === C.userClubId || t.away === C.userClubId);
+        if (userInCurrentStage) break;
+
+        const stLabel = P.stageNames[P.stageIdx] || 'Play-Offs';
+        const results = P.currentTies.map((t) =>
+          this.simulateSingleMatch(t.home, t.away, { isKnockout: true, stageLabel: stLabel })
+        );
+        C.lastRoundResults = results;
+        this.advancePlayoffBracketWithResults(results);
+      }
+    }
+
     playCurrentRound(visual2D = true) {
       if (!this.career || this.career.finished || this.activePitchSim) return;
       const C = this.career;
+
+      if (C.phase === 'playoffs' && C.playoffs) {
+        const P = C.playoffs;
+        const myTie = (P.currentTies || []).find((t) => t.home === C.userClubId || t.away === C.userClubId);
+        if (!myTie) {
+          this.fastForwardPlayoffsIfUserIdle();
+          this.saveCareer();
+          this.render(true);
+          return;
+        }
+
+        const stLabel = P.stageNames[P.stageIdx] || 'Play-Offs';
+        const snapHome = JSON.parse(JSON.stringify(C.clubs[myTie.home]));
+        const snapAway = JSON.parse(JSON.stringify(C.clubs[myTie.away]));
+
+        const results = [];
+        let userReport = null;
+
+        P.currentTies.forEach((tie) => {
+          const rep = this.simulateSingleMatch(tie.home, tie.away, { isKnockout: true, stageLabel: stLabel });
+          results.push(rep);
+          if (tie.home === C.userClubId || tie.away === C.userClubId) {
+            userReport = rep;
+          }
+        });
+
+        C.lastRoundResults = results;
+        C.lastMatchReport = userReport;
+        this.advancePlayoffBracketWithResults(results);
+        if (C.phase === 'playoffs') {
+          this.fastForwardPlayoffsIfUserIdle();
+        }
+        this.subTab = 'playoffs';
+        this.saveCareer();
+
+        if (!visual2D || !userReport) {
+          if (window.stadiumAudio) window.stadiumAudio.whistle();
+          this.render(true);
+          this.celebrateIfChampion();
+          return;
+        }
+
+        this.launch2DPitchMatch(userReport, snapHome, snapAway);
+        return;
+      }
+
       const fixtures = C.schedule[C.round];
       if (!fixtures) return;
 
-      // Guardar snapshot pre-partido de los planteles titulares para dibujar las fichitas
       const myFx = fixtures.find((f) => f.home === C.userClubId || f.away === C.userClubId);
       const snapHome = JSON.parse(JSON.stringify(C.clubs[myFx.home]));
       const snapAway = JSON.parse(JSON.stringify(C.clubs[myFx.away]));
@@ -1610,7 +1829,7 @@
       C.lastMatchReport = userReport;
       C.round++;
       if (C.round >= C.schedule.length) {
-        C.finished = true;
+        this.initPlayoffsPhase();
       }
       this.saveCareer();
 
@@ -1686,7 +1905,9 @@
     celebrateIfChampion() {
       if (!this.career?.finished) return;
       const sorted = this.getSortedStandings();
-      if (sorted[0]?.id === this.career.userClubId && window.stadiumAudio) {
+      const wonLeague = sorted[0]?.id === this.career.userClubId;
+      const wonPlayoffs = this.career.playoffs?.winnerId === this.career.userClubId;
+      if ((wonLeague || wonPlayoffs) && window.stadiumAudio) {
         window.stadiumAudio.champion();
       }
     }
@@ -1788,7 +2009,55 @@
       const formSpec = FORMATIONS[myClub.formation] || FORMATIONS['4-3-3'];
 
       let nextMatchHtml = '';
-      if (!C.finished) {
+      if (!C.finished && C.phase === 'playoffs' && C.playoffs) {
+        const P = C.playoffs;
+        const myTie = (P.currentTies || []).find((t) => t.home === C.userClubId || t.away === C.userClubId);
+        if (myTie) {
+          const isHome = myTie.home === C.userClubId;
+          const oppId = isHome ? myTie.away : myTie.home;
+          const oppClub = C.clubs[oppId];
+          const oppPos = standings.findIndex((r) => r.id === oppId) + 1;
+          const oppStyle = STYLES[oppClub.style] || STYLES.possession;
+          const oppFormSpec = FORMATIONS[oppClub.formation] || FORMATIONS['4-3-3'];
+          const counterRec = Object.values(STYLES).find((s) => s.beats === oppClub.style) || STYLES.press;
+          const bestFormCounters = Object.entries(FORMATIONS)
+            .filter(([, sp]) => (sp.strongVs || []).includes(oppClub.formation))
+            .map(([k]) => k);
+          const stageTitle = P.stageNames[P.stageIdx] || 'Play-Offs';
+
+          nextMatchHtml = `
+            <div class="fm-next-card" style="border-color:rgba(250,204,21,0.55);">
+              <div class="fm-next-header">
+                <span class="live-chip">🔥 ${escapeHtml(stageTitle.toUpperCase())} · ${escapeHtml(myTie.label)} · ${isHome ? 'LOCAL' : 'VISITA'}</span>
+                <span class="muted">🏆 En juego: ${escapeHtml(P.prizeLabel)}</span>
+              </div>
+              <div class="fm-versus-row">
+                <div class="fm-vs-team">
+                  ${window.renderClubCrestHTML(C.clubs[myTie.home].name, '', 'fm-big-crest')}
+                  <strong>${escapeHtml(C.clubs[myTie.home].name)}</strong>
+                  <span class="club-note">${isHome ? `Tú (${myPos}°)` : `Rival (${oppPos}°)`}</span>
+                </div>
+                <div class="fm-vs-badge">PLAY-OFF</div>
+                <div class="fm-vs-team">
+                  ${window.renderClubCrestHTML(C.clubs[myTie.away].name, '', 'fm-big-crest')}
+                  <strong>${escapeHtml(C.clubs[myTie.away].name)}</strong>
+                  <span class="club-note">${!isHome ? `Tú (${myPos}°)` : `Rival (${oppPos}°)`}</span>
+                </div>
+              </div>
+
+              <div class="fm-scout-box">
+                <strong>🕵️ Rival de Liguilla: ${escapeHtml(oppClub.name)} (${oppPos}° · ${escapeHtml(oppClub.formation)} · ${oppStyle.name})</strong>
+                <p>💡 <em>Llave eliminatoria (si hay empate en los 90' se define a penales):</em> ${escapeHtml(oppFormSpec.counterTip || '')} El estilo <strong>${counterRec.name}</strong>${bestFormCounters.length ? ` y esquemas como <strong>${bestFormCounters.slice(0, 3).join(' / ')}</strong>` : ''} te dan ventaja directa.</p>
+              </div>
+
+              <div class="fm-sim-buttons">
+                <button id="fmPlayAnimatedBtn" class="cta-primary">🏟️ Jugar Play-Off 2D (Fichitas en Cancha)</button>
+                <button id="fmPlayInstantBtn" class="cta-secondary">⏩ Resultado Instantáneo</button>
+              </div>
+            </div>
+          `;
+        }
+      } else if (!C.finished) {
         const fixtures = C.schedule[C.round];
         const myFx = fixtures.find((f) => f.home === C.userClubId || f.away === C.userClubId);
         const isHome = myFx.home === C.userClubId;
@@ -1853,11 +2122,29 @@
       } else {
         const champ = standings[0];
         const isChamp = champ.id === C.userClubId;
+        const P = C.playoffs;
+        const wonPlayoffs = P && P.winnerId === C.userClubId;
+        const playoffHeadline = P && P.winnerName
+          ? C.division === 'primerab'
+            ? `2° Ascenso (Ganador Liguilla): <strong>${escapeHtml(P.winnerName)}</strong>`
+            : `Ganador Liguilla Pre-Libertadores (Chile 3): <strong>${escapeHtml(P.winnerName)}</strong>`
+          : '';
         nextMatchHtml = `
           <div class="fm-next-card" style="text-align:center;">
-            <div style="font-size:52px;margin-bottom:8px;">${isChamp ? '🏆' : '🏁'}</div>
-            <h3>${isChamp ? `¡CAMPEÓN CON ${escapeHtml(myClub.name).toUpperCase()}!` : `Temporada Finalizada · Terminaste ${myPos}°`}</h3>
-            <p class="muted" style="margin:8px 0 16px;">Campeón: <strong>${escapeHtml(champ.team)} (${champ.pts} pts)</strong>. Tu campaña: ${myRow.pts} pts (${myRow.g}G - ${myRow.e}E - ${myRow.p}P).</p>
+            <div style="font-size:52px;margin-bottom:8px;">${isChamp || wonPlayoffs ? '🏆' : '🏁'}</div>
+            <h3>${
+              isChamp
+                ? `¡CAMPEÓN CON ${escapeHtml(myClub.name).toUpperCase()}!`
+                : wonPlayoffs
+                ? C.division === 'primerab'
+                  ? `¡GANASTE LA LIGUILLA Y ASCENDISTE A PRIMERA CON ${escapeHtml(myClub.name).toUpperCase()}!`
+                  : `¡GANASTE LA LIGUILLA PRE-LIBERTADORES CON ${escapeHtml(myClub.name).toUpperCase()}!`
+                : `Temporada Finalizada · Terminaste ${myPos}°`
+            }</h3>
+            <p class="muted" style="margin:8px 0 16px;">
+              Campeón Regular: <strong>${escapeHtml(champ.team)} (${champ.pts} pts)</strong>${playoffHeadline ? ` · ${playoffHeadline}` : ''}.<br>
+              Tu campaña regular: ${myRow.pts} pts (${myRow.g}G - ${myRow.e}E - ${myRow.p}P).
+            </p>
             <button id="fmNewSeasonSameBtn" class="cta-primary">🔄 Jugar Nueva Temporada con ${escapeHtml(myClub.name)}</button>
           </div>
         `;
@@ -1894,14 +2181,17 @@
       let lastRepHtml = '';
       if (keepSimLog && C.lastMatchReport) {
         const rep = C.lastMatchReport;
+        const headerBadge = rep.isKnockout
+          ? `🔥 FINAL ${escapeHtml((rep.stageLabel || 'PLAY-OFF').toUpperCase())}`
+          : `🏁 FINAL FECHA ${C.round}`;
         lastRepHtml = `
           <div class="fm-sim-header">
-            <span class="live-chip">🏁 FINAL FECHA ${C.round}</span>
+            <span class="live-chip">${headerBadge}</span>
             <span>Posesión: ${rep.possHome}% - ${rep.possAway}% · Tiros: ${rep.shotsHome} - ${rep.shotsAway}</span>
           </div>
           <div class="fm-sim-scoreline">
             <div class="fm-sim-team">${window.renderClubCrestHTML(rep.homeName, '', 'club-crest-img')} <strong>${escapeHtml(rep.homeName)}</strong></div>
-            <div class="fm-sim-digits">${rep.hGoals} - ${rep.aGoals}</div>
+            <div class="fm-sim-digits">${rep.hGoals} - ${rep.aGoals} ${rep.penText ? `<small style="font-size:12px;color:#fde047;">${escapeHtml(rep.penText)}</small>` : ''}</div>
             <div class="fm-sim-team"><strong>${escapeHtml(rep.awayName)}</strong> ${window.renderClubCrestHTML(rep.awayName, '', 'club-crest-img')}</div>
           </div>
           ${rep.tacticFeedback ? `<div class="fm-tactic-banner">📋 ${escapeHtml(rep.tacticFeedback)}</div>` : ''}
@@ -2043,6 +2333,7 @@
             <div class="fm-panel-card">
               <div class="sofa-mode-tabs" style="margin-bottom:14px;">
                 <button class="sub-pill ${this.subTab === 'standings' ? 'active' : ''}" data-fm-sub="standings">📋 Tabla (${C.round}/30)</button>
+                <button class="sub-pill ${this.subTab === 'playoffs' ? 'active' : ''}" data-fm-sub="playoffs">🏆 Play-Offs${C.playoffs ? ' 🔥' : ''}</button>
                 <button class="sub-pill ${this.subTab === 'scorers' ? 'active' : ''}" data-fm-sub="scorers">⚽ Goleadores DT</button>
                 <button class="sub-pill ${this.subTab === 'results' ? 'active' : ''}" data-fm-sub="results">📅 Última Fecha</button>
               </div>
@@ -2127,6 +2418,91 @@
 
     renderRightSubTabContent(standings) {
       const C = this.career;
+      if (this.subTab === 'playoffs') {
+        const isPB = C.division === 'primerab';
+        if (!C.playoffs) {
+          const previewTeams = isPB ? standings.slice(1, 8) : standings.slice(2, 6);
+          return `
+            <div class="fm-scout-box">
+              <strong>🏆 ${isPB ? 'Play-Offs · Liguilla de Ascenso Primera B (2° al 8° lugar)' : 'Play-Offs · Liguilla Pre-Libertadores (3° al 6° lugar)'}</strong>
+              <p class="muted" style="margin:6px 0 10px;">
+                ${
+                  isPB
+                    ? 'Al cumplir las 30 fechas, el 1° asciende directo como Campeón y del 2° al 8° disputan los Play-Offs (Cuartos: 3°v8°, 4°v7°, 5°v6°; el 2° espera en Semifinales y luego Gran Final por el 2° Ascenso).'
+                    : 'Al cumplir las 30 fechas, 1° y 2° clasifican directo a fase de grupos de Libertadores y del 3° al 6° juegan Play-Offs (3°v6° y 4°v5° → Final por el cupo Chile 3 a Copa Libertadores).'
+                }
+              </p>
+              <div style="font-size:12px;">
+                <strong>Clasificados provisionales hoy (Fecha ${C.round}/30):</strong>
+                <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+                  ${previewTeams
+                    .map((t, i) => `<span class="cat-badge">${(isPB ? 2 : 3) + i}° ${escapeHtml(t.team)} (${t.pts} pts)</span>`)
+                    .join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const P = C.playoffs;
+        return `
+          <div>
+            <div class="fm-scout-box" style="margin-bottom:12px;">
+              <strong>🏆 ${escapeHtml(P.title)}</strong>
+              <p class="muted" style="margin:4px 0 0;">
+                🥇 Campeón Fase Regular: <strong>${escapeHtml(P.directChampName)}</strong> · Premio Liguilla: <strong>${escapeHtml(P.prizeLabel)}</strong>
+                ${P.winnerName ? `<br>🎉 <strong>Ganador Play-Offs: ${escapeHtml(P.winnerName)}</strong>` : ''}
+              </p>
+            </div>
+            ${(P.roundsHistory || [])
+              .map(
+                (rd) => `
+                <div style="margin-bottom:12px;">
+                  <h4 class="fm-subhead">⚡ ${escapeHtml(rd.stageName)}</h4>
+                  <div class="fm-results-list">
+                    ${rd.matches
+                      .map((m) => {
+                        const isMine = m.homeId === C.userClubId || m.awayId === C.userClubId;
+                        return `
+                          <div class="fm-res-item ${isMine ? 'mine' : ''}">
+                            <div class="fm-res-side">${window.renderClubCrestHTML(m.homeName, '', 'mini-crest')} <span>${escapeHtml(m.homeName)} ${m.winnerId === m.homeId ? '✅' : ''}</span></div>
+                            <strong class="fm-res-score">${m.hGoals} - ${m.aGoals} ${m.penText ? `<small style="color:#fde047;">${escapeHtml(m.penText)}</small>` : ''}</strong>
+                            <div class="fm-res-side right"><span>${m.winnerId === m.awayId ? '✅ ' : ''}${escapeHtml(m.awayName)}</span> ${window.renderClubCrestHTML(m.awayName, '', 'mini-crest')}</div>
+                          </div>
+                        `;
+                      })
+                      .join('')}
+                  </div>
+                </div>`
+              )
+              .join('')}
+            ${
+              P.currentTies && P.currentTies.length
+                ? `<div>
+                    <h4 class="fm-subhead">🔥 Próxima Ronda: ${escapeHtml(P.stageNames[P.stageIdx] || 'Play-Offs')}</h4>
+                    <div class="fm-results-list">
+                      ${P.currentTies
+                        .map((t) => {
+                          const hName = C.clubs[t.home]?.name || t.home;
+                          const aName = C.clubs[t.away]?.name || t.away;
+                          const isMine = t.home === C.userClubId || t.away === C.userClubId;
+                          return `
+                            <div class="fm-res-item ${isMine ? 'mine' : ''}">
+                              <div class="fm-res-side">${window.renderClubCrestHTML(hName, '', 'mini-crest')} <span>${escapeHtml(hName)}</span></div>
+                              <strong class="fm-res-score">${escapeHtml(t.label)}</strong>
+                              <div class="fm-res-side right"><span>${escapeHtml(aName)}</span> ${window.renderClubCrestHTML(aName, '', 'mini-crest')}</div>
+                            </div>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  </div>`
+                : ''
+            }
+          </div>
+        `;
+      }
+
       if (this.subTab === 'scorers') {
         const scorers = this.getTopScorers();
         if (scorers.length === 0) return `<p class="muted">Juega la Fecha 1 para ver los goleadores de la temporada.</p>`;
@@ -2161,7 +2537,7 @@
                 return `
                 <div class="fm-res-item ${isMine ? 'mine' : ''}">
                   <div class="fm-res-side">${window.renderClubCrestHTML(r.homeName, '', 'mini-crest')} <span>${escapeHtml(r.homeName)}</span></div>
-                  <strong class="fm-res-score">${r.hGoals} - ${r.aGoals}</strong>
+                  <strong class="fm-res-score">${r.hGoals} - ${r.aGoals} ${r.penText ? `<small style="color:#fde047;">${escapeHtml(r.penText)}</small>` : ''}</strong>
                   <div class="fm-res-side right"><span>${escapeHtml(r.awayName)}</span> ${window.renderClubCrestHTML(r.awayName, '', 'mini-crest')}</div>
                 </div>`;
               })
@@ -2180,7 +2556,9 @@
                 .map((r, idx) => {
                   const pos = idx + 1;
                   const zone =
-                    pos <= 2 ? 'libertadores' : pos === 3 ? 'prelibertadores' : pos <= 7 ? 'sudamericana' : pos >= 15 ? 'relegation' : 'mid';
+                    C.division === 'primerab'
+                      ? pos === 1 ? 'libertadores' : pos <= 8 ? 'sudamericana' : pos >= 15 ? 'relegation' : 'mid'
+                      : pos <= 2 ? 'libertadores' : pos <= 6 ? 'prelibertadores' : pos === 7 ? 'sudamericana' : pos >= 15 ? 'relegation' : 'mid';
                   const isMine = r.id === C.userClubId;
                   return `
                   <tr class="zone-${zone}" style="${isMine ? 'background:rgba(56,189,248,0.16);' : ''}">

@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Fútbol Chileno 2026 - Quiz, Modo DT 2D & Carrera Jugador",
   "short_name": "Fútbol CL 2026",
-  "version": "5.7.1",
-  "description": "Quiz chileno animado, Modo DT 2D optimizado, Carrera Jugador partido a partido (20 años) y estadísticas del Fútbol Chileno 2026.",
+  "version": "5.8.0",
+  "description": "Quiz chileno animado, Modo DT 2D con Play-Offs, Carrera Jugador (20 años con Liguilla y Ascensos/Descensos) y 1.086 jugadores del Fútbol Chileno 2026.",
   "action": {
     "default_popup": "popup.html",
     "default_title": "Fútbol Chileno 2026 · Quiz, DT 2D & Modo Jugador"
